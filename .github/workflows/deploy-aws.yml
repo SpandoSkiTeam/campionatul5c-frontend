@@ -1,0 +1,58 @@
+name: Deploy frontend to AWS
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: eu-north-1
+      AWS_PAGER: ""
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Check out the frontend
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Build the static site
+        env:
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.PRODUCTION_API_URL }}
+        run: |
+          test -n "$NEXT_PUBLIC_API_BASE_URL"
+          npm ci
+          npm run build:static
+
+      - name: Authenticate to AWS
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+          role-session-name: c5c-web-${{ github.run_id }}
+
+      - name: Publish the site and verify HTTPS
+        env:
+          WEBSITE_URL: ${{ vars.PRODUCTION_WEBSITE_URL }}
+        run: bash scripts/deploy-aws.sh "$WEBSITE_URL"

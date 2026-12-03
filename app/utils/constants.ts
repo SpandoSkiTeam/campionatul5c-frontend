@@ -1,4 +1,7 @@
-export const baseUrl = "https://api-campionatul5c.brightr.ro";
+export const baseUrl = (
+  process.env.NEXT_PUBLIC_API_BASE_URL ||
+  (process.env.NODE_ENV === "development" ? "http://localhost:5080" : "https://api-campionatul5c.brightr.ro")
+).replace(/\/+$/, "");
 
 export const ageGroups = [
   "Toate",

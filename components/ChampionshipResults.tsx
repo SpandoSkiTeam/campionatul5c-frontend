@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { DataGrid } from "@mui/x-data-grid";
 import axios from "axios";
 import { baseUrl } from "@/app/utils/constants";
-import { Helmet } from "react-helmet";
+import Head from "next/head";
 import { championshipResults2024 } from "@/app/utils/championshipResults2024";
 
 const ChampionshipResults = ({ selectedAgeGroup, searchFilter }) => {
@@ -62,9 +62,9 @@ const ChampionshipResults = ({ selectedAgeGroup, searchFilter }) => {
         marginTop: "20px",
       }}
     >
-      <Helmet>
+      <Head>
         <title>5C- Rezultate Campionat</title>
-      </Helmet>
+      </Head>
       <DataGrid
         rows={displayResults}
         columns={columns}

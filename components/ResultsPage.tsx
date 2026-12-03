@@ -1,6 +1,6 @@
 "use client";
 // components/Form.tsx
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import ResultsTable from "./ResultsTable";
 import {
   Box,
@@ -14,7 +14,8 @@ import {
   IconButton,
 } from "@mui/material";
 import WarningIcon from "@mui/icons-material/Warning";
-import { Helmet } from "react-helmet";
+import Head from "next/head";
+import Link from "next/link";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import axios from "axios";
 import ChampionshipResults from "./ChampionshipResults";
@@ -31,8 +32,6 @@ import {
   enqueueWarningSnackbar,
 } from "./Snackbar";
 import { mapRunStatus } from "@/app/utils/utils";
-import { races2024 } from "@/app/utils/races2024";
-import { races2025 } from "@/app/utils/races2025";
 
 const TabPanel = (props) => {
   const { children, value, index, ...other } = props;
@@ -80,7 +79,6 @@ const ImageMenu = ({ races, onRaceSelect, selectedRace }) => {
 };
 
 const ResultsPage: React.FC = () => {
-  const [isLoading, setIsLoading] = useState(false);
   const [isFetchingData, setIsFetchingData] = useState(false);
   const [searchFilter, setSearchFilter] = useState("");
   const [races, setRaces] = useState<any>([]);
@@ -92,6 +90,23 @@ const ResultsPage: React.FC = () => {
   const [isReceivingLiveMessages, setIsReceivingLiveMessages] =
     useState<boolean>(false);
   const racesRef = useRef(races);
+
+  const fetchData = useCallback(async () => {
+    setIsFetchingData(true);
+    try {
+      const response = await axios.get(baseUrl + "/Race");
+      setRaces(response.data);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+      enqueueErrorSnackbar(
+        "Eroare de sistem",
+        "A apărut o eroare la încărcarea datelor. Reîncărcați pagina",
+      );
+      // Handle the error as needed
+    } finally {
+      setIsFetchingData(false);
+    }
+  }, []);
 
   useEffect(() => {
     racesRef.current = races;
@@ -187,7 +202,7 @@ const ResultsPage: React.FC = () => {
                 break;
             }
           }
-          return updateForRun ? { ...run, ...updateForRun } : run;
+          return updateForRun ? { ...run, ...updateForRun, racer: run.racer } : run;
         });
         // Return the race with its updated runs
         return { ...race, runs: updatedRaceRuns };
@@ -201,11 +216,13 @@ const ResultsPage: React.FC = () => {
     };
 
     connection.on("updated_race_runs", handleRaceRunUpdate);
+    connection.on("race_roster_changed", fetchData);
 
     return () => {
       connection.off("updated_race_runs", handleRaceRunUpdate);
+      connection.off("race_roster_changed", fetchData);
     };
-  }, []);
+  }, [fetchData]);
 
   const handleAgeGroupChange = (event) => {
     setSelectedAgeGroup(event.target.value);
@@ -221,35 +238,10 @@ const ResultsPage: React.FC = () => {
     setSearchFilter(event.target.value);
   };
 
-  const handleLoadData = async (raceId) => {
-    setIsLoading(true);
-    await axios.post(baseUrl + "/Racer/LoadRacersForAllRaces");
-    //await axios.post(baseUrl + `/RaceManagement/GenerateRaceNumbers/${raceId}`);
-    setIsLoading(false);
-  };
-
-  const fetchData = async () => {
-    setIsFetchingData(true);
-    try {
-      const response = await axios.get(baseUrl + "/Race");
-      setRaces(response.data);
-    } catch (error) {
-      console.error("Error fetching data:", error);
-      enqueueErrorSnackbar(
-        "Eroare de sistem",
-        "A apărut o eroare la încărcarea datelor. Reîncărcați pagina",
-      );
-      // Handle the error as needed
-    } finally {
-      setIsFetchingData(false);
-    }
-  };
-
-  // const fetchData = () => {
-  //   setRaces(races2025);
-  // };
 
   useEffect(() => {
+    // Load the API snapshot and synchronize the selected tab with the browser URL on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchData(); // Initial fetch
 
     const query = new URLSearchParams(window.location.search);
@@ -268,7 +260,7 @@ const ResultsPage: React.FC = () => {
     return () => {
       window.removeEventListener("popstate", handlePopState);
     };
-  }, []);
+  }, [fetchData]);
 
   return (
     <Box sx={{ width: "100%", color: "white" }}>
@@ -323,6 +315,9 @@ const ResultsPage: React.FC = () => {
           }}
         >
           Campionatul 5C
+        </Box>
+        <Box sx={{ textAlign: "center", mb: 2 }}>
+          <Button component={Link} href="/inscriere/">Înscriere la cursă</Button>
         </Box>
         {!displayChampionshipResults && (
           <ImageMenu
@@ -400,9 +395,9 @@ const ResultsPage: React.FC = () => {
                       color: "#7eb7e3",
                     }}
                   >
-                    <Helmet>
+                    <Head>
                       <title>5C- Rezultate Curse</title>
-                    </Helmet>
+                    </Head>
                     <WarningIcon
                       sx={{
                         fontSize: { xs: "1.2rem", sm: "1.3rem", md: "1.3rem" },
@@ -419,7 +414,6 @@ const ResultsPage: React.FC = () => {
                   </Box>
                   <ResultsTable
                     runs={race.runs}
-                    raceId={race.id}
                     selectedAgeGroup={selectedAgeGroup}
                     searchFilter={searchFilter}
                   />
@@ -439,15 +433,6 @@ const ResultsPage: React.FC = () => {
             color: "gray", // Set the color to light gray
           }}
         >
-          <IconButton
-            onClick={handleLoadData}
-            sx={{
-              animation: isLoading ? "spin 1s linear infinite" : "none",
-              marginRight: "8px",
-            }}
-          >
-            <RefreshIcon />
-          </IconButton>
           Developed by{" "}
           <a
             href="https://www.linkedin.com/in/andrei-tudorica-661a22b9/"

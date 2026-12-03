@@ -6,7 +6,7 @@ import { SnackbarProvider } from "@/components/Snackbar";
 function MyApp({ Component, pageProps }: AppProps) {
   return (
     <>
-      <Head>
+      {process.env.NODE_ENV === "production" && <Head>
         <script
           id="google-analytics-script"
           dangerouslySetInnerHTML={{
@@ -20,7 +20,7 @@ function MyApp({ Component, pageProps }: AppProps) {
           `,
           }}
         />
-      </Head>
+      </Head>}
       <SnackbarProvider />
       <Component {...pageProps} />
     </>

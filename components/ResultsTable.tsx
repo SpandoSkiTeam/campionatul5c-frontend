@@ -1,14 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { DataGrid, GridCellParams } from "@mui/x-data-grid";
 import { Icon } from "@mui/material";
-import axios from "axios";
 import {
   calculatePoints,
   getTotalTime,
   mapRunStatus,
   timeStringToMilliseconds,
 } from "@/app/utils/utils";
-import { baseUrl } from "@/app/utils/constants";
 
 const renderRun1Cell = (params: GridCellParams) => {
   const row = params.row;
@@ -68,26 +66,6 @@ const renderTotalTimeCell = (params: GridCellParams) => {
   );
 };
 
-const renderParentalAgreementCell = (params: GridCellParams) => {
-  // Similar implementation for Run 2
-  const row = params.row;
-  return (
-    <div
-      style={{
-        color: "green",
-        display: "flex",
-        alignItems: "center",
-      }}
-    >
-      {row.racerParentalAgreement && (
-        <a href={row.racerParentalAgreement} target="_blank">
-          <Icon>check_circle</Icon>
-        </a>
-      )}
-    </div>
-  );
-};
-
 const runTimeComparator = (v1, v2, cellParams1, cellParams2) => {
   const time1 = cellParams1?.value;
   const time2 = cellParams2?.value;
@@ -113,7 +91,6 @@ const processRows = (runs, selectedAgeGroup, searchFilter) => {
         racerNumber: run.racerNumber,
         birthYear: run.racer.birthYear,
         racerName: run.racer.lastName.trim() + " " + run.racer.firstName.trim(),
-        racerParentalAgreement: run.racer.ParentalAgreementURL,
         category: run.racer.category,
         statusRun1: run.runNumber === 1 ? mapRunStatus(run.status) : "N/A",
         statusRun2: run.runNumber === 2 ? mapRunStatus(run.status) : "N/A",
@@ -208,8 +185,7 @@ const processRows = (runs, selectedAgeGroup, searchFilter) => {
     });
 };
 
-const ResultsTable = ({ runs, raceId, selectedAgeGroup, searchFilter }) => {
-  const [selectedRacer, setSelectedRacer] = useState<any>(null);
+const ResultsTable = ({ runs, selectedAgeGroup, searchFilter }) => {
   const [sortModel, setSortModel] = useState<any>([
     { field: "totalTime", sort: "asc" },
   ]);
@@ -221,60 +197,6 @@ const ResultsTable = ({ runs, raceId, selectedAgeGroup, searchFilter }) => {
       setSortModel([lastSorted]);
     } else {
       setSortModel(model);
-    }
-  };
-
-  useEffect(() => {
-    const handleKeyPress = async (event: KeyboardEvent) => {
-      if (!selectedRacer) return;
-
-      const isValid = selectedRacer.statusRun1?.text === "Validat";
-      const shouldToggle =
-        (!isValid && event.key.toLowerCase() === "v") ||
-        (isValid && event.key.toLowerCase() === "i");
-
-      if (!shouldToggle) return;
-
-      try {
-        // 1) Call API (server is source of truth)
-        await axios.get(
-          `${baseUrl}/Racer/ToggleRacerValidation/${selectedRacer.racerId}/${raceId}`,
-        );
-
-        // 2) Update local state so UI updates immediately
-        setSelectedRacer((prev: any) => {
-          if (!prev) return prev;
-
-          const prevIsValid = prev.statusRun1?.text === "Validat";
-          return {
-            ...prev,
-            statusRun1: {
-              ...(prev.statusRun1 ?? {}),
-              text: prevIsValid ? "Invalid" : "Validat",
-            },
-          };
-        });
-      } catch (err) {
-        console.error("Toggle validation failed:", err);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyPress);
-    return () => window.removeEventListener("keydown", handleKeyPress);
-  }, [
-    selectedRacer?.racerId,
-    selectedRacer?.statusRun1?.text,
-    baseUrl,
-    raceId,
-  ]);
-
-  const handleRowSelection = (selectionModel) => {
-    if (selectionModel.length > 0) {
-      const selectedId = selectionModel[0]; // Assuming single selection
-      const racer = rows.find((row) => row.id === selectedId);
-      setSelectedRacer(racer);
-    } else {
-      setSelectedRacer(null);
     }
   };
 
@@ -328,12 +250,6 @@ const ResultsTable = ({ runs, raceId, selectedAgeGroup, searchFilter }) => {
     //   width: 150,
     //   valueGetter: (params) => params.row.accumulatedPoints || 0,
     // },
-    // {
-    //   field: "racerParentalAgreement",
-    //   headerName: "AP",
-    //   width: 60,
-    //   renderCell: renderParentalAgreementCell,
-    // },
   ];
 
   const rows: any = processRows(runs, selectedAgeGroup, searchFilter);
@@ -352,8 +268,7 @@ const ResultsTable = ({ runs, raceId, selectedAgeGroup, searchFilter }) => {
         rows={rows}
         columns={columns}
         sx={{ "& .MuiDataGrid-cell": { minWidth: 80 } }}
-        onRowSelectionModelChange={handleRowSelection}
-        rowSelectionModel={selectedRacer ? [selectedRacer.id] : []}
+        disableRowSelectionOnClick
         sortModel={sortModel}
         onSortModelChange={handleSortModelChange}
       />

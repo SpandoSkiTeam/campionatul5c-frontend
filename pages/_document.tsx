@@ -5,11 +5,10 @@ export default class MyDocument extends Document {
     return (
       <Html lang="en">
         <Head>
-          {/* External Script for Google Analytics */}
-          <script
+          {process.env.NODE_ENV === "production" && <script
             async
             src="https://www.googletagmanager.com/gtag/js?id=G-WLEBDLC830"
-          ></script>
+          ></script>}
 
           {/* Google Material Icons */}
           <link
