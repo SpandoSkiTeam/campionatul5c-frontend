@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Git workflow
+
+Create a separate branch before making any change, including documentation, configuration, and automation. Merge changes into `master` only through a pull request. Never commit or push directly to `master`, even when GitHub does not enforce branch protection.
