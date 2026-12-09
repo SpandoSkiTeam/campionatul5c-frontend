@@ -128,9 +128,10 @@ export default function RegistrationConfirmation({ confirmation }: { confirmatio
                 <RaceLogo race={other} />
                 <h3>{other.name}</h3>
                 <RaceDetails race={other} />
-                <p>{open ? `Înscrieri până la ${windowDate.format(new Date(other.closesAt))}`
-                  : upcoming ? `Înscrieri din ${windowDate.format(new Date(other.opensAt))}`
-                  : "În așteptarea regulamentului oficial"}</p>
+                <p>
+                  {!open && <>{upcoming ? "Înscrierile urmează să se deschidă." : "În așteptarea regulamentului oficial"}<br /></>}
+                  Înscrieri până la <time dateTime={other.closesAt}>{windowDate.format(new Date(other.closesAt))}</time>
+                </p>
                 <Link className={styles.secondary} href={`/inscriere/?cursa=${encodeURIComponent(other.id)}`}
                   aria-label={`${open ? "Înscrie-te la" : "Vezi detalii despre"} ${other.name}`}>{open ? "Înscrie-te" : "Vezi detalii"}</Link>
               </article>;
