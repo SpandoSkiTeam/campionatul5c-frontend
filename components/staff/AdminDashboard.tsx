@@ -118,7 +118,7 @@ export default function AdminDashboard({ account, busy, onPassword, onLogout, no
             </Avatar>
             <Box sx={{ display: { xs: "none", sm: "block" }, textAlign: "left", ml: 1.25, maxWidth: 160 }}>
               <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>{account.username}</Typography>
-              <Typography variant="caption" color="text.secondary">{roleName}</Typography>
+              <Typography variant="caption" color="text.secondary">{" "}{roleName}</Typography>
             </Box>
           </Button>
           <Menu anchorEl={accountMenu} open={Boolean(accountMenu)} onClose={() => setAccountMenu(null)}
