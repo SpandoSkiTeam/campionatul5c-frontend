@@ -2,51 +2,20 @@ import React, { useState } from "react";
 import { DataGrid, GridCellParams } from "@mui/x-data-grid";
 import { Icon } from "@mui/material";
 import {
-  calculatePoints,
   getTotalTime,
   mapRunStatus,
   timeStringToMilliseconds,
 } from "@/app/utils/utils";
 
-const renderRun1Cell = (params: GridCellParams) => {
-  const row = params.row;
-  return (
-    <div
-      style={{
-        color: row.statusRun1.color,
-        display: "flex",
-        alignItems: "center",
-      }}
-    >
-      <Icon>{row.statusRun1.iconName}</Icon>
-      <span style={{ marginLeft: 8 }}>
-        {row.runTimeRun1 && row.statusRun1.text === "Finalizat"
-          ? row.runTimeRun1
-          : row.statusRun1.text}
-      </span>
-    </div>
-  );
-};
-
-const renderRun2Cell = (params: GridCellParams) => {
-  // Similar implementation for Run 2
-  const row = params.row;
-  return (
-    <div
-      style={{
-        color: row.statusRun2.color,
-        display: "flex",
-        alignItems: "center",
-      }}
-    >
-      <Icon>{row.statusRun2.iconName}</Icon>
-      <span style={{ marginLeft: 8 }}>
-        {row.runTimeRun2 && row.statusRun2.text === "Finalizat"
-          ? row.runTimeRun2
-          : row.statusRun2.text}
-      </span>
-    </div>
-  );
+const renderRunCell = (run: 1 | 2) => function RunCell({ row }: GridCellParams) {
+  const status = run === 1 ? row.statusRun1 : row.statusRun2;
+  const time = run === 1 ? row.runTimeRun1 : row.runTimeRun2;
+  if (!status) return null;
+  const label = status.text === "Finalizat" && time ? time
+    : status.text === "DSQ" && time ? `DSQ · ${time}` : status.text;
+  return <div style={{ color: status.color, display: "flex", alignItems: "center", gap: 8 }} title={status.description}>
+    <Icon aria-hidden="true">{status.iconName}</Icon><span>{label}</span>
+  </div>;
 };
 
 const renderTotalTimeCell = (params: GridCellParams) => {
@@ -66,123 +35,66 @@ const renderTotalTimeCell = (params: GridCellParams) => {
   );
 };
 
-const runTimeComparator = (v1, v2, cellParams1, cellParams2) => {
-  const time1 = cellParams1?.value;
-  const time2 = cellParams2?.value;
+const runTimeComparator = (a, b) => {
+  if (!a || !b) return a ? -1 : b ? 1 : 0;
+  return timeStringToMilliseconds(a) - timeStringToMilliseconds(b);
+};
 
-  // If both times are present, compare them
-  if (time1 && time2) {
-    return timeStringToMilliseconds(time1) - timeStringToMilliseconds(time2);
-  }
-
-  // Handle cases where one or both times are missing
-  if (!time1) return 1; // Sort nulls to the end
-  if (!time2) return -1; // Sort nulls to the end
-  return 0;
+const displayTime = (time?: string) => {
+  if (!time) return null;
+  const milliseconds = timeStringToMilliseconds(time);
+  return Number.isFinite(milliseconds) && milliseconds >= 0 ? getTotalTime(time) : null;
 };
 
 const processRows = (runs, selectedAgeGroup, searchFilter) => {
-  const racerData = {};
-  runs.forEach((run, index) => {
-    if (!racerData[run.racerId]) {
-      racerData[run.racerId] = {
-        id: index,
-        racerId: run.racerId,
-        racerNumber: run.racerNumber,
-        birthYear: run.racer.birthYear,
-        racerName: run.racer.lastName.trim() + " " + run.racer.firstName.trim(),
-        category: run.racer.category,
-        statusRun1: run.runNumber === 1 ? mapRunStatus(run.status) : "N/A",
-        statusRun2: run.runNumber === 2 ? mapRunStatus(run.status) : "N/A",
-        runTimeRun1:
-          run.runNumber === 1 && run.runTime
-            ? run.runTime.substring(3, run.runTime.length - 4)
-            : null,
-        runTimeRun2:
-          run.runNumber === 2 && run.runTime
-            ? run.runTime.substring(3, run.runTime.length - 4)
-            : null,
-        totalTime: null,
-      };
+  type ResultRow = {
+    id: string; racerNumber: number; birthYear: number; racerName: string; category: string;
+    statusRun1?: ReturnType<typeof mapRunStatus>; statusRun2?: ReturnType<typeof mapRunStatus>;
+    runTimeRun1: string | null; runTimeRun2: string | null; totalTime: string | null; place: number | null;
+  };
+  const rows = new Map<string, ResultRow>();
+  for (const run of runs) {
+    if (!run.racer || (run.runNumber !== 1 && run.runNumber !== 2)) continue;
+    const row: ResultRow = rows.get(run.racerId) ?? {
+      id: run.racerId, racerNumber: run.racerNumber, birthYear: run.racer.birthYear,
+      racerName: `${run.racer.lastName ?? ""} ${run.racer.firstName ?? ""}`.trim(),
+      category: run.racer.category, runTimeRun1: null, runTimeRun2: null, totalTime: null, place: null,
+    };
+    const status = mapRunStatus(run.status);
+    const time = run.status === 2 || run.status === 3 ? displayTime(run.runTime) : null;
+    if (run.runNumber === 1) {
+      row.statusRun1 = status;
+      row.runTimeRun1 = time;
     } else {
-      if (run.runNumber === 1) {
-        racerData[run.racerId].statusRun1 = mapRunStatus(run.status);
-        racerData[run.racerId].runTimeRun1 = run.runTime
-          ? run.runTime.substring(3, run.runTime.length - 4)
-          : null;
-      } else if (run.runNumber === 2) {
-        racerData[run.racerId].statusRun2 = mapRunStatus(run.status);
-        racerData[run.racerId].runTimeRun2 = run.runTime
-          ? run.runTime.substring(3, run.runTime.length - 4)
-          : null;
-      }
-      if (
-        racerData[run.racerId].statusRun1.text === "Finalizat" &&
-        racerData[run.racerId].statusRun2.text === "Finalizat"
-      ) {
-        if (racerData)
-          racerData[run.racerId].totalTime = getTotalTime(
-            racerData[run.racerId].runTimeRun1,
-            racerData[run.racerId].runTimeRun2,
-          );
-      } else {
-        racerData[run.racerId].totalTime = "N/A";
-      }
+      row.statusRun2 = status;
+      row.runTimeRun2 = time;
     }
-  });
+    rows.set(run.racerId, row);
+  }
 
-  const categories: any = Object.values(racerData).reduce(
-    (acc: any, racer: any) => {
-      const category = racer.category;
-      if (!acc[category]) {
-        acc[category] = [];
-      }
-      if (
-        racer.statusRun1.text === "Finalizat" &&
-        racer.statusRun2.text === "Finalizat"
-      )
-        acc[category].push(racer);
-      return acc;
-    },
-    {},
-  );
+  const categories = new Map<string, ResultRow[]>();
+  for (const row of rows.values()) {
+    if (row.statusRun1?.text !== "Finalizat" || row.statusRun2?.text !== "Finalizat" ||
+      !row.runTimeRun1 || !row.runTimeRun2) continue;
+    row.totalTime = getTotalTime(row.runTimeRun1, row.runTimeRun2);
+    const category = categories.get(row.category) ?? [];
+    category.push(row);
+    categories.set(row.category, category);
+  }
 
-  Object.keys(categories).forEach((category) => {
-    // Sort racers by total time within each category
-    categories[category].sort((a, b) => {
-      return (
-        timeStringToMilliseconds(a.totalTime) -
-        timeStringToMilliseconds(b.totalTime)
-      ); // Assuming totalTime is a number, adjust if it's a different format
+  for (const category of categories.values()) {
+    category.sort((a, b) => runTimeComparator(a.totalTime, b.totalTime));
+    let place = 1;
+    category.forEach((row, index) => {
+      if (index && row.totalTime !== category[index - 1].totalTime) place = index + 1;
+      row.place = place;
     });
+  }
 
-    // Assign points based on position
-    categories[category].forEach((racer, index) => {
-      racer.accumulatedPoints = calculatePoints(index + 1);
-    });
-  });
-
-  return Object.values(racerData)
-    .filter((r: any) =>
-      selectedAgeGroup !== "" && selectedAgeGroup !== "Toate"
-        ? selectedAgeGroup.includes(r.category)
-        : true,
-    )
-    .filter((r: any) =>
-      r.racerName.toLowerCase().includes(searchFilter.toLowerCase()),
-    )
-    .sort((a: any, b: any) => {
-      // Check if totalTime is "N/A", convert to a high value for sorting
-      let timeA =
-        a.totalTime === "N/A" ? Number.MAX_VALUE : parseFloat(a.totalTime);
-      let timeB =
-        b.totalTime === "N/A" ? Number.MAX_VALUE : parseFloat(b.totalTime);
-
-      if (timeA !== timeB) return timeA - timeB; // Sort by totalTime if not equal
-
-      // If totalTime is equal or "N/A", sort by racerNumber
-      return a.racerNumber - b.racerNumber;
-    });
+  return [...rows.values()]
+    .filter(row => !selectedAgeGroup || selectedAgeGroup === "Toate" || selectedAgeGroup.includes(row.category))
+    .filter(row => row.racerName.toLowerCase().includes(searchFilter.toLowerCase()))
+    .sort((a, b) => runTimeComparator(a.totalTime, b.totalTime) || a.racerNumber - b.racerNumber);
 };
 
 const ResultsTable = ({ runs, selectedAgeGroup, searchFilter }) => {
@@ -201,11 +113,11 @@ const ResultsTable = ({ runs, selectedAgeGroup, searchFilter }) => {
   };
 
   const columns = [
+    { field: "place", headerName: "Loc", width: 75, type: "number" as const },
     {
       field: "racerNumber",
-      headerName: "#",
-      width: 65,
-      minWidth: 65,
+      headerName: "Nr. concurs",
+      width: 110,
     },
     {
       field: "racerName",
@@ -216,40 +128,34 @@ const ResultsTable = ({ runs, selectedAgeGroup, searchFilter }) => {
     },
     {
       field: "runTimeRun1",
-      headerName: "Run 1",
-      width: 150,
-      renderCell: renderRun1Cell,
+      headerName: "Manșa 1",
+      width: 165,
+      renderCell: renderRunCell(1),
       sortable: true,
       sortComparator: runTimeComparator,
     },
     {
       field: "runTimeRun2",
-      headerName: "Run 2",
-      width: 150,
-      renderCell: renderRun2Cell,
+      headerName: "Manșa 2",
+      width: 165,
+      renderCell: renderRunCell(2),
       sortable: true,
       sortComparator: runTimeComparator,
     },
     {
       field: "totalTime",
-      headerName: "Total Time",
+      headerName: "Timp total",
+      sortComparator: runTimeComparator,
       width: 150,
       renderCell: renderTotalTimeCell,
     },
     { field: "category", headerName: "Categorie", width: 150, minWidth: 120 },
     {
       field: "birthYear",
-      headerName: "Anul nasteri",
+      headerName: "Anul nașterii",
       width: 150,
       minWidth: 120,
     },
-    // TO BE ACTIVATED WHEN USED IN THE CONTEXT OF A CHAMPIONSHIP
-    // {
-    //   field: "accumulatedPoints",
-    //   headerName: "Puncte",
-    //   width: 150,
-    //   valueGetter: (params) => params.row.accumulatedPoints || 0,
-    // },
   ];
 
   const rows: any = processRows(runs, selectedAgeGroup, searchFilter);

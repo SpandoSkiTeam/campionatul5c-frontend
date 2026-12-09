@@ -88,6 +88,9 @@ export type PublicRace = {
   opensAt: string;
   closesAt: string;
   acceptingRegistrations: boolean;
+  logoUrl?: string | null;
+  location?: string | null;
+  startTime?: string | null;
   regulationVersion?: number | null;
   hasPublicRegulation?: boolean;
 };
@@ -101,17 +104,24 @@ export const getStaffRegulationUrl = (raceId: string) =>
 export const getRaceRegistrationUrl = (raceId: string) =>
   new URL(`/inscriere/?cursa=${encodeURIComponent(raceId)}`, window.location.origin).href;
 
+export class RegistrationResponseError extends Error {
+  constructor(message: string, readonly status: number, readonly regulationChanged: boolean) {
+    super(message);
+  }
+}
+
 async function publicRequest<T>(path = "", data?: Registration): Promise<T> {
   const response = await fetch(`${baseUrl}/registration/races${path}`, {
     method: data ? "POST" : "GET",
     headers: data ? { "Content-Type": "application/json" } : undefined,
     body: data ? JSON.stringify(data) : undefined,
-  });
+  }).catch(() => { throw new Error("Conexiunea cu serverul nu a reușit. Verifică internetul și încearcă din nou."); });
   if (!response.ok) {
     const problem = await response.json().catch(() => undefined);
-    throw new Error(Array.isArray(problem?.errors)
-      ? problem.errors.join(" ")
-      : "Verifică datele și încearcă din nou.");
+    const message = Array.isArray(problem?.errors) ? problem.errors.join(" ")
+      : "Verifică datele și încearcă din nou.";
+    throw new RegistrationResponseError(message, response.status, response.status === 409
+      && (message.includes("versiunea curentă a regulamentului") || message.includes("după publicarea regulamentului oficial")));
   }
   return response.json();
 }

@@ -70,7 +70,7 @@ export default function BibControls({ raceId, view, canEditShared, refresh }: Pr
       <Button variant="contained" disabled={busy} onClick={() => run(async () => {
         const { count } = await raceDayRequest<{ count: number }>(raceId, "bibs/assign", {});
         return count === 0 ? "Toate înscrierile au deja un număr." : `Numere nou atribuite: ${count}.`;
-      })}>Atribuie bavete participanților fără număr</Button>
+      })}>Atribuie numere de concurs participanților fără număr</Button>
     </Stack>
   );
 }
