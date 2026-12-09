@@ -1,3 +1,7 @@
+import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import HowToRegOutlinedIcon from "@mui/icons-material/HowToRegOutlined";
+import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
+import UndoRoundedIcon from "@mui/icons-material/UndoRounded";
 import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
 import PersonAddOutlinedIcon from "@mui/icons-material/PersonAddOutlined";
 import PinOutlinedIcon from "@mui/icons-material/PinOutlined";
@@ -10,6 +14,7 @@ import RegistrationForm from "@/components/registration/RegistrationForm";
 import { type Receipt, type Registration, type RegistrationRow, type StaffRace } from "@/components/registration/registrationApi";
 import BibControls from "./BibControls";
 import StartList from "./StartList";
+import StaffActionIcon from "./StaffActionIcon";
 import SigningSheets from "./SigningSheets";
 import { raceDayRequest, type RaceDayView } from "./raceDayApi";
 import { staffRequest } from "./staffApi";
@@ -192,17 +197,22 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
     color={row.checkedInAt ? "success" : "default"}
     label={row.checkedInAt ? `Validat · ${checkInTime.format(new Date(row.checkedInAt))}` : "În așteptare"} />;
   const name = (row: RegistrationRow) => `${row.lastName} ${row.firstName}`;
-  const actions = (row: RegistrationRow) => <Stack direction="row" sx={{ justifyContent: { lg: "flex-end" }, flexWrap: "wrap", gap: 0.5 }}>
-    <Button size="small" onClick={() => selectAction(row, "bib")}>
-      {row.bibNumber === null ? "Atribuie număr" : "Schimbă numărul"}
-    </Button>
+  const actions = (row: RegistrationRow) => <Stack direction="row" role="group" aria-label={`Acțiuni pentru ${name(row)}`}
+    sx={{ justifyContent: { lg: "flex-end" }, flexWrap: "wrap", gap: 0.5 }}>
+    <StaffActionIcon label={row.bibNumber === null ? "Atribuie număr" : "Schimbă numărul"} subject={name(row)}
+      icon={<PinOutlinedIcon fontSize="small" />} onClick={() => selectAction(row, "bib")} />
     {row.checkedInAt ? <>
-      <Button size="small" onClick={() => selectAction(row, "status")}>Statut rezultat</Button>
-      <Button size="small" onClick={() => selectAction(row, "undo")}>Anulează check-in</Button>
-    </> : <Button size="small" variant="outlined" disabled={!view.isRaceDay || row.bibNumber === null}
-      onClick={() => selectAction(row, "check-in")}>Validează check-in</Button>}
-    <Button size="small" color="error" aria-label={`Șterge înscrierea · ${name(row)}`}
-      onClick={() => selectAction(row, "remove")}>Șterge înscrierea</Button>
+      <StaffActionIcon label="Statut rezultat" subject={name(row)} icon={<FactCheckOutlinedIcon fontSize="small" />}
+        onClick={() => selectAction(row, "status")} />
+      <StaffActionIcon label="Anulează check-in" subject={name(row)} icon={<UndoRoundedIcon fontSize="small" />}
+        onClick={() => selectAction(row, "undo")} />
+    </> : <StaffActionIcon label="Validează check-in" subject={name(row)} color="success"
+      icon={<HowToRegOutlinedIcon fontSize="small" />} onClick={() => selectAction(row, "check-in")}
+      disabled={!view.isRaceDay || row.bibNumber === null}
+      hint={!view.isRaceDay ? "Validarea este disponibilă în ziua cursei." :
+        row.bibNumber === null ? "Atribuie mai întâi un număr de concurs." : undefined} />}
+    <StaffActionIcon label="Șterge înscrierea" subject={name(row)} color="error"
+      icon={<DeleteOutlinedIcon fontSize="small" />} onClick={() => selectAction(row, "remove")} />
   </Stack>;
 
   return (
