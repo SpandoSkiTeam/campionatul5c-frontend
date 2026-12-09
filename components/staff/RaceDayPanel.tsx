@@ -5,7 +5,7 @@ import {
   Alert, Box, Button, Checkbox, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel,
   LinearProgress, MenuItem, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography,
 } from "@mui/material";
-import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from "react";
+import { type FormEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import RegistrationForm from "@/components/registration/RegistrationForm";
 import { type Receipt, type Registration, type RegistrationRow, type StaffRace } from "@/components/registration/registrationApi";
 import BibControls from "./BibControls";
@@ -14,7 +14,7 @@ import SigningSheets from "./SigningSheets";
 import { raceDayRequest, type RaceDayView } from "./raceDayApi";
 import { staffRequest } from "./staffApi";
 
-type Action = "bib" | "check-in" | "undo" | "status";
+type Action = "bib" | "check-in" | "undo" | "status" | "remove";
 type RaceTool = "bibs" | "sheets" | "walk-in" | "start-list";
 const checkInTime = new Intl.DateTimeFormat("ro-RO", { timeStyle: "short", timeZone: "Europe/Bucharest" });
 const actionLabels: Record<Action, string> = {
@@ -22,28 +22,37 @@ const actionLabels: Record<Action, string> = {
   "check-in": "Validează check-in-ul",
   undo: "Anulează check-in-ul",
   status: "Statut în rezultate",
+  remove: "Șterge înscrierea",
 };
 
-function RacerActionDialog({ row, action, raceId, refresh, onClose }: {
+function RacerActionDialog({ row, action, raceId, refresh, onClose, onRemoved }: {
   row: RegistrationRow;
   action: Action;
   raceId: string;
   refresh: () => Promise<void>;
   onClose: () => void;
+  onRemoved: () => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const removal = action === "remove";
+  const removalBlocked = removal && Boolean(row.checkedInAt);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy) return;
+    if (busy || removalBlocked) return;
     const data = new FormData(event.currentTarget);
+    const reason = String(data.get("reason") ?? "").trim();
+    if (removal && !reason) {
+      setError("Completează motivul ștergerii înscrierii.");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
       if (action === "bib") {
         await raceDayRequest(raceId, `bibs/${row.racerId}`, {
-          number: Number(data.get("bib")), reason: String(data.get("reason") ?? "").trim() || null,
+          number: Number(data.get("bib")), reason: reason || null,
         });
       } else if (action === "check-in") {
         await raceDayRequest(raceId, `check-in/${row.racerId}`, {
@@ -53,8 +62,11 @@ function RacerActionDialog({ row, action, raceId, refresh, onClose }: {
         await raceDayRequest(raceId, `results/${row.racerId}/status`, {
           runNumber: Number(data.get("runNumber")), status: String(data.get("status")),
         });
+      } else if (removal) {
+        await raceDayRequest(raceId, `registrations/${row.racerId}/remove`, { confirmedAt: row.confirmedAt, reason });
+        onRemoved();
       } else {
-        await raceDayRequest(raceId, `check-in/${row.racerId}/undo`, { reason: String(data.get("reason")).trim() });
+        await raceDayRequest(raceId, `check-in/${row.racerId}/undo`, { reason });
       }
       onClose();
       void refresh();
@@ -66,19 +78,25 @@ function RacerActionDialog({ row, action, raceId, refresh, onClose }: {
   }
 
   return (
-    <Dialog open fullWidth maxWidth="xs" onClose={() => { if (!busy) onClose(); }} aria-labelledby="racer-action-title">
+    <Dialog open fullWidth maxWidth="xs" onClose={() => { if (!busy) onClose(); }} aria-labelledby="racer-action-title" aria-describedby={removal ? "remove-registration-description" : undefined}>
       <Box component="form" onSubmit={submit}>
         <DialogTitle id="racer-action-title">{actionLabels[action]}</DialogTitle>
         <DialogContent>
           <Stack spacing={1.5} sx={{ pt: 0.5 }}>
             <Typography>{row.lastName} {row.firstName} · {row.ageGroup}</Typography>
             {error && <Alert severity="error">{error}</Alert>}
+            {removal && <Typography id="remove-registration-description" color="text.secondary">
+              {removalBlocked
+                ? "Pentru a șterge înscrierea, anulează mai întâi check-in-ul. Înscrierile cu manșe cronometrate sunt protejate."
+                : "Participantul va dispărea din lista acestei curse. Înscrierea la alte curse și documentele deja emise se păstrează."}
+            </Typography>}
             {action === "bib" && (
               <TextField name="bib" label="Număr de concurs" defaultValue={row.bibNumber ?? ""} type="number" required
                 slotProps={{ htmlInput: { min: 1, max: 2_147_483_647, step: 1 } }} />
             )}
-            {((action === "bib" && row.checkedInAt) || action === "undo") && (
-              <TextField name="reason" label="Motiv" required slotProps={{ htmlInput: { maxLength: 300 } }} />
+            {((action === "bib" && row.checkedInAt) || action === "undo" || (removal && !removalBlocked)) && (
+              <TextField name="reason" label={removal ? "Motivul ștergerii" : "Motiv"} required
+                disabled={busy} slotProps={{ htmlInput: { maxLength: 300 } }} />
             )}
             {action === "status" && <>
               <TextField name="runNumber" select label="Manșa" defaultValue="1">
@@ -99,10 +117,10 @@ function RacerActionDialog({ row, action, raceId, refresh, onClose }: {
           </Stack>
         </DialogContent>
         <DialogActions>
-          <Button type="button" onClick={onClose} disabled={busy}>Renunță</Button>
-          <Button type="submit" variant="contained" disabled={busy}>
-            {action === "check-in" ? "Validează" : "Salvează modificarea"}
-          </Button>
+          <Button type="button" onClick={onClose} disabled={busy} autoFocus={removal}>{removalBlocked ? "Închide" : "Renunță"}</Button>
+          {!removalBlocked && <Button type="submit" variant="contained" color={removal ? "error" : "primary"} disabled={busy}>
+            {removal ? busy ? "Se șterge…" : "Șterge înscrierea" : action === "check-in" ? "Validează" : "Salvează modificarea"}
+          </Button>}
         </DialogActions>
       </Box>
     </Dialog>
@@ -128,6 +146,8 @@ function RaceToolDialog({ title, open, onClose, keepMounted, children }: {
 export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace; canEditShared: boolean }) {
   const [view, setView] = useState<RaceDayView | null>(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const searchInput = useRef<HTMLInputElement>(null);
   const [search, setSearch] = useState("");
   const [tool, setTool] = useState<RaceTool | null>(null);
   const [racerAction, setRacerAction] = useState<{ row: RegistrationRow; action: Action } | null>(null);
@@ -156,7 +176,16 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
     [row.bibNumber, `${row.lastName} ${row.firstName}`, `${row.firstName} ${row.lastName}`, row.ageGroup]
       .some(value => String(value ?? "").toLocaleLowerCase("ro").includes(term)));
   const checkedIn = view.entries.filter(row => row.checkedInAt).length;
-  const selectAction = (row: RegistrationRow, action: Action) => setRacerAction({ row, action });
+  const selectAction = (row: RegistrationRow, action: Action) => {
+    setNotice("");
+    setRacerAction({ row, action });
+  };
+
+  function removed(row: RegistrationRow) {
+    setView(current => current ? { ...current, entries: current.entries.filter(entry => entry.racerId !== row.racerId) } : current);
+    setNotice(`Înscrierea pentru ${name(row)} a fost ștearsă.`);
+    requestAnimationFrame(() => searchInput.current?.focus());
+  }
 
   const empty = term ? "Niciun participant nu corespunde căutării." : "Nicio înscriere găsită.";
   const status = (row: RegistrationRow) => <Chip size="small" variant={row.checkedInAt ? "filled" : "outlined"}
@@ -172,6 +201,8 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
       <Button size="small" onClick={() => selectAction(row, "undo")}>Anulează check-in</Button>
     </> : <Button size="small" variant="outlined" disabled={!view.isRaceDay || row.bibNumber === null}
       onClick={() => selectAction(row, "check-in")}>Validează check-in</Button>}
+    <Button size="small" color="error" aria-label={`Șterge înscrierea · ${name(row)}`}
+      onClick={() => selectAction(row, "remove")}>Șterge înscrierea</Button>
   </Stack>;
 
   return (
@@ -193,7 +224,8 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
         </Stack>
       </Stack>
       {error && <Alert severity="error">{error}</Alert>}
-      <TextField size="small" label="Caută participanți" placeholder="Număr, nume sau categorie" value={search}
+      {notice && <Alert severity="success">{notice}</Alert>}
+      <TextField inputRef={searchInput} size="small" label="Caută participanți" placeholder="Număr, nume sau categorie" value={search}
         onChange={event => setSearch(event.target.value)} sx={{ maxWidth: 450 }} />
       {!view.isRaceDay && <Typography variant="body2" color="text.secondary">Validarea check-in-ului este disponibilă în ziua cursei.</Typography>}
       <Stack component="ul" spacing={1} aria-label="Participanți înscriși"
@@ -277,7 +309,8 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
         <RegistrationForm raceDate={race.raceDate} submit={add} />
       </RaceToolDialog>
       {racerAction && (
-        <RacerActionDialog {...racerAction} raceId={race.id} refresh={refreshRoster} onClose={() => setRacerAction(null)} />
+        <RacerActionDialog {...racerAction} raceId={race.id} refresh={refreshRoster}
+          onRemoved={() => removed(racerAction.row)} onClose={() => setRacerAction(null)} />
       )}
     </Stack>
   );

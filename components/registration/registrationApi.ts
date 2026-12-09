@@ -77,6 +77,7 @@ export type RegistrationRow = {
   guardianName: string | null;
   contactEmail: string;
   contactPhone: string;
+  confirmedAt: string;
   walkIn: boolean;
   bibNumber: number | null;
   checkedInAt: string | null;
