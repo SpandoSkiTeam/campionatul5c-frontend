@@ -13,6 +13,7 @@ import { enqueueErrorSnackbar, enqueueSuccessSnackbar } from "@/components/Snack
 import { RaceLogoPreview } from "./RaceLogoField";
 import RaceSettingsForm from "./RaceSettingsForm";
 import RegulationPreview from "./RegulationPreview";
+import StaffActionIcon from "./StaffActionIcon";
 import { staffRequest } from "./staffApi";
 
 const raceDate = new Intl.DateTimeFormat("ro-RO", { dateStyle: "long", timeZone: "UTC" });
@@ -115,15 +116,16 @@ export default function RaceSettingsPanel({ races, seasons, onSave, onDelete, di
                   </Typography>
                 </Box>
               </Stack>
-              <Stack direction="row" sx={{ ml: { sm: "auto" }, flexWrap: "wrap", gap: 0.5 }}>
-                <Button startIcon={<EditOutlinedIcon />} aria-label={`Editează · ${race.name}`}
-                  onClick={() => { setMessage(""); setEditor({ race }); window.scrollTo(0, 0); }}>Editează</Button>
-                <Button startIcon={<DescriptionOutlinedIcon />} aria-label={`Regulament · ${race.name}`}
-                  onClick={() => { setRegulationRace(race); window.scrollTo(0, 0); }}>Regulament</Button>
-                <Button startIcon={<ContentCopyOutlinedIcon />} aria-label={`Link înscriere · ${race.name}`}
-                  onClick={() => void copyRegistration(race)}>Link înscriere</Button>
-                <Button startIcon={<DeleteOutlineIcon />} color="error" aria-label={`Șterge cursa ${race.name}`}
-                  onClick={() => { setDeleteError(""); setPendingDelete(race); }}>Șterge</Button>
+              <Stack direction="row" role="group" aria-label={`Acțiuni pentru ${race.name}`}
+                sx={{ ml: { sm: "auto" }, flexWrap: "wrap", gap: 0.5 }}>
+                <StaffActionIcon label="Editează cursa" subject={race.name} icon={<EditOutlinedIcon fontSize="small" />}
+                  onClick={() => { setMessage(""); setEditor({ race }); window.scrollTo(0, 0); }} />
+                <StaffActionIcon label="Regulament" subject={race.name} icon={<DescriptionOutlinedIcon fontSize="small" />}
+                  onClick={() => { setRegulationRace(race); window.scrollTo(0, 0); }} />
+                <StaffActionIcon label="Copiază linkul de înscriere" subject={race.name} icon={<ContentCopyOutlinedIcon fontSize="small" />}
+                  onClick={() => void copyRegistration(race)} />
+                <StaffActionIcon label="Șterge cursa" subject={race.name} color="error" icon={<DeleteOutlineIcon fontSize="small" />}
+                  onClick={() => { setDeleteError(""); setPendingDelete(race); }} />
               </Stack>
             </Box>
           ))}
