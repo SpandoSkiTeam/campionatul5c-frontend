@@ -1,74 +1,105 @@
-import { Alert, Box, Button, LinearProgress, MenuItem, Paper, Stack, TextField, Typography } from "@mui/material";
-import Head from "next/head";
+import { Alert, LinearProgress, MenuItem, Stack, TextField } from "@mui/material";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import RegistrationForm from "@/components/registration/RegistrationForm";
+import RegistrationLayout, { RaceDetails, RaceLogo, raceDate, windowDate } from "@/components/registration/RegistrationLayout";
+import RegistrationConfirmation, { confirmationKey, type Confirmation } from "@/components/registration/RegistrationConfirmation";
 import { getPublicRace, getPublicRegulationUrl, listPublicRaces, register, type PublicRace } from "@/components/registration/registrationApi";
-
-const raceDate = new Intl.DateTimeFormat("ro-RO", { dateStyle: "long", timeZone: "Europe/Bucharest" });
-const windowDate = new Intl.DateTimeFormat("ro-RO", {
-  dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Bucharest",
-});
+import styles from "@/components/registration/registration.module.css";
 
 export default function RegistrationPage() {
+  const router = useRouter();
+  const raceId = typeof router.query.cursa === "string" ? router.query.cursa : undefined;
+  return <RegistrationPageContent key={raceId ?? ""} raceId={raceId} ready={router.isReady} />;
+}
+
+function RegistrationPageContent({ raceId, ready }: { raceId?: string; ready: boolean }) {
+  const router = useRouter();
   const [races, setRaces] = useState<PublicRace[]>([]);
   const [selectedId, setSelectedId] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
-  const [dedicated, setDedicated] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [confirmation, setConfirmation] = useState<Confirmation>();
 
   useEffect(() => {
-    const raceId = new URLSearchParams(window.location.search).get("cursa");
+    if (!ready) return;
+    let active = true;
     const request = raceId ? getPublicRace(raceId).then(race => [race]) : listPublicRaces();
     request.then(items => {
-      setDedicated(Boolean(raceId));
-      setRaces(items);
+      if (active) setRaces(items);
     }).catch(() => {
-      if (raceId) setUnavailable(true);
-      else setError(true);
-    }).finally(() => setLoading(false));
-  }, []);
+      if (active) setError(true);
+    }).finally(() => {
+      if (active) setLoading(false);
+    });
+    return () => { active = false; };
+  }, [ready, raceId]);
 
+  if (confirmation) return <RegistrationConfirmation confirmation={confirmation} />;
   const selected = races.find(race => race.id === selectedId)
-    ?? races.find(race => race.acceptingRegistrations)
+    ?? races.find(race => race.acceptingRegistrations && race.regulationVersion)
     ?? races[0];
+  const canRegister = selected?.acceptingRegistrations && Boolean(selected.regulationVersion);
 
   return (
-    <Box component="main" sx={{ minHeight: "100vh", bgcolor: "background.default", p: { xs: 2, sm: 4 } }}>
-      <Head><title>Înscriere · Campionatul 5C</title></Head>
-      <Paper sx={{ maxWidth: 680, mx: "auto", px: { xs: 2, sm: 4 }, py: 4 }}>
-        <Stack spacing={3}>
-          <Typography component="h1" variant="h4">{dedicated && selected ? `Înscriere · ${selected.name}` : "Înscriere la Campionatul 5C"}</Typography>
-          <Link href="/">Rezultate curse</Link>
-          {loading && <LinearProgress aria-label="Se încarcă cursele" />}
-          {error && <Alert severity="error">Cursele nu pot fi încărcate momentan.</Alert>}
-          {unavailable && <Alert severity="info">Acest formular de înscriere nu este disponibil. <Link href="/inscriere/">Vezi cursele disponibile</Link></Alert>}
-          {!loading && !error && !unavailable && !selected && <Alert severity="info">Nu sunt curse cu înscrieri programate.</Alert>}
-          {selected && (
-            <>
-              {!dedicated && <TextField select label="Cursa" value={selected.id} onChange={event => setSelectedId(event.target.value)}>
-                {races.map(race => (
-                  <MenuItem key={race.id} value={race.id}>{race.name} · {raceDate.format(new Date(race.raceDate))}</MenuItem>
-                ))}
+    <RegistrationLayout title={selected ? `Înscriere la ${selected.name}` : "Înscriere"}
+      back={raceId ? { href: "/inscriere/", label: "Toate cursele" } : { href: "/", label: "Rezultate curse" }}>
+      <div className={styles.grid}>
+        <header className={styles.hero}>
+          <RaceLogo race={selected} />
+          <div className={styles.eyebrow}>Campionatul 5C</div>
+          <h1>{selected ? selected.name : "Înscriere la concurs"}</h1>
+          {selected && <>
+            <RaceDetails race={selected} />
+            <p className={styles.deadline}>
+              Înscrieri între {windowDate.format(new Date(selected.opensAt))} și {windowDate.format(new Date(selected.closesAt))}, ora României.
+            </p>
+          </>}
+        </header>
+        <section className={styles.panel} aria-labelledby="registration-heading">
+          <h2 id="registration-heading">Înscriere la cursă</h2>
+          <Stack spacing={2.5}>
+            {loading && <LinearProgress aria-label="Se încarcă informațiile despre curse" />}
+            {error && <Alert severity="error">
+              {raceId ? "Formularul nu poate fi încărcat." : "Cursele nu pot fi încărcate momentan."}{" "}
+              {raceId ? <Link href="/inscriere/">Vezi cursele disponibile</Link> :
+                <button type="button" className={styles.secondary} onClick={() => router.reload()}>Încearcă din nou</button>}
+            </Alert>}
+            {!loading && !error && !selected && <Alert severity="info">Momentan nu sunt curse cu înscrieri programate.</Alert>}
+            {selected && <>
+              {!raceId && races.length > 1 && <TextField select disabled={submitting} label="Alege cursa" value={selected.id} onChange={event => setSelectedId(event.target.value)}>
+                {races.map(race => <MenuItem key={race.id} value={race.id}>{race.name} · {raceDate.format(new Date(race.raceDate))}</MenuItem>)}
               </TextField>}
-              <Typography>
-                Înscrieri între {windowDate.format(new Date(selected.opensAt))} și {windowDate.format(new Date(selected.closesAt))}, ora României.
-              </Typography>
-              {selected.hasPublicRegulation && <Button component="a" href={getPublicRegulationUrl(selected.id, selected.regulationVersion)} variant="outlined" sx={{ alignSelf: "flex-start" }}>
-                Descarcă regulamentul PDF
-              </Button>}
-              {selected.acceptingRegistrations ? (
-                <>
-                  <Typography>Înscrierea este confirmată automat dacă datele sunt valide și concurentul se încadrează într-o categorie. Acordul parental se semnează la check-in.</Typography>
-                  <RegistrationForm key={`${selected.id}-${selected.regulationVersion ?? ""}`}
-                    regulationVersion={selected.regulationVersion} submit={entry => register(selected.id, entry)} />
-                </>
-              ) : <Alert severity="info">Înscrierile nu sunt deschise pentru această cursă.</Alert>}
-            </>
-          )}
-        </Stack>
-      </Paper>
-    </Box>
+              {canRegister ? <>
+                <p className={styles.intro}>Completează datele concurentului. Pentru minori, acordul parental se semnează la validarea înscrierii, în ziua cursei.</p>
+                <RegistrationForm key={selected.id} raceDate={selected.raceDate} regulation={selected} submit={entry => register(selected.id, entry)}
+                  onBusyChange={setSubmitting}
+                  onRegulationChanged={async () => {
+                    const refreshed = await getPublicRace(selected.id);
+                    if (!refreshed.regulationVersion || refreshed.regulationVersion === selected.regulationVersion) return false;
+                    setRaces(current => current.map(race => race.id === selected.id ? refreshed : race));
+                    return true;
+                  }}
+                  onConfirmed={receipt => {
+                    const result = { race: selected, ageGroup: receipt.ageGroup, confirmedAt: receipt.confirmedAt };
+                    setConfirmation(result);
+                    try {
+                      sessionStorage.setItem(confirmationKey, JSON.stringify(result));
+                      void router.replace("/inscriere/confirmare/").catch(() => undefined);
+                    } catch { /* The confirmation can also render when storage is disabled. */ }
+                  }} />
+              </> : <>
+                <Alert severity="info">{selected.acceptingRegistrations
+                  ? "Înscrierea va fi disponibilă după publicarea regulamentului oficial."
+                  : "Înscrierile nu sunt deschise pentru această cursă."}</Alert>
+                {selected.hasPublicRegulation && <a className={styles.secondary} href={getPublicRegulationUrl(selected.id, selected.regulationVersion)}>Descarcă regulamentul (PDF)</a>}
+              </>}
+            </>}
+          </Stack>
+        </section>
+      </div>
+    </RegistrationLayout>
   );
 }

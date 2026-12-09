@@ -3,23 +3,25 @@ import PersonAddOutlinedIcon from "@mui/icons-material/PersonAddOutlined";
 import PinOutlinedIcon from "@mui/icons-material/PinOutlined";
 import {
   Alert, Box, Button, Checkbox, Chip, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel,
-  LinearProgress, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography,
+  LinearProgress, MenuItem, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography,
 } from "@mui/material";
 import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from "react";
 import RegistrationForm from "@/components/registration/RegistrationForm";
 import { type Receipt, type Registration, type RegistrationRow, type StaffRace } from "@/components/registration/registrationApi";
 import BibControls from "./BibControls";
+import StartList from "./StartList";
 import SigningSheets from "./SigningSheets";
 import { raceDayRequest, type RaceDayView } from "./raceDayApi";
 import { staffRequest } from "./staffApi";
 
-type Action = "bib" | "check-in" | "undo";
-type RaceTool = "bibs" | "sheets" | "walk-in";
+type Action = "bib" | "check-in" | "undo" | "status";
+type RaceTool = "bibs" | "sheets" | "walk-in" | "start-list";
 const checkInTime = new Intl.DateTimeFormat("ro-RO", { timeStyle: "short", timeZone: "Europe/Bucharest" });
 const actionLabels: Record<Action, string> = {
   bib: "Număr de concurs",
   "check-in": "Validează check-in-ul",
   undo: "Anulează check-in-ul",
+  status: "Statut în rezultate",
 };
 
 function RacerActionDialog({ row, action, raceId, refresh, onClose }: {
@@ -46,6 +48,10 @@ function RacerActionDialog({ row, action, raceId, refresh, onClose }: {
       } else if (action === "check-in") {
         await raceDayRequest(raceId, `check-in/${row.racerId}`, {
           agreementSigned: data.has("agreementSigned"), bibHandedOut: data.has("bibHandedOut"),
+        });
+      } else if (action === "status") {
+        await raceDayRequest(raceId, `results/${row.racerId}/status`, {
+          runNumber: Number(data.get("runNumber")), status: String(data.get("status")),
         });
       } else {
         await raceDayRequest(raceId, `check-in/${row.racerId}/undo`, { reason: String(data.get("reason")).trim() });
@@ -74,10 +80,20 @@ function RacerActionDialog({ row, action, raceId, refresh, onClose }: {
             {((action === "bib" && row.checkedInAt) || action === "undo") && (
               <TextField name="reason" label="Motiv" required slotProps={{ htmlInput: { maxLength: 300 } }} />
             )}
+            {action === "status" && <>
+              <TextField name="runNumber" select label="Manșa" defaultValue="1">
+                <MenuItem value="1">Manșa 1</MenuItem><MenuItem value="2">Manșa 2</MenuItem>
+              </TextField>
+              <TextField name="status" select label="Statut" defaultValue="" required>
+                <MenuItem value="DNS">DNS · Nu a luat startul</MenuItem>
+                <MenuItem value="DNF">DNF · Nu a terminat</MenuItem>
+                <MenuItem value="DSQ">DSQ · Descalificat</MenuItem>
+              </TextField>
+            </>}
             {action === "check-in" && (
               <Stack>
                 <FormControlLabel control={<Checkbox name="agreementSigned" required />} label="Acordul pe hârtie a fost semnat" />
-                <FormControlLabel control={<Checkbox name="bibHandedOut" required />} label={`Baveta cu numărul ${row.bibNumber} a fost predată`} />
+                <FormControlLabel control={<Checkbox name="bibHandedOut" required />} label={`Numărul de concurs ${row.bibNumber} a fost predat`} />
               </Stack>
             )}
           </Stack>
@@ -153,6 +169,7 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
         </Box>
         <Stack direction="row" sx={{ alignItems: "flex-start", flexWrap: "wrap", gap: 1 }}>
           <Button variant="outlined" startIcon={<PinOutlinedIcon />} onClick={() => setTool("bibs")}>Numere lipsă</Button>
+          <Button variant="outlined" onClick={() => setTool("start-list")}>Lista de start</Button>
           <Button variant="outlined" startIcon={<DownloadOutlinedIcon />} onClick={() => setTool("sheets")}>Export semnături</Button>
           <Button variant="contained" startIcon={<PersonAddOutlinedIcon />} onClick={() => setTool("walk-in")}>
             Înscriere la fața locului
@@ -204,7 +221,10 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
                   <Stack direction="row" spacing={0.5} sx={{ justifyContent: "flex-end", whiteSpace: "nowrap" }}>
                     <Button size="small" onClick={() => selectAction(row, "bib")}>{row.bibNumber === null ? "Atribuie număr" : "Schimbă numărul"}</Button>
                     {row.checkedInAt ? (
-                      <Button size="small" onClick={() => selectAction(row, "undo")}>Anulează</Button>
+                      <>
+                        <Button size="small" onClick={() => selectAction(row, "status")}>Statut rezultat</Button>
+                        <Button size="small" onClick={() => selectAction(row, "undo")}>Anulează</Button>
+                      </>
                     ) : (
                       <Button size="small" variant="outlined" disabled={!view.isRaceDay || row.bibNumber === null}
                         onClick={() => selectAction(row, "check-in")}>Validează</Button>
@@ -216,6 +236,9 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
           </TableBody>
         </Table>
       </TableContainer>
+      <RaceToolDialog title="Lista de start" open={tool === "start-list"} onClose={closeTool}>
+        <StartList raceId={race.id} view={view} refresh={refresh} />
+      </RaceToolDialog>
       <RaceToolDialog title="Numere lipsă" open={tool === "bibs"} onClose={closeTool}>
         <BibControls raceId={race.id} view={view} refresh={refresh} canEditShared={canEditShared} />
       </RaceToolDialog>
@@ -223,7 +246,7 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
         <SigningSheets raceId={race.id} sheets={view.sheets} refresh={refresh} />
       </RaceToolDialog>
       <RaceToolDialog title="Înscriere la fața locului" open={tool === "walk-in"} onClose={closeTool}>
-        <RegistrationForm submit={add} />
+        <RegistrationForm raceDate={race.raceDate} submit={add} />
       </RaceToolDialog>
       {racerAction && (
         <RacerActionDialog {...racerAction} raceId={race.id} refresh={refreshRoster} onClose={() => setRacerAction(null)} />

@@ -31,7 +31,7 @@ import {
   enqueueSuccessSnackbar,
   enqueueWarningSnackbar,
 } from "./Snackbar";
-import { mapRunStatus } from "@/app/utils/utils";
+import { getTotalTime, mapRunStatus } from "@/app/utils/utils";
 
 const TabPanel = (props) => {
   const { children, value, index, ...other } = props;
@@ -179,10 +179,7 @@ const ResultsPage: React.FC = () => {
                     mapRunStatus(updateForRun.status).text
                   } în manșa ${
                     updateForRun.runNumber
-                  } cu timpul ${updateForRun.runTime.substring(
-                    3,
-                    updateForRun.runTime.length - 4,
-                  )}`,
+                  }${updateForRun.runTime ? ` cu timpul ${getTotalTime(updateForRun.runTime)}` : ""}`,
                 );
                 break;
               case 3:
@@ -261,6 +258,15 @@ const ResultsPage: React.FC = () => {
       window.removeEventListener("popstate", handlePopState);
     };
   }, [fetchData]);
+
+  const raceCategories = new Set<string>();
+  for (const run of races[selectedRace]?.runs ?? []) {
+    if (run.racer?.category) raceCategories.add(run.racer.category);
+  }
+  const categories = displayChampionshipResults ? ageGroups : [
+    "Toate", ...Array.from(raceCategories).sort((a, b) => a.localeCompare(b, "ro", { numeric: true })),
+  ];
+  const categoryFilter = categories.includes(selectedAgeGroup) ? selectedAgeGroup : "Toate";
 
   return (
     <Box sx={{ width: "100%", color: "white" }}>
@@ -354,13 +360,14 @@ const ResultsPage: React.FC = () => {
           }}
         >
           <FormControl sx={{ width: "100%", maxWidth: "400px" }}>
-            <InputLabel>Categoria</InputLabel>
+            <InputLabel id="results-category">Categoria</InputLabel>
             <Select
-              value={selectedAgeGroup}
+              labelId="results-category"
+              value={categoryFilter}
               label="Categoria"
               onChange={handleAgeGroupChange}
             >
-              {ageGroups.map((ageGroup, index) => (
+              {categories.map((ageGroup, index) => (
                 <MenuItem key={index} value={ageGroup}>
                   {ageGroup}
                 </MenuItem>
@@ -380,7 +387,7 @@ const ResultsPage: React.FC = () => {
         <Box>
           {displayChampionshipResults ? (
             <ChampionshipResults
-              selectedAgeGroup={selectedAgeGroup}
+              selectedAgeGroup={categoryFilter}
               searchFilter={searchFilter.toLowerCase()}
             />
           ) : (
@@ -414,7 +421,7 @@ const ResultsPage: React.FC = () => {
                   </Box>
                   <ResultsTable
                     runs={race.runs}
-                    selectedAgeGroup={selectedAgeGroup}
+                    selectedAgeGroup={categoryFilter}
                     searchFilter={searchFilter}
                   />
                 </TabPanel>

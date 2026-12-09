@@ -1,64 +1,126 @@
-import { Alert, Button, Checkbox, FormControlLabel, Stack, TextField } from "@mui/material";
-import { type FormEvent, useState } from "react";
-import { type Receipt, type Registration } from "./registrationApi";
+import { Alert, TextField } from "@mui/material";
+import DownloadOutlined from "@mui/icons-material/DownloadOutlined";
+import { type FormEvent, useRef, useState } from "react";
+import { getPublicRegulationUrl, RegistrationResponseError, type PublicRace, type Receipt, type Registration } from "./registrationApi";
+import styles from "./registration.module.css";
 
-export default function RegistrationForm({ submit, regulationVersion }: {
+const localDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bucharest", dateStyle: "short" });
+
+export default function RegistrationForm({ raceDate, regulation, submit, onConfirmed, onRegulationChanged, onBusyChange }: {
+  raceDate: string;
+  regulation?: PublicRace;
   submit: (entry: Registration) => Promise<Receipt>;
-  regulationVersion?: number | null;
+  onConfirmed?: (receipt: Receipt) => void;
+  onRegulationChanged?: () => Promise<boolean>;
+  onBusyChange?: (busy: boolean) => void;
 }) {
+  const pending = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [receipt, setReceipt] = useState<Receipt | null>(null);
+  const [consentError, setConsentError] = useState("");
+  const [birthDate, setBirthDate] = useState("");
+  const [receipt, setReceipt] = useState<Receipt>();
+  const alert = useRef<HTMLDivElement>(null);
+  const [year, month, day] = birthDate.split("-").map(Number);
+  const eighteenthBirthday = year >= 1900 && year <= 9999 && new Date(Date.UTC(year + 18, month - 1, day));
+  if (eighteenthBirthday && eighteenthBirthday.getUTCMonth() !== month - 1) eighteenthBirthday.setUTCDate(0);
+  const minor = Boolean(eighteenthBirthday && eighteenthBirthday.toISOString().slice(0, 10) > raceDate);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending.current) return;
     const form = event.currentTarget;
     const fields = new FormData(form);
+    const value = (name: string) => String(fields.get(name) ?? "").trim();
+    pending.current = true;
     setBusy(true);
+    onBusyChange?.(true);
     setError("");
-    setReceipt(null);
+    setReceipt(undefined);
     try {
       const result = await submit({
-        firstName: String(fields.get("firstName")).trim(),
-        lastName: String(fields.get("lastName")).trim(),
-        cnp: String(fields.get("cnp")).trim(),
-        birthDate: String(fields.get("birthDate")),
-        guardianName: String(fields.get("guardianName")).trim() || null,
-        contactEmail: String(fields.get("contactEmail")).trim(),
-        contactPhone: String(fields.get("contactPhone")).trim(),
+        firstName: value("firstName"),
+        lastName: value("lastName"),
+        cnp: value("cnp"),
+        birthDate: value("birthDate"),
+        guardianName: value("guardianName") || null,
+        contactEmail: value("contactEmail"),
+        contactPhone: value("contactPhone"),
         informationRead: fields.has("informationRead"),
-        acceptedRegulationVersion: fields.has("regulationAccepted") ? regulationVersion ?? undefined : undefined,
+        acceptedRegulationVersion: fields.has("regulationAccepted") ? regulation?.regulationVersion ?? undefined : undefined,
       });
-      form.reset();
-      setReceipt(result);
+      if (onConfirmed) onConfirmed(result);
+      else {
+        form.reset();
+        setBirthDate("");
+        setReceipt(result);
+      }
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : "Înscrierea nu a putut fi confirmată.");
+      if (problem instanceof RegistrationResponseError && problem.regulationChanged && onRegulationChanged) {
+        const updated = await onRegulationChanged().catch(() => false);
+        setError(updated ? "Regulamentul a fost actualizat. Descarcă și acceptă versiunea nouă. Datele completate au fost păstrate."
+          : "Regulamentul nu a putut fi actualizat. Încearcă din nou. Datele completate au fost păstrate.");
+      } else {
+        setError(problem instanceof Error ? problem.message : "Înscrierea nu a putut fi confirmată.");
+      }
+      requestAnimationFrame(() => alert.current?.focus());
     } finally {
+      pending.current = false;
       setBusy(false);
+      onBusyChange?.(false);
     }
   }
 
+  const clearConsentError = () => setConsentError("");
+
   return (
-    <Stack component="form" method="post" onSubmit={onSubmit} spacing={2} autoComplete="off">
-      {error && <Alert severity="error">{error}</Alert>}
+    <form className={styles.form} method="post" onSubmit={onSubmit} autoComplete="off" aria-busy={busy}>
       {receipt && <Alert severity="success">Înscriere confirmată la {receipt.raceName}, categoria {receipt.ageGroup}.</Alert>}
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-        <TextField name="lastName" label="Nume concurent" fullWidth required slotProps={{ htmlInput: { maxLength: 100 } }} />
-        <TextField name="firstName" label="Prenume concurent" fullWidth required slotProps={{ htmlInput: { maxLength: 100 } }} />
-      </Stack>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-        <TextField name="cnp" label="CNP concurent" required fullWidth
-          slotProps={{ htmlInput: { inputMode: "numeric", pattern: "[0-9]{13}", maxLength: 13 } }} />
-        <TextField name="birthDate" label="Data nașterii" type="date" required fullWidth slotProps={{ inputLabel: { shrink: true } }} />
-      </Stack>
-      <TextField name="guardianName" label="Nume părinte sau tutore" helperText="Obligatoriu pentru concurenții minori."
-        slotProps={{ htmlInput: { maxLength: 120 } }} />
-      <TextField name="contactEmail" label="E-mail de contact" type="email" required slotProps={{ htmlInput: { maxLength: 254 } }} />
-      <TextField name="contactPhone" label="Telefon de contact" type="tel" required slotProps={{ htmlInput: { maxLength: 40 } }} />
-      <FormControlLabel control={<Checkbox name="informationRead" required />} label="Am citit informațiile de înscriere." />
-      {regulationVersion && <FormControlLabel control={<Checkbox name="regulationAccepted" required />}
-        label={`Am citit și accept regulamentul oficial de concurs, versiunea ${regulationVersion}.`} />}
-      <Button type="submit" variant="contained" disabled={busy}>Confirmă înscrierea</Button>
-    </Stack>
+      {error && <Alert ref={alert} tabIndex={-1} severity="error">{error}</Alert>}
+      <fieldset className={styles.fieldset} disabled={busy}>
+        <legend>Datele concurentului</legend>
+        {regulation && <p className={styles.required}>Câmpurile marcate cu * sunt obligatorii.</p>}
+        <div className={styles.fields}>
+          <TextField name="lastName" label="Nume" fullWidth required slotProps={{ htmlInput: { maxLength: 100 } }} />
+          <TextField name="firstName" label="Prenume" fullWidth required slotProps={{ htmlInput: { maxLength: 100 } }} />
+          <TextField name="cnp" label="CNP" required fullWidth helperText="13 cifre, fără spații."
+            slotProps={{ htmlInput: { inputMode: "numeric", pattern: "[0-9]{13}", maxLength: 13 } }} />
+          <TextField name="birthDate" label="Data nașterii" type="date" required fullWidth value={birthDate}
+            onChange={event => setBirthDate(event.target.value)}
+            slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: "1900-01-01", max: localDate.format(new Date()) } }} />
+        </div>
+      </fieldset>
+      <fieldset className={styles.fieldset} disabled={busy}>
+        <legend>Date de contact</legend>
+        <div className={styles.fields}>
+          <TextField className={styles.wide} name="guardianName" label="Nume părinte sau tutore" required={minor}
+            helperText="Obligatoriu dacă participantul este minor în ziua cursei."
+            slotProps={{ htmlInput: { maxLength: 120 } }} />
+          <TextField name="contactEmail" label="E-mail" type="email" required autoComplete="email" slotProps={{ htmlInput: { maxLength: 254 } }} />
+          <TextField name="contactPhone" label="Telefon" type="tel" required autoComplete="tel"
+            helperText="Între 7 și 15 cifre. Poți folosi prefixul +40."
+            slotProps={{ htmlInput: { maxLength: 40, pattern: String.raw`[ +\(\).\-]*(?:[0-9][ +\(\).\-]*){7,15}` } }} />
+        </div>
+      </fieldset>
+      <fieldset className={`${styles.fieldset} ${styles.consent}`} disabled={busy} aria-label="Confirmări obligatorii">
+        {regulation && <>
+          <a href={getPublicRegulationUrl(regulation.id, regulation.regulationVersion)}><DownloadOutlined fontSize="small" />Descarcă regulamentul (PDF)</a>
+          <label className={styles.check}>
+            <input key={regulation.regulationVersion} type="checkbox" name="regulationAccepted" required
+              onInvalid={() => setConsentError("Confirmă că ai citit și accepți regulamentul oficial.")}
+              onChange={clearConsentError} />
+            Am citit și sunt de acord cu regulamentul oficial.
+          </label>
+        </>}
+        <label className={styles.check}>
+          <input type="checkbox" name="informationRead" required
+            onInvalid={() => setConsentError(current => current || "Confirmă că ai citit informațiile de înscriere.")}
+            onChange={clearConsentError} />
+          Am citit informațiile de înscriere.
+        </label>
+        {consentError && <p className={styles.consentError} role="alert">{consentError}</p>}
+      </fieldset>
+      <button className={styles.primary} type="submit" disabled={busy}>{busy ? "Se confirmă înscrierea…" : "Confirmă înscrierea"}</button>
+    </form>
   );
 }
