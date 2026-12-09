@@ -43,18 +43,28 @@ export function RaceDetails({ race }: { race: PublicRace }) {
   );
 }
 
+type BackDestination = { href: string; label: string };
+
+export function RegistrationBackLink({ href, label, compact = false }: BackDestination & { compact?: boolean }) {
+  return (
+    <nav aria-label="Navigare înscrieri">
+      <Link className={compact ? styles.inlineBack : styles.back} href={href}>
+        <ArrowBackRounded aria-hidden="true" fontSize="small" />{label}
+      </Link>
+    </nav>
+  );
+}
+
 export default function RegistrationLayout({ title, back, children }: {
   title: string;
-  back: { href: string; label: string };
+  back?: BackDestination;
   children: ReactNode;
 }) {
   return (
     <main className={styles.page} lang="ro">
       <Head><title>{`${title} · Campionatul 5C`}</title></Head>
       <div className={styles.shell}>
-        <nav aria-label="Navigare înscrieri">
-          <Link className={styles.back} href={back.href}><ArrowBackRounded fontSize="small" />{back.label}</Link>
-        </nav>
+        {back && <RegistrationBackLink {...back} />}
         {children}
       </div>
     </main>

@@ -98,3 +98,18 @@
 .recovery { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
 
 .page :global(.MuiOutlinedInput-notchedOutline) { border-color: #8292a4; }
+
+.formHeading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; margin-bottom: 6px; }
+.panel .formHeading h2 { margin: 0; }
+.inlineBack {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px;
+  color: var(--accent); font-size: .85rem; font-weight: 700;
+  text-underline-offset: .17em;
+}
+.inlineBack svg { width: .95em; height: .95em; }
+.inlineBack:hover { color: #0c4668; text-decoration-thickness: 2px; }
+@media (max-width: 490px) {
+  .panel .formHeading h2 { font-size: clamp(1.05rem, 4vw, 1.24rem); }
+  .inlineBack { font-size: .8rem; }
+}
+@media (max-width: 360px) { .entryPanel { padding-inline: 12px; } }

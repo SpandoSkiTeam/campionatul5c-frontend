@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import RegistrationForm from "@/components/registration/RegistrationForm";
-import RegistrationLayout, { RaceDetails, RaceLogo, raceDate, windowDate } from "@/components/registration/RegistrationLayout";
+import RegistrationLayout, { RegistrationBackLink, RaceDetails, RaceLogo, raceDate, windowDate } from "@/components/registration/RegistrationLayout";
 import RegistrationConfirmation, { confirmationKey, type Confirmation } from "@/components/registration/RegistrationConfirmation";
 import { getPublicRace, getPublicRegulationUrl, listPublicRaces, register, RegistrationResponseError, type PublicRace } from "@/components/registration/registrationApi";
 import styles from "@/components/registration/registration.module.css";
@@ -48,7 +48,7 @@ function RegistrationPageContent({ raceId, ready }: { raceId?: string; ready: bo
   const closedMessage = selected?.acceptingRegistrations
     ? "Înscrierea va fi disponibilă după publicarea regulamentului oficial."
     : selected && Date.parse(selected.opensAt) > loadedAt
-      ? `Înscrierile se deschid pe ${windowDate.format(new Date(selected.opensAt))}, ora României.`
+      ? "Înscrierile urmează să se deschidă."
       : "Înscrierile s-au încheiat pentru această cursă.";
 
   function retry() {
@@ -58,8 +58,7 @@ function RegistrationPageContent({ raceId, ready }: { raceId?: string; ready: bo
   }
 
   return (
-    <RegistrationLayout title={selected ? `Înscriere la ${selected.name}` : "Înscriere"}
-      back={raceId ? { href: "/inscriere/", label: "Toate cursele" } : { href: "/", label: "Rezultate curse" }}>
+    <RegistrationLayout title={selected ? `Înscriere la ${selected.name}` : "Înscriere"}>
       <div className={styles.grid}>
         <header className={styles.hero}>
           <RaceLogo race={selected} />
@@ -68,12 +67,16 @@ function RegistrationPageContent({ raceId, ready }: { raceId?: string; ready: bo
           {selected && <>
             <RaceDetails race={selected} />
             <p className={styles.deadline}>
-              Înscrieri între {windowDate.format(new Date(selected.opensAt))} și {windowDate.format(new Date(selected.closesAt))}, ora României.
+              {Date.parse(selected.closesAt) <= loadedAt ? "Înscrierile s-au închis pe " : "Înscrierile se închid pe "}<time dateTime={selected.closesAt}>{windowDate.format(new Date(selected.closesAt))}</time>, ora României.
             </p>
           </>}
         </header>
-        <section className={styles.panel} aria-labelledby="registration-heading">
-          <h2 id="registration-heading">Înscriere la cursă</h2>
+        <section className={`${styles.panel} ${styles.entryPanel}`} aria-labelledby="registration-heading">
+          <div className={styles.formHeading}>
+            <h2 id="registration-heading">Înscriere la cursă</h2>
+            <RegistrationBackLink compact href={raceId ? "/inscriere/" : "/"}
+              label={raceId ? "Toate cursele" : "Rezultate curse"} />
+          </div>
           <Stack spacing={2.5}>
             {loading && <LinearProgress aria-label="Se încarcă informațiile despre curse" />}
             {error && <Alert severity={error === "missing" ? "info" : "error"}>
