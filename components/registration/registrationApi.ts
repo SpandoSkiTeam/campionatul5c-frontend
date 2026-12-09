@@ -59,6 +59,7 @@ export type Registration = {
   lastName: string;
   cnp: string;
   birthDate: string;
+  sex: "F" | "M";
   guardianName: string | null;
   contactEmail: string;
   contactPhone: string;
