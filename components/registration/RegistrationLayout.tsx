@@ -50,7 +50,7 @@ export default function RegistrationLayout({ title, back, children }: {
 }) {
   return (
     <main className={styles.page} lang="ro">
-      <Head><title>{title} · Campionatul 5C</title></Head>
+      <Head><title>{`${title} · Campionatul 5C`}</title></Head>
       <div className={styles.shell}>
         <nav aria-label="Navigare înscrieri">
           <Link className={styles.back} href={back.href}><ArrowBackRounded fontSize="small" />{back.label}</Link>

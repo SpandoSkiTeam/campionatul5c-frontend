@@ -6,8 +6,10 @@ import RaceSettingsPanel from "./RaceSettingsPanel";
 import RaceDayPanel from "./RaceDayPanel";
 import { staffRequest, type StaffRole } from "./staffApi";
 
-export default function RaceWorkspace({ role, section }: {
+export default function RaceWorkspace({ role, section, dirty, onDirty }: {
   role: StaffRole;
+  dirty: boolean;
+  onDirty: (dirty: boolean) => void;
   section: "seasons" | "races" | "race-day";
 }) {
   const [races, setRaces] = useState<StaffRace[]>([]);
@@ -47,10 +49,10 @@ export default function RaceWorkspace({ role, section }: {
   if (error) return <Alert severity="error">{error}</Alert>;
   if (!isSuperAdmin) return race ? <RaceDayPanel key={race.id} race={race} canEditShared={false} />
     : <Alert severity="info">Nu există nicio cursă pentru astăzi sau programată în viitor.</Alert>;
-  if (section === "seasons") return <SeasonSettingsForm seasons={seasons} onSave={saveSeason} />;
+  if (section === "seasons") return <SeasonSettingsForm seasons={seasons} onSave={saveSeason} onDirty={onDirty} />;
 
   if (section === "races") return (
-    <RaceSettingsPanel races={races} seasons={seasons} onSave={saveRace}
+    <RaceSettingsPanel races={races} seasons={seasons} onSave={saveRace} dirty={dirty} onDirty={onDirty}
       onDelete={id => {
         setRaces(previous => previous.filter(item => item.id !== id));
         setSelected(previous => previous === id ? undefined : previous);
@@ -63,7 +65,7 @@ export default function RaceWorkspace({ role, section }: {
   return (
     <Stack spacing={2.5}>
       <Box sx={{ bgcolor: "#edf5fc", border: "1px solid", borderColor: "divider", p: { xs: 1.5, sm: 2 }, borderRadius: 2 }}>
-        <TextField select fullWidth label="Cursă" value={activeRace.id}
+        <TextField select fullWidth id="staff-active-race" label="Cursă" value={activeRace.id}
           sx={{ maxWidth: 480, bgcolor: "background.paper", borderRadius: 1 }}
           onChange={event => setSelected(event.target.value)}>
           {races.map(item => <MenuItem value={item.id} key={item.id}>{item.name} · {item.raceDate}</MenuItem>)}

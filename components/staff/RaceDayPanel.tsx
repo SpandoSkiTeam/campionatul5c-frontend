@@ -158,6 +158,22 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
   const checkedIn = view.entries.filter(row => row.checkedInAt).length;
   const selectAction = (row: RegistrationRow, action: Action) => setRacerAction({ row, action });
 
+  const empty = term ? "Niciun participant nu corespunde căutării." : "Nicio înscriere găsită.";
+  const status = (row: RegistrationRow) => <Chip size="small" variant={row.checkedInAt ? "filled" : "outlined"}
+    color={row.checkedInAt ? "success" : "default"}
+    label={row.checkedInAt ? `Validat · ${checkInTime.format(new Date(row.checkedInAt))}` : "În așteptare"} />;
+  const name = (row: RegistrationRow) => `${row.lastName} ${row.firstName}`;
+  const actions = (row: RegistrationRow) => <Stack direction="row" sx={{ justifyContent: { lg: "flex-end" }, flexWrap: "wrap", gap: 0.5 }}>
+    <Button size="small" onClick={() => selectAction(row, "bib")}>
+      {row.bibNumber === null ? "Atribuie număr" : "Schimbă numărul"}
+    </Button>
+    {row.checkedInAt ? <>
+      <Button size="small" onClick={() => selectAction(row, "status")}>Statut rezultat</Button>
+      <Button size="small" onClick={() => selectAction(row, "undo")}>Anulează check-in</Button>
+    </> : <Button size="small" variant="outlined" disabled={!view.isRaceDay || row.bibNumber === null}
+      onClick={() => selectAction(row, "check-in")}>Validează check-in</Button>}
+  </Stack>;
+
   return (
     <Stack spacing={2.25} component="section" aria-label="Înscrieri confirmate și check-in">
       <Stack direction={{ xs: "column", lg: "row" }} sx={{ justifyContent: "space-between", gap: 1.5 }}>
@@ -177,10 +193,34 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
         </Stack>
       </Stack>
       {error && <Alert severity="error">{error}</Alert>}
-      <TextField size="small" label="Caută după număr, nume sau categorie" value={search}
+      <TextField size="small" label="Caută participanți" placeholder="Număr, nume sau categorie" value={search}
         onChange={event => setSearch(event.target.value)} sx={{ maxWidth: 450 }} />
       {!view.isRaceDay && <Typography variant="body2" color="text.secondary">Validarea check-in-ului este disponibilă în ziua cursei.</Typography>}
-      <TableContainer tabIndex={0} role="region" aria-label="Tabel participanți" sx={{ border: "1px solid", borderColor: "divider", borderRadius: 2 }}>
+      <Stack component="ul" spacing={1} aria-label="Participanți înscriși"
+        sx={{ display: { xs: "flex", lg: "none" }, listStyle: "none", p: 0, m: 0 }}>
+        {visible.length === 0 && <li><Alert severity="info">{empty}</Alert></li>}
+        {visible.map(row => <Stack component="li" key={row.racerId} spacing={1.25}
+          sx={{ border: "1px solid", borderColor: "divider", borderRadius: 2, minWidth: 0, p: 1.5 }}>
+          <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 1 }}>
+            <Box sx={{ minWidth: 0, overflowWrap: "anywhere" }}>
+              <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 700 }}>{name(row)}</Typography>
+              <Typography variant="body2" color="text.secondary">
+                {row.ageGroup} · {row.bibNumber === null ? "Fără număr" : `Nr. ${row.bibNumber}`}
+              </Typography>
+            </Box>
+            {status(row)}
+          </Stack>
+          {actions(row)}
+          <Box component="details" sx={{ overflowWrap: "anywhere", color: "text.secondary",
+            "& summary": { cursor: "pointer", minHeight: 40, display: "list-item", alignContent: "center" } }}>
+            <summary>Date de contact · {row.walkIn ? "La fața locului" : "Online"}</summary>
+            {row.guardianName && <Typography variant="body2">{row.guardianName}</Typography>}
+            <Typography variant="body2">{row.contactEmail}</Typography>
+            <Typography variant="body2">{row.contactPhone}</Typography>
+          </Box>
+        </Stack>)}
+      </Stack>
+      <TableContainer tabIndex={0} role="region" aria-label="Tabel participanți" sx={{ display: { xs: "none", lg: "block" }, border: "1px solid", borderColor: "divider", borderRadius: 2 }}>
         <Table size="small" aria-label="Participanți înscriși" sx={{ minWidth: 750 }}>
           <TableHead sx={{ bgcolor: "#edf5fc", "& .MuiTableCell-root": { fontWeight: 700, whiteSpace: "nowrap" } }}>
             <TableRow>
@@ -196,7 +236,7 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
             {visible.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} align="center" sx={{ py: 3, color: "text.secondary" }}>
-                  {term ? "Niciun participant nu corespunde căutării." : "Nicio înscriere găsită."}
+                  {empty}
                 </TableCell>
               </TableRow>
             )}
@@ -214,22 +254,10 @@ export default function RaceDayPanel({ race, canEditShared }: { race: StaffRace;
                   ))}
                 </TableCell>
                 <TableCell>
-                  <Chip size="small" variant={row.checkedInAt ? "filled" : "outlined"} color={row.checkedInAt ? "success" : "default"}
-                    label={row.checkedInAt ? `Validat · ${checkInTime.format(new Date(row.checkedInAt))}` : "În așteptare"} />
+                  {status(row)}
                 </TableCell>
                 <TableCell align="right">
-                  <Stack direction="row" spacing={0.5} sx={{ justifyContent: "flex-end", whiteSpace: "nowrap" }}>
-                    <Button size="small" onClick={() => selectAction(row, "bib")}>{row.bibNumber === null ? "Atribuie număr" : "Schimbă numărul"}</Button>
-                    {row.checkedInAt ? (
-                      <>
-                        <Button size="small" onClick={() => selectAction(row, "status")}>Statut rezultat</Button>
-                        <Button size="small" onClick={() => selectAction(row, "undo")}>Anulează</Button>
-                      </>
-                    ) : (
-                      <Button size="small" variant="outlined" disabled={!view.isRaceDay || row.bibNumber === null}
-                        onClick={() => selectAction(row, "check-in")}>Validează</Button>
-                    )}
-                  </Stack>
+                  {actions(row)}
                 </TableCell>
               </TableRow>
             ))}

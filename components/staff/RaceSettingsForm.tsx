@@ -1,5 +1,5 @@
 import { Alert, Button, Checkbox, FormControlLabel, Stack, TextField, Typography } from "@mui/material";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { closeSnackbar, enqueueSnackbar } from "notistack";
 import { getRaceRegistrationUrl, type BirthYearGroup, type RaceDraft, type Season, type StaffRace } from "@/components/registration/registrationApi";
 import { enqueueErrorSnackbar, enqueueSuccessSnackbar } from "@/components/Snackbar";
@@ -10,18 +10,22 @@ import { staffRequest } from "./staffApi";
 
 const panel = { p: { xs: 1.5, sm: 2.5 }, border: "1px solid", borderColor: "divider", borderRadius: 2 };
 
-export function SeasonSettingsForm({ seasons, onSave }: {
+export function SeasonSettingsForm({ seasons, onSave, onDirty }: {
   seasons: Season[];
   onSave: (season: Season) => void;
+  onDirty: (dirty: boolean) => void;
 }) {
   const [year, setYear] = useState(() => seasons[0]?.year ?? new Date().getFullYear());
   const [groups, setGroups] = useState<BirthYearGroup[]>(seasons[0]?.ageGroups ?? []);
+  const dirty = groups !== (seasons.find(season => season.year === year)?.ageGroups ?? groups) ||
+    (!seasons.some(season => season.year === year) && groups.length > 0);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     setBusy(true);
     setError("");
     setMessage("");
@@ -31,6 +35,7 @@ export function SeasonSettingsForm({ seasons, onSave }: {
     try {
       const season = await staffRequest<Season>(`races/seasons/${year}`, { ageGroups: groups });
       onSave(season);
+      onDirty(false);
       setGroups(season.ageGroups);
       setMessage("Categoriile sezonului au fost salvate.");
       enqueueSuccessSnackbar("Setări sezon", "Categoriile și ciornele regulamentelor au fost actualizate.");
@@ -45,11 +50,12 @@ export function SeasonSettingsForm({ seasons, onSave }: {
   return (
     <Stack component="form" onSubmit={save} spacing={2}>
       <Typography component="h2" variant="h6">Categorii pe sezon</Typography>
-      {error && <Alert severity="error">{error}</Alert>}
       {message && <Alert severity="success">{message}</Alert>}
-      <TextField type="number" label="An sezon" value={year || ""} required
+      <TextField type="number" label="An sezon" value={year || ""} required disabled={busy}
         slotProps={{ htmlInput: { min: 1900, max: 2199 } }} onChange={event => {
+          if (dirty && !window.confirm("Schimbi sezonul și renunți la modificările nesalvate?")) return;
           const next = Number(event.target.value);
+          onDirty(false);
           setYear(next);
           setGroups(seasons.find(season => season.year === next)?.ageGroups ?? []);
           setMessage("");
@@ -57,18 +63,21 @@ export function SeasonSettingsForm({ seasons, onSave }: {
       <Typography variant="body2" color="text.secondary">
         Anii de naștere sunt inclusivi. Lasă „De la anul” gol pentru o categorie care include și anii anteriori.
       </Typography>
-      <BirthYearGroupFields groups={groups} onChange={setGroups} year={year} disabled={busy} />
-      <Button type="submit" variant="outlined" disabled={busy}>Salvează categoriile sezonului</Button>
+      <BirthYearGroupFields groups={groups} onChange={next => { setGroups(next); onDirty(true); }} year={year} disabled={busy} />
+      {error && <Alert severity="error">{error}</Alert>}
+      <Button type="submit" variant="contained" disabled={busy}>{busy ? "Se salvează…" : "Salvează categoriile sezonului"}</Button>
     </Stack>
   );
 }
 
-export default function RaceSettingsForm({ race, seasons, onSave, onCancel }: {
+export default function RaceSettingsForm({ race, seasons, onSave, onCancel, onDirty }: {
   race?: StaffRace;
   seasons: Season[];
   onSave: (race: StaffRace) => void;
   onCancel: () => void;
+  onDirty: (dirty: boolean) => void;
 }) {
+  const errorRef = useRef<HTMLDivElement>(null);
   const savedRaceDate = race?.raceDate ?? "";
   const [raceDate, setRaceDate] = useState(savedRaceDate);
   const [lockRaceDate, setLockRaceDate] = useState(true);
@@ -112,10 +121,11 @@ export default function RaceSettingsForm({ race, seasons, onSave, onCancel }: {
     });
     try {
       onSave(await staffRequest<StaffRace>(race ? `races/${race.id}` : "races", payload));
+      onDirty(false);
       enqueueSuccessSnackbar("Regulament", "Ciorna regulamentului a fost actualizată.");
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : "Cursa nu a putut fi salvată.");
-      enqueueErrorSnackbar("Regulament", "Ciorna regulamentului nu a fost actualizată.");
+      requestAnimationFrame(() => errorRef.current?.focus());
     } finally {
       closeSnackbar(notification);
       setBusy(false);
@@ -123,11 +133,10 @@ export default function RaceSettingsForm({ race, seasons, onSave, onCancel }: {
   }
 
   return (
-    <Stack component="form" onSubmit={save} spacing={2}>
-      {error && <Alert severity="error">{error}</Alert>}
+    <Stack component="form" onSubmit={save} onChange={() => onDirty(true)} spacing={2} aria-busy={busy}>
       <Stack component="section" spacing={2} sx={panel}>
         <Typography variant="h6" component="h3">Datele cursei</Typography>
-        <TextField name="name" label="Numele cursei" defaultValue={race?.name ?? ""} required />
+        <TextField name="name" label="Numele cursei" defaultValue={race?.name ?? ""} required slotProps={{ htmlInput: { maxLength: 120 } }} />
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
           <TextField name="raceDate" label="Data cursei" type="date" value={raceDateLocked ? savedRaceDate : raceDate}
             onChange={event => setRaceDate(event.target.value)}
@@ -149,7 +158,7 @@ export default function RaceSettingsForm({ race, seasons, onSave, onCancel }: {
             : "Configurează categoriile în Setări sezon înainte de a programa înscrierile."}
           {seasonLocked && " Sezonul rămâne fix după deschiderea înscrierilor."}
         </Typography>
-        <RaceLogoField value={logo} onChange={setLogo} onProcessing={setProcessingLogo} disabled={busy || processingLogo} />
+        <RaceLogoField value={logo} onChange={value => { setLogo(value); onDirty(true); }} onProcessing={setProcessingLogo} disabled={busy || processingLogo} />
         <TextField name="photoAlbumUrl" label="Link album foto" type="url" defaultValue={race?.official?.photoAlbumUrl ?? ""}
           slotProps={{ htmlInput: { maxLength: 2048 } }} />
       </Stack>
@@ -160,7 +169,7 @@ export default function RaceSettingsForm({ race, seasons, onSave, onCancel }: {
             try {
               await navigator.clipboard.writeText(getRaceRegistrationUrl(race.id));
               enqueueSuccessSnackbar("Înscrieri", "Linkul de înscriere a fost copiat.");
-            } catch { setError("Linkul nu a putut fi copiat."); }
+            } catch { enqueueErrorSnackbar("Înscrieri", "Linkul nu a putut fi copiat."); }
           }}>Copiază linkul de înscriere</Button>}
         </Stack>
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
@@ -174,10 +183,12 @@ export default function RaceSettingsForm({ race, seasons, onSave, onCancel }: {
         </Typography>
       </Stack>
       <OfficialRaceFields official={race?.official} schedule={race?.schedule} />
-      <Stack direction="row" spacing={1} sx={{ justifyContent: "flex-end" }}>
+      {error && <Alert ref={errorRef} tabIndex={-1} severity="error">{error}</Alert>}
+      <Stack direction="row" spacing={1} sx={{ justifyContent: "flex-end", flexWrap: "wrap", position: "sticky",
+        bottom: 0, zIndex: 2, py: 1.5, bgcolor: "background.paper", borderTop: "1px solid", borderColor: "divider" }}>
         <Button type="button" disabled={busy} onClick={onCancel}>Renunță</Button>
         <Button type="submit" variant="contained" disabled={busy || processingLogo}>
-          {race ? "Salvează cursa" : "Creează cursa"}
+          {busy ? "Se salvează…" : race ? "Salvează cursa" : "Creează cursa"}
         </Button>
       </Stack>
     </Stack>

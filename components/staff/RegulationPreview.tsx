@@ -1,10 +1,10 @@
 import {
-  Alert, Box, Button, Chip, Divider, LinearProgress, Stack, Table, TableBody, TableCell,
+  Alert, Box, Button, Chip, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Divider, LinearProgress, Stack, Table, TableBody, TableCell, TextField,
   TableContainer, TableHead, TableRow, Typography,
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { getPublicRegulationUrl, getStaffRegulationUrl, type StaffRace } from "@/components/registration/registrationApi";
-import { staffRequest } from "./staffApi";
+import { StaffApiError, staffRequest } from "./staffApi";
 
 type Link = { label: string; url: string };
 type Publication = { number: number; publishedAt: string; fileName: string };
@@ -25,7 +25,7 @@ const date = new Intl.DateTimeFormat("ro-RO", { dateStyle: "long", timeZone: "Eu
 
 function RegulationTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
   return (
-    <TableContainer>
+    <TableContainer sx={{ "& .MuiTableCell-root": { overflowWrap: "anywhere", px: { xs: 0.75, sm: 2 } } }}>
       <Table size="small">
         <TableHead sx={{ bgcolor: "#edf5fc" }}><TableRow>{headers.map(value => <TableCell key={value} scope="col">{value}</TableCell>)}</TableRow></TableHead>
         <TableBody>{rows.map((row, index) => (
@@ -42,24 +42,42 @@ export default function RegulationPreview({ race }: { race: StaffRace }) {
   const [error, setError] = useState("");
   const [publishing, setPublishing] = useState(false);
   const [notice, setNotice] = useState("");
+  const [confirming, setConfirming] = useState(false);
+  const [reload, setReload] = useState(0);
+
+  function refresh() {
+    setError("");
+    setPreview(undefined);
+    setReload(attempt => attempt + 1);
+  }
   useEffect(() => {
     let active = true;
     staffRequest<Preview>(request).then(value => { if (active) setPreview(value); })
       .catch(() => { if (active) setError("Ciorna nu a putut fi încărcată."); });
     return () => { active = false; };
-  }, [request]);
-  if (!preview) return error ? <Alert severity="error">{error}</Alert> : <LinearProgress aria-label="Se încarcă regulamentul" />;
+  }, [request, reload]);
+  if (!preview) return error ? <Alert severity="error" action={<Button onClick={refresh}>Reîncearcă</Button>}>{error}</Alert> : <LinearProgress aria-label="Se încarcă regulamentul" />;
 
   const { document, blockers, publishedVersions } = preview;
 
   async function publish(revision: string) {
+    if (publishing) return;
     setError("");
+    setNotice("");
     setPublishing(true);
     try {
       const result = await staffRequest<Publication>(`${request}/publish`, { revision });
       setNotice(`Versiunea ${result.number} a fost publicată.`);
-      setPreview(await staffRequest<Preview>(request));
+      setPreview(previous => previous ? { ...previous, publishedVersions: [result, ...previous.publishedVersions] } : previous);
+      setConfirming(false);
+      const refreshed = await staffRequest<Preview>(request).catch(() => undefined);
+      if (refreshed) setPreview(refreshed);
     } catch (problem) {
+      setConfirming(false);
+      if (problem instanceof StaffApiError && problem.status === 409) {
+        const current = await staffRequest<Preview>(request).catch(() => undefined);
+        if (current) setPreview(current);
+      }
       setError(problem instanceof Error ? problem.message : "Publicarea nu a reușit.");
     } finally { setPublishing(false); }
   }
@@ -70,7 +88,7 @@ export default function RegulationPreview({ race }: { race: StaffRace }) {
         <Chip label="Ciornă" color="info" />
         <Button component="a" href={getStaffRegulationUrl(race.id)} variant="outlined">Descarcă PDF-ul ciornei</Button>
         <Button variant="contained" disabled={blockers.length > 0 || publishing}
-          onClick={() => void publish(preview.revision)}>Publică versiune nouă</Button>
+          onClick={() => setConfirming(true)}>Publică versiune nouă</Button>
       </Stack>
       {error && <Alert severity="error">{error}</Alert>}
       {notice && <Alert severity="success">{notice}</Alert>}
@@ -84,14 +102,27 @@ export default function RegulationPreview({ race }: { race: StaffRace }) {
         <Stack spacing={0.75} component="section" aria-label="Versiuni publicate">
           <Typography component="h2" variant="subtitle1">Versiuni publicate</Typography>
           {publishedVersions.map(item => (
-            <Button component="a" key={item.number} href={getPublicRegulationUrl(race.id, item.number)} sx={{ alignSelf: "flex-start" }}>
+            <Button component="a" key={item.number} href={getPublicRegulationUrl(race.id, item.number)} sx={{ alignSelf: "flex-start", maxWidth: "100%", overflowWrap: "anywhere", textAlign: "left" }}>
               {item.fileName} · {date.format(new Date(item.publishedAt))}
             </Button>
           ))}
         </Stack>
       )}
+      <Dialog open={confirming} onClose={() => { if (!publishing) setConfirming(false); }}
+        aria-labelledby="publication-title" aria-describedby="publication-description">
+        <DialogTitle id="publication-title">Publici regulamentul?</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="publication-description">Pentru {document.raceName}, PDF-ul acestei ciorne va deveni versiunea afișată la înscriere.</DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button autoFocus disabled={publishing} onClick={() => setConfirming(false)}>Renunță</Button>
+          <Button variant="contained" disabled={publishing} onClick={() => void publish(preview.revision)}>
+            {publishing ? "Se publică…" : "Confirmă publicarea"}
+          </Button>
+        </DialogActions>
+      </Dialog>
       <Divider />
-      <Stack component="article" spacing={2.5} sx={{ maxWidth: 800, mx: "auto", width: "100%", color: "#252525" }}>
+      <Stack component="article" spacing={2.5} sx={{ maxWidth: 800, mx: "auto", width: "100%", color: "#252525", overflowWrap: "anywhere" }}>
         {document.raceLogo?.startsWith("data:image/") && <Box component="img" src={document.raceLogo} alt="" sx={{ maxWidth: 150, maxHeight: 75, alignSelf: "flex-start", objectFit: "contain" }} />}
         {document.raceLogo && /^https?:\/\//i.test(document.raceLogo) && <a href={document.raceLogo}>Logo-ul cursei</a>}
         <Box>
@@ -108,9 +139,20 @@ export default function RegulationPreview({ race }: { race: StaffRace }) {
             <Typography variant="body2">{document.programNote}</Typography>
           </Stack>
         )}
+        {document.articles.length > 0 && <TextField select id="regulation-article" label="Mergi la un articol" value=""
+          slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}
+          onChange={event => {
+            const heading = window.document.getElementById(`regulation-article-${event.target.value}`);
+            heading?.scrollIntoView();
+            heading?.focus({ preventScroll: true });
+          }}>
+          <option value="">Alege un articol</option>
+          {document.articles.map(article => <option key={article.number} value={article.number}>{article.number}. {article.title}</option>)}
+        </TextField>}
         {document.articles.map(article => (
           <Stack spacing={0.75} component="section" key={article.number}>
-            <Typography component="h3" variant="h6" color="primary">Art. {article.number}. {article.title}</Typography>
+            <Typography component="h3" id={`regulation-article-${article.number}`} tabIndex={-1}
+              sx={{ scrollMarginTop: 92 }} variant="h6" color="primary">Art. {article.number}. {article.title}</Typography>
             {article.paragraphs.map((paragraph, index) => (
               paragraph.categories ? <RegulationTable key={index} headers={["Categorie", "Sex", "Ani de naștere"]}
                 rows={document.categories.map(row => [row.name, row.sex, row.birthYears])} />

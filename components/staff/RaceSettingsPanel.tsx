@@ -17,11 +17,13 @@ import { staffRequest } from "./staffApi";
 
 const raceDate = new Intl.DateTimeFormat("ro-RO", { dateStyle: "long", timeZone: "UTC" });
 
-export default function RaceSettingsPanel({ races, seasons, onSave, onDelete }: {
+export default function RaceSettingsPanel({ races, seasons, onSave, onDelete, dirty, onDirty }: {
   races: StaffRace[];
   seasons: Season[];
   onSave: (race: StaffRace) => void;
   onDelete: (id: string) => void;
+  dirty: boolean;
+  onDirty: (dirty: boolean) => void;
 }) {
   const [editor, setEditor] = useState<{ race?: StaffRace } | null>(null);
   const [regulationRace, setRegulationRace] = useState<StaffRace | null>(null);
@@ -61,17 +63,25 @@ export default function RaceSettingsPanel({ races, seasons, onSave, onDelete }: 
     </Stack>
   );
 
+  function leaveEditor() {
+    if (dirty && !window.confirm("Renunți la modificările nesalvate?")) return;
+    onDirty(false);
+    setEditor(null);
+    window.scrollTo(0, 0);
+  }
+
   if (editor) return (
     <Stack spacing={2.5}>
-      <Button startIcon={<ArrowBackIcon />} onClick={() => setEditor(null)} sx={{ alignSelf: "flex-start" }}>
+      <Button startIcon={<ArrowBackIcon />} onClick={leaveEditor} sx={{ alignSelf: "flex-start" }}>
         Înapoi la curse
       </Button>
       <Typography variant="h6" component="h2">{editor.race ? `Editează ${editor.race.name}` : "Cursă nouă"}</Typography>
-      <RaceSettingsForm race={editor.race} seasons={seasons} onCancel={() => setEditor(null)}
+      <RaceSettingsForm race={editor.race} seasons={seasons} onCancel={leaveEditor} onDirty={onDirty}
         onSave={race => {
           onSave(race);
           setEditor(null);
           setMessage("Cursa a fost salvată.");
+          window.scrollTo(0, 0);
         }} />
     </Stack>
   );
@@ -106,11 +116,11 @@ export default function RaceSettingsPanel({ races, seasons, onSave, onDelete }: 
                 </Box>
               </Stack>
               <Stack direction="row" sx={{ ml: { sm: "auto" }, flexWrap: "wrap", gap: 0.5 }}>
-                <Button startIcon={<EditOutlinedIcon />} aria-label={`Editează cursa ${race.name}`}
-                  onClick={() => { setMessage(""); setEditor({ race }); }}>Editează</Button>
-                <Button startIcon={<DescriptionOutlinedIcon />} aria-label={`Previzualizează regulamentul pentru ${race.name}`}
-                  onClick={() => setRegulationRace(race)}>Regulament</Button>
-                <Button startIcon={<ContentCopyOutlinedIcon />} aria-label={`Copiază linkul de înscriere pentru ${race.name}`}
+                <Button startIcon={<EditOutlinedIcon />} aria-label={`Editează · ${race.name}`}
+                  onClick={() => { setMessage(""); setEditor({ race }); window.scrollTo(0, 0); }}>Editează</Button>
+                <Button startIcon={<DescriptionOutlinedIcon />} aria-label={`Regulament · ${race.name}`}
+                  onClick={() => { setRegulationRace(race); window.scrollTo(0, 0); }}>Regulament</Button>
+                <Button startIcon={<ContentCopyOutlinedIcon />} aria-label={`Link înscriere · ${race.name}`}
                   onClick={() => void copyRegistration(race)}>Link înscriere</Button>
                 <Button startIcon={<DeleteOutlineIcon />} color="error" aria-label={`Șterge cursa ${race.name}`}
                   onClick={() => { setDeleteError(""); setPendingDelete(race); }}>Șterge</Button>
