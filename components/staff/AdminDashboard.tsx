@@ -5,7 +5,7 @@ import FactCheckOutlined from "@mui/icons-material/FactCheckOutlined";
 import GroupOutlined from "@mui/icons-material/GroupOutlined";
 import LockOutlined from "@mui/icons-material/LockOutlined";
 import LogoutOutlined from "@mui/icons-material/LogoutOutlined";
-import PersonOutline from "@mui/icons-material/PersonOutline";
+import AccountCircleOutlined from "@mui/icons-material/AccountCircleOutlined";
 import MenuOutlined from "@mui/icons-material/MenuOutlined";
 import {
   Avatar, Box, Button, Drawer, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText,
@@ -114,7 +114,7 @@ export default function AdminDashboard({ account, busy, onPassword, onLogout, no
             endIcon={<ExpandMore fontSize="small" />}
             sx={{ flexShrink: 0, px: { xs: 0.75, sm: 1.5 }, py: 0.75 }}>
             <Avatar aria-hidden="true" sx={{ width: 36, height: 36, bgcolor: "#e7f2fc", color: "primary.main", fontSize: "0.95rem", fontWeight: 700 }}>
-              <PersonOutline fontSize="small" />
+              <AccountCircleOutlined fontSize="small" />
             </Avatar>
             <Box sx={{ display: { xs: "none", sm: "block" }, textAlign: "left", ml: 1.25, maxWidth: 160 }}>
               <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>{account.username}</Typography>
