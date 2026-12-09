@@ -71,7 +71,7 @@ function RegistrationPageContent({ raceId, ready }: { raceId?: string; ready: bo
             </p>
           </>}
         </header>
-        <section className={styles.panel} aria-labelledby="registration-heading">
+        <section className={`${styles.panel} ${styles.entryPanel}`} aria-labelledby="registration-heading">
           <div className={styles.formHeading}>
             <h2 id="registration-heading">Înscriere la cursă</h2>
             <RegistrationBackLink compact href={raceId ? "/inscriere/" : "/"}

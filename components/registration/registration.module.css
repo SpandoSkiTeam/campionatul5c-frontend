@@ -112,3 +112,4 @@
   .panel .formHeading h2 { font-size: clamp(1.05rem, 4vw, 1.24rem); }
   .inlineBack { font-size: .8rem; }
 }
+@media (max-width: 360px) { .entryPanel { padding-inline: 12px; } }
