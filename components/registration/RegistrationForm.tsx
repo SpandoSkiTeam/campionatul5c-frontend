@@ -32,6 +32,8 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
     const form = event.currentTarget;
     const fields = new FormData(form);
     const value = (name: string) => String(fields.get(name) ?? "").trim();
+    const sex = value("sex");
+    if (sex !== "F" && sex !== "M") return;
     pending.current = true;
     setBusy(true);
     onBusyChange?.(true);
@@ -43,6 +45,7 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
         lastName: value("lastName"),
         cnp: value("cnp"),
         birthDate: value("birthDate"),
+        sex,
         guardianName: value("guardianName") || null,
         contactEmail: value("contactEmail"),
         contactPhone: value("contactPhone"),
@@ -88,6 +91,12 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
           <TextField name="birthDate" label="Data nașterii" type="date" required fullWidth value={birthDate}
             onChange={event => setBirthDate(event.target.value)}
             slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: "1900-01-01", max: localDate.format(new Date()) } }} />
+          <TextField name="sex" label="Gen" id="registration-sex" select fullWidth required defaultValue=""
+            className={styles.wide} slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}>
+            <option value="">Alege genul</option>
+            <option value="F">Feminin</option>
+            <option value="M">Masculin</option>
+          </TextField>
         </div>
       </fieldset>
       <fieldset className={styles.fieldset} disabled={busy}>
