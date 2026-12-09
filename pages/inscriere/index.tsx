@@ -62,7 +62,7 @@ function RegistrationPageContent({ raceId, ready }: { raceId?: string; ready: bo
           {selected && <>
             <RaceDetails race={selected} />
             <p className={styles.deadline}>
-              {Date.parse(selected.closesAt) <= loadedAt ? "Înscrierile s-au închis pe " : "Înscrierile se închid pe "}<time dateTime={selected.closesAt}>{windowDate.format(new Date(selected.closesAt))}</time>, ora României.
+              {Date.parse(selected.closesAt) <= loadedAt ? "Înscrierile s-au închis pe " : "Înscrierile se închid pe "}<time dateTime={selected.closesAt}>{windowDate.format(new Date(selected.closesAt))}</time>.
             </p>
           </>}
         </header>
