@@ -6,14 +6,12 @@ import styles from "./registration.module.css";
 
 const localDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bucharest", dateStyle: "short" });
 
-export default function RegistrationForm({ raceDate, regulation, submit, onConfirmed, onRegulationChanged, onBusyChange, onDirty }: {
+export default function RegistrationForm({ raceDate, regulation, submit, onConfirmed, onRegulationChanged }: {
   raceDate: string;
   regulation?: PublicRace;
   submit: (entry: Registration) => Promise<Receipt>;
   onConfirmed?: (receipt: Receipt) => void;
   onRegulationChanged?: () => Promise<boolean>;
-  onBusyChange?: (busy: boolean) => void;
-  onDirty?: () => void;
 }) {
   const pending = useRef(false);
   const [busy, setBusy] = useState(false);
@@ -45,7 +43,6 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
     }
     pending.current = true;
     setBusy(true);
-    onBusyChange?.(true);
     setError("");
     setReceipt(undefined);
     try {
@@ -79,14 +76,13 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
     } finally {
       pending.current = false;
       setBusy(false);
-      onBusyChange?.(false);
     }
   }
 
   const clearConsentError = () => setConsentError("");
 
   return (
-    <form className={styles.form} method="post" onSubmit={onSubmit} onChange={onDirty} autoComplete="off" aria-busy={busy}>
+    <form className={styles.form} method="post" onSubmit={onSubmit} autoComplete="off" aria-busy={busy}>
       {receipt && <Alert severity="success">Înscriere confirmată la {receipt.raceName}, categoria {receipt.ageGroup}.</Alert>}
       {error && <Alert ref={alert} tabIndex={-1} severity="error">{error}</Alert>}
       <fieldset className={styles.fieldset} disabled={busy}>
