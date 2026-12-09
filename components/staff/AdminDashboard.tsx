@@ -5,6 +5,7 @@ import FactCheckOutlined from "@mui/icons-material/FactCheckOutlined";
 import GroupOutlined from "@mui/icons-material/GroupOutlined";
 import LockOutlined from "@mui/icons-material/LockOutlined";
 import LogoutOutlined from "@mui/icons-material/LogoutOutlined";
+import PersonOutline from "@mui/icons-material/PersonOutline";
 import MenuOutlined from "@mui/icons-material/MenuOutlined";
 import {
   Avatar, Box, Button, Drawer, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText,
@@ -107,13 +108,13 @@ export default function AdminDashboard({ account, busy, onPassword, onLogout, no
             </Box>
           </Stack>
           <Button
-            id="admin-account-trigger" aria-label={`Contul ${account.username} · ${roleName}`} aria-haspopup="menu"
+            id="admin-account-trigger" aria-label={`Contul ${account.username} ${roleName}`} aria-haspopup="menu"
             aria-controls={accountMenu ? "admin-account-menu" : undefined} aria-expanded={accountMenu ? true : undefined}
             onClick={event => setAccountMenu(event.currentTarget)}
             endIcon={<ExpandMore fontSize="small" />}
             sx={{ flexShrink: 0, px: { xs: 0.75, sm: 1.5 }, py: 0.75 }}>
             <Avatar aria-hidden="true" sx={{ width: 36, height: 36, bgcolor: "#e7f2fc", color: "primary.main", fontSize: "0.95rem", fontWeight: 700 }}>
-              {account.username.slice(0, 1).toLocaleUpperCase("ro")}
+              <PersonOutline fontSize="small" />
             </Avatar>
             <Box sx={{ display: { xs: "none", sm: "block" }, textAlign: "left", ml: 1.25, maxWidth: 160 }}>
               <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>{account.username}</Typography>
