@@ -1,4 +1,4 @@
-import { Alert, Button, Stack, TextField, Typography } from "@mui/material";
+import { Alert, Button, Checkbox, FormControlLabel, Stack, TextField, Typography } from "@mui/material";
 import { type FormEvent, useState } from "react";
 import { closeSnackbar, enqueueSnackbar } from "notistack";
 import { getRaceRegistrationUrl, type BirthYearGroup, type RaceDraft, type Season, type StaffRace } from "@/components/registration/registrationApi";
@@ -69,12 +69,17 @@ export default function RaceSettingsForm({ race, seasons, onSave, onCancel }: {
   onSave: (race: StaffRace) => void;
   onCancel: () => void;
 }) {
+  const savedRaceDate = race?.raceDate ?? "";
+  const [raceDate, setRaceDate] = useState(savedRaceDate);
+  const [lockRaceDate, setLockRaceDate] = useState(true);
   const [seasonYear, setSeasonYear] = useState(race?.seasonYear ?? seasons[0]?.year ?? new Date().getFullYear());
   const [logo, setLogo] = useState(race?.logoUrl ?? "");
   const [processingLogo, setProcessingLogo] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const locked = race?.ageGroupsLocked;
+  const seasonLocked = race?.ageGroupsLocked ?? false;
+  const raceDateLocked = seasonLocked && lockRaceDate;
+  const allowDateChangeAfterOpening = seasonLocked && !lockRaceDate;
   const hasSeasonGroups = seasons.some(season => season.year === seasonYear && season.ageGroups.length > 0);
 
   async function save(event: FormEvent<HTMLFormElement>) {
@@ -85,10 +90,11 @@ export default function RaceSettingsForm({ race, seasons, onSave, onCancel }: {
       const value = String(data.get(field) ?? "");
       return value ? `${value}:00` : null;
     };
-    const payload: RaceDraft = {
+    const payload: RaceDraft & { allowDateChangeAfterOpening: boolean } = {
       name: String(data.get("name")).trim(),
       logoUrl: logo.trim() || null,
-      raceDate: locked ? race.raceDate : String(data.get("raceDate")),
+      raceDate: raceDateLocked ? savedRaceDate : raceDate,
+      allowDateChangeAfterOpening,
       seasonYear,
       opensAt: String(data.get("opensAt")) || null,
       closesAt: String(data.get("closesAt")) || null,
@@ -123,16 +129,25 @@ export default function RaceSettingsForm({ race, seasons, onSave, onCancel }: {
         <Typography variant="h6" component="h3">Datele cursei</Typography>
         <TextField name="name" label="Numele cursei" defaultValue={race?.name ?? ""} required />
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-          <TextField name="raceDate" label="Data cursei" type="date" defaultValue={race?.raceDate ?? ""}
-            required disabled={locked} slotProps={{ inputLabel: { shrink: true } }} fullWidth />
-          <TextField type="number" label="Sezon" value={seasonYear || ""} required disabled={locked}
+          <TextField name="raceDate" label="Data cursei" type="date" value={raceDateLocked ? savedRaceDate : raceDate}
+            onChange={event => setRaceDate(event.target.value)}
+            required disabled={raceDateLocked} slotProps={{ inputLabel: { shrink: true } }} fullWidth />
+          <TextField type="number" label="Sezon" value={seasonYear || ""} required disabled={seasonLocked}
             onChange={event => setSeasonYear(Number(event.target.value))}
             slotProps={{ htmlInput: { min: 1900, max: 2199, step: 1 } }} fullWidth />
         </Stack>
+        {seasonLocked && (
+          <FormControlLabel label="Blochează modificarea datei cursei"
+            control={<Checkbox checked={lockRaceDate} disabled={busy}
+              onChange={(_, checked) => setLockRaceDate(checked)} />} />
+        )}
+        {allowDateChangeAfterOpening && (
+          <Alert severity="warning">Dacă schimbi data cursei, trebuie să anunți participanții deja înscriși.</Alert>
+        )}
         <Typography variant="body2" color="text.secondary">
           {hasSeasonGroups ? `Cursa folosește categoriile din sezonul ${seasonYear}.`
             : "Configurează categoriile în Setări sezon înainte de a programa înscrierile."}
-          {locked && " Data și sezonul sunt fixe după deschiderea înscrierilor."}
+          {seasonLocked && " Sezonul rămâne fix după deschiderea înscrierilor."}
         </Typography>
         <RaceLogoField value={logo} onChange={setLogo} onProcessing={setProcessingLogo} disabled={busy || processingLogo} />
         <TextField name="photoAlbumUrl" label="Link album foto" type="url" defaultValue={race?.official?.photoAlbumUrl ?? ""}
