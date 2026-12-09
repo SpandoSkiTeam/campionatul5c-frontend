@@ -52,7 +52,7 @@
 .primary:disabled { background: #527182; border-color: #527182; cursor: wait; }
 .secondary { color: #0c4668; border: 1px solid #7694a8; background: #fff; }
 .secondary:hover, .back:hover { background: #e6f4fb; }
-.page :is(a, button, input):focus-visible { outline: 3px solid #07769e; outline-offset: 3px; }
+.page :is(a, button, input, select):focus-visible { outline: 3px solid #07769e; outline-offset: 3px; }
 .success { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 26px; align-items: start; border-top: 5px solid #197558; }
 .confirmed { display: flex; gap: 8px; align-items: center; color: #156047; }
 .successInfo { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -67,7 +67,13 @@
 @media (max-width: 760px) {
   .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .shell { width: calc(100% - 28px); padding-top: 16px; }
-  .hero .logo { height: 68px; margin-bottom: 15px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 64px; align-items: start; column-gap: 12px; padding: 18px; }
+  .hero .logo { grid-column: 2; grid-row: 1 / span 2; width: 64px; height: 58px; margin: 0; padding: 5px; }
+  .hero h1 { font-size: clamp(1.45rem, 6vw, 2rem); margin: 4px 0 12px; grid-column: 1; }
+  .hero .details, .hero .deadline { grid-column: 1 / -1; }
+  .hero .details { gap: 4px; }
+  .hero .deadline { margin-top: 12px; padding-top: 9px; }
+  .shell .back { margin-bottom: 12px; }
   .success > .logo { grid-row: 1; height: 64px; width: 88px; padding: 6px; }
   .success { grid-template-columns: minmax(0, 1fr); }
 }
@@ -88,3 +94,7 @@
 .calendarAction { display: grid; justify-items: start; gap: 5px; }
 .calendarAction small { color: var(--muted); line-height: 1.4; }
 @media (max-width: 490px) { .calendarAction { width: 100%; } }
+
+.recovery { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+
+.page :global(.MuiOutlinedInput-notchedOutline) { border-color: #8292a4; }

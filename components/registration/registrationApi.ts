@@ -119,7 +119,8 @@ async function publicRequest<T>(path = "", data?: Registration): Promise<T> {
   }).catch(() => { throw new Error("Conexiunea cu serverul nu a reușit. Verifică internetul și încearcă din nou."); });
   if (!response.ok) {
     const problem = await response.json().catch(() => undefined);
-    const message = Array.isArray(problem?.errors) ? problem.errors.join(" ")
+    const message = response.status >= 500 ? "Serverul nu a putut procesa cererea. Încearcă din nou peste câteva momente."
+      : Array.isArray(problem?.errors) ? problem.errors.join(" ")
       : "Verifică datele și încearcă din nou.";
     throw new RegistrationResponseError(message, response.status, response.status === 409
       && (message.includes("versiunea curentă a regulamentului") || message.includes("după publicarea regulamentului oficial")));

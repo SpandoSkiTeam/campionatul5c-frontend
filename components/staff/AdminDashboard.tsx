@@ -7,10 +7,10 @@ import LockOutlined from "@mui/icons-material/LockOutlined";
 import LogoutOutlined from "@mui/icons-material/LogoutOutlined";
 import MenuOutlined from "@mui/icons-material/MenuOutlined";
 import {
-  Avatar, Box, Button, Drawer, IconButton, List, ListItemButton, ListItemIcon, ListItemText,
+  Avatar, Box, Button, Drawer, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText,
   Menu, MenuItem, Paper, Divider, Stack, Typography,
 } from "@mui/material";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import RaceWorkspace from "./RaceWorkspace";
 import StaffAccounts from "./StaffAccounts";
 import { type StaffAccount } from "./staffApi";
@@ -33,28 +33,51 @@ export default function AdminDashboard({ account, busy, onPassword, onLogout, no
 }) {
   const isSuperAdmin = account.role === "SuperAdmin";
   const [section, setSection] = useState<AdminSection>(isSuperAdmin ? "races" : "race-day");
+  const [dirty, setDirty] = useState(false);
+  const focusOnDrawerExit = useRef(false);
+  const mainHeading = useRef<HTMLHeadingElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [accountMenu, setAccountMenu] = useState<HTMLElement | null>(null);
   const availableSections = sections.filter(item => isSuperAdmin || !item.superAdmin);
   const currentSection = availableSections.find(item => item.id === section) ?? availableSections[0];
   const roleName = isSuperAdmin ? "Super Admin" : "Admin";
 
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  function openSection(id: AdminSection) {
+    if (id !== currentSection.id) {
+      if (dirty && !window.confirm("Schimbi secțiunea și renunți la modificările nesalvate?")) return;
+      setDirty(false);
+      setSection(id);
+      window.scrollTo(0, 0);
+      if (drawerOpen) focusOnDrawerExit.current = true;
+      else requestAnimationFrame(() => mainHeading.current?.focus());
+    }
+    setDrawerOpen(false);
+  }
+
   const navigation = (
     <Box component="nav" aria-label="Administrare" sx={{ display: "flex", flex: 1 }}>
       <List disablePadding sx={{ display: "flex", flexDirection: "column", flex: 1, gap: 0.5 }}>
         {availableSections.map(({ id, label, icon: Icon }) => (
-          <ListItemButton key={id} selected={id === currentSection.id}
+          <ListItem key={id} disablePadding sx={{ mt: id === "users" ? "auto" : 0 }}><ListItemButton selected={id === currentSection.id}
             aria-current={id === currentSection.id ? "page" : undefined}
-            onClick={() => { setSection(id); setDrawerOpen(false); }}
+            onClick={() => openSection(id)}
             sx={{
               borderRadius: 2, minHeight: 46, px: 1.5, color: "#e5eefb", flexGrow: 0,
-              mt: id === "users" ? "auto" : 0,
+              transition: "none",
+              "&.Mui-focusVisible": { outline: "2px solid #68cdef", outlineOffset: 2 },
               "&:hover": { bgcolor: "rgba(255,255,255,0.10)" },
               "&.Mui-selected, &.Mui-selected:hover": { bgcolor: "#e7f2fc", color: "primary.main" },
             }}>
             <ListItemIcon sx={{ color: "inherit", minWidth: 34 }}><Icon fontSize="small" /></ListItemIcon>
             <ListItemText primary={label} slotProps={{ primary: { variant: "body2", sx: { fontWeight: 700 } } }} />
-          </ListItemButton>
+          </ListItemButton></ListItem>
         ))}
       </List>
     </Box>
@@ -62,6 +85,9 @@ export default function AdminDashboard({ account, busy, onPassword, onLogout, no
 
   return (
     <>
+      <Box component="a" href="#staff-section" sx={{ position: "fixed", left: 12, top: 8, p: 1.5, borderRadius: 1,
+        bgcolor: "background.paper", color: "primary.main", zIndex: theme => theme.zIndex.modal + 1,
+        transform: "translateY(-180%)", "&:focus": { transform: "none" } }}>Sari la conținut</Box>
       <Paper component="header" square elevation={0} sx={{
         position: "sticky", top: 0, zIndex: theme => theme.zIndex.appBar,
         borderBottom: "1px solid", borderColor: "divider",
@@ -71,7 +97,7 @@ export default function AdminDashboard({ account, busy, onPassword, onLogout, no
           maxWidth: 1440, mx: "auto", px: { xs: 1.5, sm: 3, lg: 4 },
         }}>
           <Stack direction="row" sx={{ alignItems: "center", gap: { xs: 1, sm: 2 }, minWidth: 0 }}>
-            <IconButton aria-label="Deschide meniul" onClick={() => setDrawerOpen(true)}
+            <IconButton aria-label="Deschide meniul" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}
               sx={{ display: { md: "none" }, color: "primary.main" }}><MenuOutlined /></IconButton>
             <Box sx={{ minWidth: 0 }}>
               <Typography variant="h5" component="p" color="primary" noWrap sx={{ fontSize: { xs: "1.1rem", sm: "1.55rem" } }}>
@@ -86,7 +112,7 @@ export default function AdminDashboard({ account, busy, onPassword, onLogout, no
             onClick={event => setAccountMenu(event.currentTarget)}
             endIcon={<ExpandMore fontSize="small" />}
             sx={{ flexShrink: 0, px: { xs: 0.75, sm: 1.5 }, py: 0.75 }}>
-            <Avatar sx={{ width: 36, height: 36, bgcolor: "#e7f2fc", color: "primary.main", fontSize: "0.95rem", fontWeight: 700 }}>
+            <Avatar aria-hidden="true" sx={{ width: 36, height: 36, bgcolor: "#e7f2fc", color: "primary.main", fontSize: "0.95rem", fontWeight: 700 }}>
               {account.username.slice(0, 1).toLocaleUpperCase("ro")}
             </Avatar>
             <Box sx={{ display: { xs: "none", sm: "block" }, textAlign: "left", ml: 1.25, maxWidth: 160 }}>
@@ -108,7 +134,12 @@ export default function AdminDashboard({ account, busy, onPassword, onLogout, no
       </Paper>
 
       <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)}
-        slotProps={{ paper: { sx: { width: 274, bgcolor: "primary.main", p: 2 }, "aria-label": "Meniu de administrare" } }}
+        slotProps={{ paper: { sx: { width: "min(290px, 90vw)", bgcolor: "primary.main", p: 2 }, "aria-label": "Meniu de administrare" },
+          transition: { onExited: () => {
+            if (focusOnDrawerExit.current) mainHeading.current?.focus();
+            focusOnDrawerExit.current = false;
+          } },
+        }}
         sx={{ display: { md: "none" } }}>
         {drawerOpen && navigation}
       </Drawer>
@@ -125,15 +156,15 @@ export default function AdminDashboard({ account, busy, onPassword, onLogout, no
           {navigation}
         </Paper>
         <Box component="main" sx={{ minWidth: 0 }}>
-          <Paper elevation={0} sx={{ overflow: "hidden", border: "1px solid", borderColor: "divider" }}>
+          <Paper elevation={0} sx={{ overflow: "clip", border: "1px solid", borderColor: "divider" }}>
             <Box sx={{ px: { xs: 2, sm: 3.5 }, py: { xs: 2, sm: 2.75 }, bgcolor: "#f7fbff" }}>
-              <Typography variant="h5" component="h1" color="primary">{currentSection.label}</Typography>
+              <Typography variant="h5" component="h1" id="staff-section" sx={{ scrollMarginTop: 88 }} ref={mainHeading} tabIndex={-1} color="primary">{currentSection.label}</Typography>
             </Box>
             <Divider />
             <Stack spacing={2.5} sx={{ p: { xs: 2, sm: 3.5 } }}>
               {notice}
               {currentSection.id === "users" ? <StaffAccounts currentAccount={account} />
-                : <RaceWorkspace role={account.role} section={currentSection.id} />}
+                : <RaceWorkspace role={account.role} section={currentSection.id} dirty={dirty} onDirty={setDirty} />}
             </Stack>
           </Paper>
         </Box>

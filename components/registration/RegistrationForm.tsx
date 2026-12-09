@@ -6,13 +6,14 @@ import styles from "./registration.module.css";
 
 const localDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Bucharest", dateStyle: "short" });
 
-export default function RegistrationForm({ raceDate, regulation, submit, onConfirmed, onRegulationChanged, onBusyChange }: {
+export default function RegistrationForm({ raceDate, regulation, submit, onConfirmed, onRegulationChanged, onBusyChange, onDirty }: {
   raceDate: string;
   regulation?: PublicRace;
   submit: (entry: Registration) => Promise<Receipt>;
   onConfirmed?: (receipt: Receipt) => void;
   onRegulationChanged?: () => Promise<boolean>;
   onBusyChange?: (busy: boolean) => void;
+  onDirty?: () => void;
 }) {
   const pending = useRef(false);
   const [busy, setBusy] = useState(false);
@@ -34,6 +35,14 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
     const value = (name: string) => String(fields.get(name) ?? "").trim();
     const sex = value("sex");
     if (sex !== "F" && sex !== "M") return;
+    const nameFields = minor ? ["firstName", "lastName", "guardianName"] : ["firstName", "lastName"];
+    const invalidName = nameFields.find(field => !/\p{L}/u.test(value(field)));
+    if (invalidName) {
+      setError(invalidName === "guardianName" ? "Introdu numele părintelui sau al tutorelui."
+        : "Introdu un nume și un prenume care conțin litere.");
+      (form.elements.namedItem(invalidName) as HTMLInputElement | null)?.focus();
+      return;
+    }
     pending.current = true;
     setBusy(true);
     onBusyChange?.(true);
@@ -77,18 +86,18 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
   const clearConsentError = () => setConsentError("");
 
   return (
-    <form className={styles.form} method="post" onSubmit={onSubmit} autoComplete="off" aria-busy={busy}>
+    <form className={styles.form} method="post" onSubmit={onSubmit} onChange={onDirty} autoComplete="off" aria-busy={busy}>
       {receipt && <Alert severity="success">Înscriere confirmată la {receipt.raceName}, categoria {receipt.ageGroup}.</Alert>}
       {error && <Alert ref={alert} tabIndex={-1} severity="error">{error}</Alert>}
       <fieldset className={styles.fieldset} disabled={busy}>
         <legend>Datele concurentului</legend>
         {regulation && <p className={styles.required}>Câmpurile marcate cu * sunt obligatorii.</p>}
         <div className={styles.fields}>
-          <TextField name="lastName" label="Nume" fullWidth required slotProps={{ htmlInput: { maxLength: 100 } }} />
-          <TextField name="firstName" label="Prenume" fullWidth required slotProps={{ htmlInput: { maxLength: 100 } }} />
+          <TextField name="lastName" autoComplete="section-racer family-name" label="Nume" fullWidth required slotProps={{ htmlInput: { maxLength: 100 } }} />
+          <TextField name="firstName" autoComplete="section-racer given-name" label="Prenume" fullWidth required slotProps={{ htmlInput: { maxLength: 100 } }} />
           <TextField name="cnp" label="CNP" required fullWidth helperText="13 cifre, fără spații."
             slotProps={{ htmlInput: { inputMode: "numeric", pattern: "[0-9]{13}", maxLength: 13 } }} />
-          <TextField name="birthDate" label="Data nașterii" type="date" required fullWidth value={birthDate}
+          <TextField name="birthDate" id="registration-birth-date" label="Data nașterii" type="date" required fullWidth value={birthDate}
             onChange={event => setBirthDate(event.target.value)}
             slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: "1900-01-01", max: localDate.format(new Date()) } }} />
           <TextField name="sex" label="Gen" id="registration-sex" select fullWidth required defaultValue=""

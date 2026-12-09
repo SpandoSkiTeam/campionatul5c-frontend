@@ -3,7 +3,7 @@ import {
   Stack, TextField, ThemeProvider, Typography,
 } from "@mui/material";
 import Head from "next/head";
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import AdminDashboard from "@/components/staff/AdminDashboard";
 import { changePassword, getSession, login, logout, type StaffAccount } from "@/components/staff/staffApi";
 
@@ -14,6 +14,11 @@ const adminTheme = createTheme({
     text: { primary: "#172447", secondary: "#51627f" },
   },
   shape: { borderRadius: 12 },
+  components: {
+    MuiButton: { styleOverrides: { root: { minHeight: 44, transition: "none", "&.Mui-focusVisible": { outline: "2px solid #0b7195", outlineOffset: 2 } } } },
+    MuiOutlinedInput: { styleOverrides: { notchedOutline: { borderColor: "#8292a4" } } },
+    MuiIconButton: { styleOverrides: { root: { minWidth: 44, minHeight: 44 } } },
+  },
   typography: {
     h4: { fontFamily: '"Clab-Black", Georgia, serif' },
     h5: { fontFamily: '"Clab-Black", Georgia, serif' },
@@ -22,6 +27,7 @@ const adminTheme = createTheme({
 });
 
 export default function AdminPage() {
+  const noticeRef = useRef<HTMLDivElement>(null);
   const [account, setAccount] = useState<StaffAccount | null>(null);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
@@ -38,6 +44,7 @@ export default function AdminPage() {
 
   async function submitLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     setError("");
@@ -53,13 +60,19 @@ export default function AdminPage() {
       const password = form.elements.namedItem("password");
       if (password instanceof HTMLInputElement) password.value = "";
       setBusy(false);
+      requestAnimationFrame(() => noticeRef.current?.focus());
     }
   }
 
   async function submitPassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
     const form = event.currentTarget;
     const data = new FormData(form);
+    if (data.get("newPassword") !== data.get("confirmPassword")) {
+      setPasswordError("Cele două parole noi trebuie să fie identice.");
+      return;
+    }
     setPasswordError("");
     setSuccess("");
     setBusy(true);
@@ -90,7 +103,7 @@ export default function AdminPage() {
 
   const notice = (
     <>
-      {error && <Alert severity="error">{error}</Alert>}
+      {error && <Alert ref={noticeRef} tabIndex={-1} severity="error">{error}</Alert>}
       {success && <Alert severity="success">{success}</Alert>}
     </>
   );
@@ -105,7 +118,7 @@ export default function AdminPage() {
         ) : (
           <Box component="main" sx={{ px: 2, py: { xs: 5, sm: 8 } }}>
             <Paper elevation={0} sx={{ maxWidth: 450, mx: "auto", px: { xs: 2.5, sm: 4 }, py: 4, border: "1px solid", borderColor: "divider" }}>
-              <Stack spacing={2.5} component="form" onSubmit={submitLogin}>
+              <Stack spacing={2.5} component="form" onSubmit={submitLogin} aria-busy={busy}>
                 <Box>
                   <Typography variant="h4" component="h1" color="primary">Campionatul 5C</Typography>
                   <Typography color="text.secondary">Administrare</Typography>
@@ -113,7 +126,7 @@ export default function AdminPage() {
                 {notice}
                 <TextField name="username" label="Nume de utilizator" required autoComplete="username" />
                 <TextField name="password" label="Parolă" type="password" required autoComplete="current-password" />
-                <Button type="submit" variant="contained" disabled={busy}>Autentificare</Button>
+                <Button type="submit" variant="contained" disabled={busy}>{busy ? "Se verifică sesiunea…" : "Autentificare"}</Button>
               </Stack>
             </Paper>
           </Box>
@@ -127,7 +140,9 @@ export default function AdminPage() {
             <Stack spacing={2} sx={{ pt: 1 }}>
               {passwordError && <Alert severity="error">{passwordError}</Alert>}
               <TextField name="currentPassword" label="Parolă actuală" type="password" required autoComplete="current-password" autoFocus />
-              <TextField name="newPassword" label="Parolă nouă" type="password" required autoComplete="new-password" />
+              <TextField name="newPassword" label="Parolă nouă" type="password" required autoComplete="new-password"
+                helperText="Cel puțin 12 caractere." slotProps={{ htmlInput: { minLength: 12 } }} />
+              <TextField name="confirmPassword" label="Confirmă parola nouă" type="password" required autoComplete="new-password" />
             </Stack>
           </DialogContent>
           <DialogActions>

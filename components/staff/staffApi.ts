@@ -9,7 +9,7 @@ export type StaffAccount = {
   isActive: boolean;
 };
 
-class StaffApiError extends Error {
+export class StaffApiError extends Error {
   constructor(readonly status: number, message: string) {
     super(message);
   }
@@ -28,12 +28,14 @@ export async function staffRequest<T>(path: string, data?: object, method = data
     headers,
     body: data ? JSON.stringify(data) : undefined,
     credentials: "include",
-  });
+  }).catch(() => { throw new Error("Conexiunea cu serverul nu a reușit. Încearcă din nou."); });
 
   if (!response.ok) {
     const problem = await response.json().catch(() => undefined);
     const errors = Array.isArray(problem?.errors) ? problem.errors.join(" ") : "";
-    throw new StaffApiError(response.status, errors || "Operațiunea nu a putut fi finalizată.");
+    throw new StaffApiError(response.status, errors || (response.status === 401 ? "Sesiunea a expirat. Reîncarcă pagina și autentifică-te din nou."
+      : response.status === 403 ? "Contul tău nu are acces la această operațiune."
+      : "Operațiunea nu a putut fi finalizată."));
   }
 
   return response.status === 204 ? undefined as T : response.json();

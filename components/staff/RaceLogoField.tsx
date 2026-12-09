@@ -1,6 +1,6 @@
 import AddPhotoAlternateOutlinedIcon from "@mui/icons-material/AddPhotoAlternateOutlined";
 import { Alert, Box, Button, Stack, TextField, Typography } from "@mui/material";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const formats = ["image/jpeg", "image/png", "image/webp"];
 const imagePrefix = "data:image/webp;base64,";
@@ -52,6 +52,7 @@ export default function RaceLogoField({ value, onChange, onProcessing, disabled 
   onProcessing: (processing: boolean) => void;
   disabled: boolean;
 }) {
+  const fileInput = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
   const uploaded = value.startsWith(imagePrefix);
 
@@ -75,17 +76,16 @@ export default function RaceLogoField({ value, onChange, onProcessing, disabled 
         <Stack direction="row" sx={{ gap: 1.5, alignItems: "center", flexWrap: "wrap" }}>
           <RaceLogoPreview value={uploaded || /^https?:\/\//i.test(value) ? value : undefined} size={72} />
           <Stack sx={{ gap: 0.75, alignItems: "flex-start" }}>
-            <Button component="label" variant="outlined" disabled={disabled} startIcon={<AddPhotoAlternateOutlinedIcon />}
-              sx={{ position: "relative", "&:focus-within": { outline: "2px solid", outlineOffset: 3 } }}>
-              {uploaded ? "Înlocuiește imaginea" : "Încarcă o imagine"}
-              <Box component="input" type="file" aria-label="Imagine pentru logo" accept={formats.join(",")}
-                disabled={disabled} sx={{ position: "absolute", inset: 0, opacity: 0, width: "100%", cursor: "pointer" }}
-                onChange={event => {
-                  const file = event.currentTarget.files?.[0];
-                  event.currentTarget.value = "";
-                  void choose(file);
-                }} />
+            <Button type="button" variant="outlined" disabled={disabled} startIcon={<AddPhotoAlternateOutlinedIcon />}
+              onClick={() => fileInput.current?.click()}>
+              {value ? "Înlocuiește imaginea" : "Încarcă o imagine"}
             </Button>
+            <input ref={fileInput} hidden type="file" aria-label="Imagine pentru logo" accept={formats.join(",")}
+              disabled={disabled} onChange={event => {
+                const file = event.currentTarget.files?.[0];
+                event.currentTarget.value = "";
+                void choose(file);
+              }} />
             <Typography variant="caption" color="text.secondary">JPEG, PNG sau WebP · maximum 10 MB</Typography>
           </Stack>
           {value && <Button disabled={disabled} onClick={() => { setError(""); onChange(""); }}>Elimină logo-ul</Button>}
