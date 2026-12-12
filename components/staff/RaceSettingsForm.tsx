@@ -29,16 +29,21 @@ export function SeasonSettingsForm({ seasons, onSave, onDirty }: {
     setBusy(true);
     setError("");
     setMessage("");
-    const notification = enqueueSnackbar("Se actualizează categoriile și ciornele regulamentelor.", {
+    const notification = enqueueSnackbar("Se salvează setările sezonului și se actualizează regulamentele afectate.", {
       variant: "info", title: "Setări sezon", persist: true,
     });
     try {
-      const season = await staffRequest<Season>(`races/seasons/${year}`, { ageGroups: groups });
+      const season = await staffRequest<Season & { updatedRegulations: number }>(`races/seasons/${year}`, { ageGroups: groups });
       onSave(season);
       onDirty(false);
       setGroups(season.ageGroups);
-      setMessage("Categoriile sezonului au fost salvate.");
-      enqueueSuccessSnackbar("Setări sezon", "Categoriile și ciornele regulamentelor au fost actualizate.");
+      const count = season.updatedRegulations;
+      const result = count === 1 ? "Un regulament a fost actualizat și republicat."
+        : count > 1 ? `${count} regulamente au fost actualizate și republicate.`
+        : "Niciun regulament publicat nu a necesitat actualizare.";
+      const confirmation = `Setările sezonului ${year} au fost salvate. ${result}`;
+      setMessage(confirmation);
+      enqueueSuccessSnackbar("Setări sezon", confirmation);
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : "Salvarea nu a reușit.");
     } finally {
