@@ -3,9 +3,17 @@ import Link from "next/link";
 import { useState } from "react";
 import { Box, Button, Container, MenuItem, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from "@mui/material";
 import data from "@/data/archive.json";
+import albums from "@/data/archive-albums.json";
+import PhotoLibraryOutlined from "@mui/icons-material/PhotoLibraryOutlined";
 
 type Row = { bib: number; name: string; category: string; runs: Partial<Record<string, string>> };
-const races: { name: string; date: string; rows: Row[] }[] = data.races;
+const albumByDate: Record<string, string | undefined> = albums;
+const races: { name: string; date: string; rows: Row[] }[] = [
+  ...data.races,
+  { date: "2023-01-22", name: "Cupa TH Trucks by Spando", rows: [] },
+  { date: "2023-02-03", name: "Festivalul de Iarnă Spando susținut de OMV Petrom", rows: [] },
+  { date: "2023-03-04", name: "Cupa Banca Transilvania by Spando", rows: [] },
+];
 const years = [...new Set(races.map(r => r.date.slice(0, 4)))].sort().reverse();
 const time = (value?: string) => value?.replace(/^00:(\d\d:\d\d\.\d{3})0*$/, "$1") ?? "—";
 function total(row: Row) {
@@ -28,6 +36,7 @@ export default function Archive() {
   const season = races.filter(r => r.date.startsWith(year));
   const race = season.find(r => r.date === choice) ?? season[0];
   const championship = choice === "campionat";
+  const album = championship ? undefined : albumByDate[race.date];
   const source = championship ? data.standings : race.rows;
   const categories = [...new Set(source.map(r => r.category))].sort();
   const match = (r: { category: string; name: string }) => (!category || category === r.category)
@@ -58,6 +67,8 @@ export default function Archive() {
     </Stack>
     <Box sx={{my:3}}><Typography component="h2" variant="h6">{championship ? "Clasament campionat 2024" : race.name}</Typography>
       {!championship && <time dateTime={race.date}>{race.date.split("-").reverse().join(".")}</time>}
+      {album && <Box sx={{ mt: 1 }}><Button href={album} target="_blank" rel="noopener noreferrer"
+        startIcon={<PhotoLibraryOutlined />} variant="outlined">Album foto</Button></Box>}
     </Box>
     {rows.length ? <TableContainer><Table size="small"><TableHead><TableRow>{headers.map(h => <TableCell key={h}>{h}</TableCell>)}</TableRow></TableHead>
       <TableBody>{rows.map((row,i) => <TableRow key={i}>{row.map((v,j) => <TableCell key={j}>{v}</TableCell>)}</TableRow>)}</TableBody>
