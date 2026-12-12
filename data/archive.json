@@ -1,0 +1,7108 @@
+{
+  "races": [
+    {
+      "name": "Serbarile Zapezii by Himalaya",
+      "date": "2024-01-14",
+      "rows": [
+        {
+          "bib": 1,
+          "name": "Ciubean Victor",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:50.4700000",
+            "2": "00:01:55.3310000"
+          }
+        },
+        {
+          "bib": 2,
+          "name": "Muresan Achim",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:50.3500000",
+            "2": "00:02:05.9190000"
+          }
+        },
+        {
+          "bib": 3,
+          "name": "Hordau Stefan",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:01:01.1500000",
+            "2": "00:00:50.5580000"
+          }
+        },
+        {
+          "bib": 4,
+          "name": "Crisan Natalia",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:48.4300000",
+            "2": "00:00:48.4010000"
+          }
+        },
+        {
+          "bib": 5,
+          "name": "Talos Ilinca Diana",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:52.2700000",
+            "2": "00:00:51.3180000"
+          }
+        },
+        {
+          "bib": 8,
+          "name": "Croitor Carla Ioana",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:50.5300000",
+            "2": "00:00:49.4970000"
+          }
+        },
+        {
+          "bib": 9,
+          "name": "Ban Marc Nicolas",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:43.7900000",
+            "2": "00:00:47.1290000"
+          }
+        },
+        {
+          "bib": 10,
+          "name": "Bilc Gloria",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:48.1700000",
+            "2": "00:00:46.8280000"
+          }
+        },
+        {
+          "bib": 11,
+          "name": "Pintea Radu-Mihai",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:37.1600000",
+            "2": "00:00:35.6770000"
+          }
+        },
+        {
+          "bib": 12,
+          "name": "Marc Ema",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:48.3400000",
+            "2": "00:00:49.7800000"
+          }
+        },
+        {
+          "bib": 13,
+          "name": "Mititean Andra Claudia",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:42.5120000",
+            "2": "00:00:43.9710000"
+          }
+        },
+        {
+          "bib": 14,
+          "name": "Padurean Andreea",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:44.6830000",
+            "2": "00:00:46.6310000"
+          }
+        },
+        {
+          "bib": 15,
+          "name": "Span Mihnea Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:37.0100000",
+            "2": "00:00:36.9850000"
+          }
+        },
+        {
+          "bib": 17,
+          "name": "Rednic Maria-Roxana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:01:52.6010000",
+            "2": "00:01:08.9090000"
+          }
+        },
+        {
+          "bib": 18,
+          "name": "Mândruț Cezara",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:37.2950000",
+            "2": "00:00:39.1100000"
+          }
+        },
+        {
+          "bib": 19,
+          "name": "Ioncef Antonio",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:01:35.6190000",
+            "2": "00:00:56.4270000"
+          }
+        },
+        {
+          "bib": 20,
+          "name": "Avram Alexandra",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:49.0730000",
+            "2": "00:00:50.9560000"
+          }
+        },
+        {
+          "bib": 21,
+          "name": "Ciubăncan Eric",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:47.4400000",
+            "2": "00:00:46.0860000"
+          }
+        },
+        {
+          "bib": 22,
+          "name": "Ciulea Ana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:43.0390000",
+            "2": "00:00:42.9550000"
+          }
+        },
+        {
+          "bib": 23,
+          "name": "Fenesan Petru Aron",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:44.5100000",
+            "2": "00:00:42.2160000"
+          }
+        },
+        {
+          "bib": 24,
+          "name": "Ioncef Gabriel",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:01:23.9400000",
+            "2": "00:01:00.7530000"
+          }
+        },
+        {
+          "bib": 25,
+          "name": "Florea Evelyn Roxana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:49.3500000",
+            "2": "00:00:49.0320000"
+          }
+        },
+        {
+          "bib": 26,
+          "name": "Stegerean Oana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:39.1340000",
+            "2": "00:00:38.2630000"
+          }
+        },
+        {
+          "bib": 28,
+          "name": "Nedea Serban",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:37.1800000",
+            "2": "00:00:37.2910000"
+          }
+        },
+        {
+          "bib": 29,
+          "name": "Mihalca Petru Cristian",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:34.9700000",
+            "2": "00:00:36.2000000"
+          }
+        },
+        {
+          "bib": 30,
+          "name": "Gorcea David",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:41.1600000",
+            "2": "00:02:53.0100000"
+          }
+        },
+        {
+          "bib": 31,
+          "name": "Curte Andrei Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:33.9560000",
+            "2": "00:00:33.8990000"
+          }
+        },
+        {
+          "bib": 32,
+          "name": "Ban Rafael Alexandru",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:43.2590000",
+            "2": "00:00:47.8460000"
+          }
+        },
+        {
+          "bib": 33,
+          "name": "Senila Mihai",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:47.2010000",
+            "2": "00:00:46.2080000"
+          }
+        },
+        {
+          "bib": 34,
+          "name": "Pop Denisa Florina",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:36.2410000",
+            "2": "00:00:36.3690000"
+          }
+        },
+        {
+          "bib": 35,
+          "name": "Mititean Alex Cristian",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:40.4240000",
+            "2": "00:00:41.3570000"
+          }
+        },
+        {
+          "bib": 36,
+          "name": "Marc Elia",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:44.7970000",
+            "2": "00:00:46.8600000"
+          }
+        },
+        {
+          "bib": 37,
+          "name": "Talos Liza Maria",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:50.2730000",
+            "2": "00:00:46.7510000"
+          }
+        },
+        {
+          "bib": 38,
+          "name": "Strant Victor",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:48.6050000",
+            "2": "00:00:45.2620000"
+          }
+        },
+        {
+          "bib": 39,
+          "name": "Țiganetea Miriam",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:44.6950000",
+            "2": "00:00:46.5020000"
+          }
+        },
+        {
+          "bib": 40,
+          "name": "Tomoiaga Tudor Ioan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:33.1170000",
+            "2": "00:00:33.4140000"
+          }
+        },
+        {
+          "bib": 41,
+          "name": "Luta Rares Andrei",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:39.7430000",
+            "2": "00:00:40.9840000"
+          }
+        },
+        {
+          "bib": 42,
+          "name": "Baluta Ianis Constantin",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:48.2400000",
+            "2": "00:00:47.4020000"
+          }
+        },
+        {
+          "bib": 43,
+          "name": "Bodea Anya",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:39.4540000",
+            "2": "00:00:39.4630000"
+          }
+        },
+        {
+          "bib": 44,
+          "name": "Cosma Stefan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:56.1200000",
+            "2": "00:00:50.6310000"
+          }
+        },
+        {
+          "bib": 45,
+          "name": "Hosu-Atanasiu Miruna",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:37.8210000",
+            "2": "00:00:36.6220000"
+          }
+        },
+        {
+          "bib": 46,
+          "name": "Hulea Alexandru",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:34.3520000",
+            "2": "00:00:36.6520000"
+          }
+        },
+        {
+          "bib": 47,
+          "name": "Lupsa Rebeca",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:36.7780000",
+            "2": "00:00:35.9870000"
+          }
+        },
+        {
+          "bib": 48,
+          "name": "Irimias Marc",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:45.1010000",
+            "2": "00:00:46.8700000"
+          }
+        },
+        {
+          "bib": 49,
+          "name": "Mathe Catinca",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:51.3270000",
+            "2": "00:00:47.9810000"
+          }
+        },
+        {
+          "bib": 50,
+          "name": "Olaru Marc",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:40.9770000",
+            "2": "00:00:41.1300000"
+          }
+        },
+        {
+          "bib": 51,
+          "name": "Rednic Mihai",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:47.2190000",
+            "2": "00:01:45.8010000"
+          }
+        },
+        {
+          "bib": 52,
+          "name": "Stegerean Rares",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:31.8320000",
+            "2": "00:00:32.5390000"
+          }
+        },
+        {
+          "bib": 53,
+          "name": "Rinea Albertina Andreea",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:47.1340000"
+          }
+        },
+        {
+          "bib": 54,
+          "name": "Talos Ana Sofia",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:42.9980000",
+            "2": "00:00:42.5850000"
+          }
+        },
+        {
+          "bib": 56,
+          "name": "Bilc Irina",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:34.0090000",
+            "2": "00:00:35.2070000"
+          }
+        },
+        {
+          "bib": 57,
+          "name": "Cifor Allma - Catalina",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:40.9200000",
+            "2": "00:00:40.6140000"
+          }
+        },
+        {
+          "bib": 58,
+          "name": "Egri Elsa Rebecca",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:41.3890000",
+            "2": "00:00:41.7660000"
+          }
+        },
+        {
+          "bib": 59,
+          "name": "Fortuna Vlad",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:35.8220000",
+            "2": "00:00:41.9330000"
+          }
+        },
+        {
+          "bib": 60,
+          "name": "Fratila Emilia",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:38.9690000",
+            "2": "00:00:43.0280000"
+          }
+        },
+        {
+          "bib": 61,
+          "name": "Mihalca Nadia Cristiana",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:32.0130000",
+            "2": "00:00:34.6030000"
+          }
+        },
+        {
+          "bib": 64,
+          "name": "Suciu Marc Gabriel",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:37.1360000",
+            "2": "00:00:36.3090000"
+          }
+        },
+        {
+          "bib": 65,
+          "name": "Sabadis Andrei-Vlad",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:45.3140000",
+            "2": "00:00:40.1140000"
+          }
+        },
+        {
+          "bib": 66,
+          "name": "Rosu Daria",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:44.0050000",
+            "2": "00:00:46.5280000"
+          }
+        },
+        {
+          "bib": 67,
+          "name": "Platon Nicholas",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:49.9590000",
+            "2": "00:00:49.4920000"
+          }
+        },
+        {
+          "bib": 69,
+          "name": "Oana Irina Andreea",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:41.3710000",
+            "2": "00:00:40.3670000"
+          }
+        },
+        {
+          "bib": 70,
+          "name": "Senila Paula",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:42.0760000",
+            "2": "00:00:44.4950000"
+          }
+        },
+        {
+          "bib": 71,
+          "name": "Țiganetea Anisia",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:45.7140000",
+            "2": "00:00:45.9160000"
+          }
+        },
+        {
+          "bib": 72,
+          "name": "Terheș-Pavel Daniel Alexandru",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:35.3050000",
+            "2": "00:00:37.2700000"
+          }
+        },
+        {
+          "bib": 73,
+          "name": "Maris Antonia",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:46.7600000",
+            "2": "00:00:47.1660000"
+          }
+        },
+        {
+          "bib": 74,
+          "name": "Purcel Goia Robert",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:40.4730000",
+            "2": "00:00:42.4000000"
+          }
+        },
+        {
+          "bib": 76,
+          "name": "Corpodean Larisa",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:42.2210000",
+            "2": "00:00:41.1050000"
+          }
+        },
+        {
+          "bib": 77,
+          "name": "Kiss Magdalena Elisabeta",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:48.4470000",
+            "2": "00:00:48.4120000"
+          }
+        },
+        {
+          "bib": 78,
+          "name": "Maris Silviu",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "02:05:10.7850000",
+            "2": "00:00:45.8600000"
+          }
+        },
+        {
+          "bib": 79,
+          "name": "Martinescu Richard",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:29.2320000",
+            "2": "00:00:30.3280000"
+          }
+        },
+        {
+          "bib": 80,
+          "name": "Rosu Darius",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:41.6580000",
+            "2": "00:00:42.0440000"
+          }
+        },
+        {
+          "bib": 81,
+          "name": "Stan Daria",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:40.4290000",
+            "2": "00:00:41.1120000"
+          }
+        },
+        {
+          "bib": 82,
+          "name": "Ținteşan Cezar Olimpiu",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:34.2060000",
+            "2": "00:00:35.2780000"
+          }
+        },
+        {
+          "bib": 84,
+          "name": "Giurgiu Adelina",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:38.5310000",
+            "2": "00:00:40.2320000"
+          }
+        },
+        {
+          "bib": 85,
+          "name": "Cimuca Laura Stefana",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:39.8530000",
+            "2": "00:00:40.9540000"
+          }
+        },
+        {
+          "bib": 86,
+          "name": "Damache Bianca",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:30.5100000",
+            "2": "00:00:28.8900000"
+          }
+        },
+        {
+          "bib": 87,
+          "name": "Dan Sara Carina",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:41.0270000",
+            "2": "00:00:40.5740000"
+          }
+        },
+        {
+          "bib": 88,
+          "name": "Nedea Rares",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:29.9150000",
+            "2": "00:00:31.0310000"
+          }
+        },
+        {
+          "bib": 91,
+          "name": "Veres Zsófia",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:29.6510000",
+            "2": "00:00:30.0050000"
+          }
+        },
+        {
+          "bib": 92,
+          "name": "Lupsa Leonard",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:02:15.6750000",
+            "2": "00:00:27.2180000"
+          }
+        },
+        {
+          "bib": 93,
+          "name": "Ardelean Tudor-Paul",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:41.6760000",
+            "2": "00:00:40.7070000"
+          }
+        },
+        {
+          "bib": 94,
+          "name": "Balc Alexandru",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:36.6240000",
+            "2": "00:00:36.6780000"
+          }
+        },
+        {
+          "bib": 96,
+          "name": "Vale Matei Alexandru",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:29.1050000",
+            "2": "00:00:29.1650000"
+          }
+        },
+        {
+          "bib": 97,
+          "name": "Rus Florin",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:43.8490000",
+            "2": "00:00:45.6030000"
+          }
+        },
+        {
+          "bib": 98,
+          "name": "Neda David",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:28.5860000",
+            "2": "00:00:28.6260000"
+          }
+        },
+        {
+          "bib": 99,
+          "name": "Groza Teo",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:27.6380000",
+            "2": "00:00:27.4930000"
+          }
+        },
+        {
+          "bib": 101,
+          "name": "Bodea Ligia Patricia",
+          "category": "Girls 15-16",
+          "runs": {
+            "1": "00:00:37.0350000",
+            "2": "00:00:37.8270000"
+          }
+        },
+        {
+          "bib": 102,
+          "name": "Matis Sorin",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:36.5590000",
+            "2": "00:00:38.1340000"
+          }
+        },
+        {
+          "bib": 103,
+          "name": "Maris Raluca",
+          "category": "Girls 15-16",
+          "runs": {
+            "1": "00:00:40.7410000",
+            "2": "00:00:43.4000000"
+          }
+        },
+        {
+          "bib": 104,
+          "name": "Iepure Adrian Mihai",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:35.9700000",
+            "2": "00:00:36.0200000"
+          }
+        },
+        {
+          "bib": 105,
+          "name": "Crișan Hanna",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:34.6540000",
+            "2": "00:00:33.0030000"
+          }
+        },
+        {
+          "bib": 106,
+          "name": "Neda Zsofia",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:31.5650000",
+            "2": "00:00:30.2600000"
+          }
+        },
+        {
+          "bib": 107,
+          "name": "Popica Luca",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:33.6440000"
+          }
+        },
+        {
+          "bib": 109,
+          "name": "Campean Tony-Vlad",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.3760000",
+            "2": "00:00:29.2680000"
+          }
+        },
+        {
+          "bib": 110,
+          "name": "Tudorica Andrei",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.4650000",
+            "2": "00:00:30.4730000"
+          }
+        },
+        {
+          "bib": 111,
+          "name": "Oprea-Popa Cristian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.7130000",
+            "2": "00:00:28.2980000"
+          }
+        },
+        {
+          "bib": 112,
+          "name": "Müller Renata",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:31.3440000",
+            "2": "00:00:31.1800000"
+          }
+        },
+        {
+          "bib": 113,
+          "name": "Brata Valentin",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:30.4270000",
+            "2": "00:00:30.9650000"
+          }
+        },
+        {
+          "bib": 114,
+          "name": "Lupsa Loredana",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:33.6940000",
+            "2": "00:00:34.2520000"
+          }
+        },
+        {
+          "bib": 115,
+          "name": "Ciulea Vlad",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.7440000",
+            "2": "00:00:27.4850000"
+          }
+        },
+        {
+          "bib": 116,
+          "name": "Stan Maria",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:45.5530000",
+            "2": "00:00:45.9780000"
+          }
+        },
+        {
+          "bib": 117,
+          "name": "Avram Tudor",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.3100000",
+            "2": "00:00:29.3090000"
+          }
+        },
+        {
+          "bib": 118,
+          "name": "Curte Paul",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.4190000",
+            "2": "00:00:28.3250000"
+          }
+        },
+        {
+          "bib": 119,
+          "name": "Ples Dorin",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:42.7630000",
+            "2": "00:00:44.6630000"
+          }
+        },
+        {
+          "bib": 120,
+          "name": "Sabadis Mircea",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:33.4950000",
+            "2": "00:01:07.7930000"
+          }
+        },
+        {
+          "bib": 121,
+          "name": "Suteu Ciprian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:44.5700000",
+            "2": "00:00:43.1920000"
+          }
+        },
+        {
+          "bib": 122,
+          "name": "Groza Florin",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:30.7660000",
+            "2": "00:00:31.3740000"
+          }
+        },
+        {
+          "bib": 123,
+          "name": "Crisan Horea",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:31.0450000",
+            "2": "00:00:32.1390000"
+          }
+        },
+        {
+          "bib": 125,
+          "name": "Ciubancan Neva",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:52.4330000",
+            "2": "00:00:52.4330000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cupa TH Trucks",
+      "date": "2024-01-27",
+      "rows": [
+        {
+          "bib": 1,
+          "name": "Pop-Vele Adam",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:02:27.5760000",
+            "2": "00:00:51.7530000"
+          }
+        },
+        {
+          "bib": 2,
+          "name": "Istrate Miruna",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:01:08.2010000",
+            "2": "00:00:55.1400000"
+          }
+        },
+        {
+          "bib": 4,
+          "name": "Hordau Stefan",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:39.6300000",
+            "2": "00:00:37.9520000"
+          }
+        },
+        {
+          "bib": 6,
+          "name": "Chis Patrick",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:36.2980000",
+            "2": "00:00:35.2730000"
+          }
+        },
+        {
+          "bib": 7,
+          "name": "Bicioi Mara",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:46.2580000",
+            "2": "00:00:36.4350000"
+          }
+        },
+        {
+          "bib": 8,
+          "name": "Colta Andrei",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:34.9860000",
+            "2": "00:00:32.4350000"
+          }
+        },
+        {
+          "bib": 9,
+          "name": "Timpau Sara",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:36.5090000",
+            "2": "00:00:34.8300000"
+          }
+        },
+        {
+          "bib": 10,
+          "name": "Ban Marc Nicolas",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:43.2210000",
+            "2": "00:00:40.8150000"
+          }
+        },
+        {
+          "bib": 14,
+          "name": "Nikolaus Waldemar",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:33.3390000",
+            "2": "00:00:32.9010000"
+          }
+        },
+        {
+          "bib": 15,
+          "name": "Mândruț Cezara",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:31.9110000",
+            "2": "00:00:31.7810000"
+          }
+        },
+        {
+          "bib": 16,
+          "name": "Florea Evelyn Roxana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:46.4150000",
+            "2": "00:00:43.3470000"
+          }
+        },
+        {
+          "bib": 17,
+          "name": "Ciulea Ana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:33.8380000",
+            "2": "00:00:33.3080000"
+          }
+        },
+        {
+          "bib": 18,
+          "name": "Marc Ema",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:36.5020000",
+            "2": "00:00:38.0270000"
+          }
+        },
+        {
+          "bib": 19,
+          "name": "Cosma Anastasia",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:28.6980000",
+            "2": "00:00:29.6500000"
+          }
+        },
+        {
+          "bib": 20,
+          "name": "Ciubăncan Eric",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:38.0910000",
+            "2": "00:00:37.9610000"
+          }
+        },
+        {
+          "bib": 22,
+          "name": "Pop-Pavel Andrei",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:49.1650000",
+            "2": "00:00:44.5800000"
+          }
+        },
+        {
+          "bib": 23,
+          "name": "Rednic Maria-Roxana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:51.8300000",
+            "2": "00:00:51.5370000"
+          }
+        },
+        {
+          "bib": 24,
+          "name": "Span Mihnea Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:30.9690000",
+            "2": "00:00:42.2360000"
+          }
+        },
+        {
+          "bib": 25,
+          "name": "Santamarian Petra",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:35.9330000",
+            "2": "00:00:36.5070000"
+          }
+        },
+        {
+          "bib": 26,
+          "name": "Zirbo Amalia Maria",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:41.0890000",
+            "2": "00:00:38.1900000"
+          }
+        },
+        {
+          "bib": 27,
+          "name": "Pop Paul George",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:42.0010000",
+            "2": "00:00:42.3180000"
+          }
+        },
+        {
+          "bib": 28,
+          "name": "Radziuk Dominic",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:39.6700000",
+            "2": "00:00:39.4180000"
+          }
+        },
+        {
+          "bib": 29,
+          "name": "Pop Lucas",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:31.9480000",
+            "2": "00:00:32.6410000"
+          }
+        },
+        {
+          "bib": 30,
+          "name": "Pop Amelia-Ana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "DSQ"
+          }
+        },
+        {
+          "bib": 31,
+          "name": "Bob Eva Diana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:35.4600000",
+            "2": "00:00:36.4110000"
+          }
+        },
+        {
+          "bib": 32,
+          "name": "Ban Rafael Alexandru",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:40.0100000",
+            "2": "00:00:39.7000000"
+          }
+        },
+        {
+          "bib": 33,
+          "name": "Stegerean Oana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:32.7470000",
+            "2": "00:00:33.0340000"
+          }
+        },
+        {
+          "bib": 34,
+          "name": "Gorcea David",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:33.7170000",
+            "2": "00:00:36.3080000"
+          }
+        },
+        {
+          "bib": 35,
+          "name": "Curte Andrei Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:30.6650000",
+            "2": "00:00:30.4320000"
+          }
+        },
+        {
+          "bib": 36,
+          "name": "Pop-Vele Ania",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:45.1170000",
+            "2": "00:00:43.8300000"
+          }
+        },
+        {
+          "bib": 37,
+          "name": "Lamurean Ana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:42.9730000",
+            "2": "00:00:41.4910000"
+          }
+        },
+        {
+          "bib": 38,
+          "name": "Nyisztor Sebastian Tudor",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:43.7210000",
+            "2": "00:00:41.5070000"
+          }
+        },
+        {
+          "bib": 39,
+          "name": "Purcel Denis Cristian",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:48.8960000",
+            "2": "00:00:50.1440000"
+          }
+        },
+        {
+          "bib": 40,
+          "name": "Lupsa Rebeca",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:30.8460000",
+            "2": "00:00:30.5350000"
+          }
+        },
+        {
+          "bib": 41,
+          "name": "Marc Elia",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:00:40.3980000"
+          }
+        },
+        {
+          "bib": 42,
+          "name": "Hulea Alexandru",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:28.0300000",
+            "2": "00:00:28.7560000"
+          }
+        },
+        {
+          "bib": 43,
+          "name": "Pop Denisa Florina",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:31.2920000",
+            "2": "00:00:31.1450000"
+          }
+        },
+        {
+          "bib": 44,
+          "name": "Hosu-Atanasiu Miruna",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:30.1360000",
+            "2": "00:00:31.0950000"
+          }
+        },
+        {
+          "bib": 45,
+          "name": "Zorilescu Victor Ștefan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:29.8350000",
+            "2": "00:00:30.8130000"
+          }
+        },
+        {
+          "bib": 46,
+          "name": "Bodea Anya Victoria",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:30.3030000",
+            "2": "00:00:30.8030000"
+          }
+        },
+        {
+          "bib": 48,
+          "name": "Strant Victor",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:38.4370000",
+            "2": "00:00:36.0590000"
+          }
+        },
+        {
+          "bib": 49,
+          "name": "Irimie Carina Antonia",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:32.9660000",
+            "2": "00:00:33.3760000"
+          }
+        },
+        {
+          "bib": 50,
+          "name": "Cosma Sebastian",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:26.5600000",
+            "2": "00:00:27.1240000"
+          }
+        },
+        {
+          "bib": 51,
+          "name": "Zirbo Andrei",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:29.3890000",
+            "2": "00:00:29.9840000"
+          }
+        },
+        {
+          "bib": 52,
+          "name": "Tomoiaga Tudor Ioan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:28.5180000",
+            "2": "00:00:29.5340000"
+          }
+        },
+        {
+          "bib": 54,
+          "name": "Bicioi Luca",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:26.5480000",
+            "2": "00:00:26.6610000"
+          }
+        },
+        {
+          "bib": 55,
+          "name": "Iabloncic Peter David",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:29.3130000",
+            "2": "00:00:29.1970000"
+          }
+        },
+        {
+          "bib": 56,
+          "name": "Pop Jucan Vlad Cristian",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:37.2660000",
+            "2": "00:00:37.0140000"
+          }
+        },
+        {
+          "bib": 57,
+          "name": "Chetan Carla Ioana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:28.2810000",
+            "2": "00:00:28.2200000"
+          }
+        },
+        {
+          "bib": 58,
+          "name": "Pop Eric",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:45.4580000",
+            "2": "00:00:44.0940000"
+          }
+        },
+        {
+          "bib": 59,
+          "name": "Nikolaus Ana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:29.7440000",
+            "2": "00:00:29.6170000"
+          }
+        },
+        {
+          "bib": 60,
+          "name": "Parlea Matei",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:34.9460000",
+            "2": "00:00:34.4600000"
+          }
+        },
+        {
+          "bib": 61,
+          "name": "Egri Elsa Rebecca",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:33.7220000",
+            "2": "00:00:32.3590000"
+          }
+        },
+        {
+          "bib": 62,
+          "name": "Fortuna Vlad",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:30.7920000",
+            "2": "00:00:30.3600000"
+          }
+        },
+        {
+          "bib": 63,
+          "name": "Stegerean Rares",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:27.5130000",
+            "2": "00:00:27.8860000"
+          }
+        },
+        {
+          "bib": 65,
+          "name": "Mathe Catinca",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "DSQ",
+            "2": "DSQ"
+          }
+        },
+        {
+          "bib": 66,
+          "name": "Rednic Mihai",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:37.6070000",
+            "2": "00:00:39.4370000"
+          }
+        },
+        {
+          "bib": 67,
+          "name": "Cifor Allma - Catalina",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:33.4480000",
+            "2": "00:00:42.6280000"
+          }
+        },
+        {
+          "bib": 68,
+          "name": "Pop Eliza",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:38.1720000",
+            "2": "00:00:38.7130000"
+          }
+        },
+        {
+          "bib": 70,
+          "name": "Purcel Assandra Maria",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:42.9870000",
+            "2": "00:00:40.9690000"
+          }
+        },
+        {
+          "bib": 71,
+          "name": "Suciu Marc Gabriel",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:30.1770000",
+            "2": "00:00:29.7920000"
+          }
+        },
+        {
+          "bib": 72,
+          "name": "Sabadis Andrei-Vlad",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:31.4480000",
+            "2": "00:00:30.9500000"
+          }
+        },
+        {
+          "bib": 73,
+          "name": "Chiorean Alexandru Gruia",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:34.9970000",
+            "2": "00:00:34.0740000"
+          }
+        },
+        {
+          "bib": 74,
+          "name": "Vulpe Robert",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:30.0280000",
+            "2": "00:00:29.4370000"
+          }
+        },
+        {
+          "bib": 76,
+          "name": "Iurian Serban",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:29.4470000",
+            "2": "00:00:31.0240000"
+          }
+        },
+        {
+          "bib": 77,
+          "name": "Magos Xenia",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:28.6350000",
+            "2": "00:00:27.6070000"
+          }
+        },
+        {
+          "bib": 78,
+          "name": "Martinescu Eliza",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:28.3860000",
+            "2": "00:00:29.0650000"
+          }
+        },
+        {
+          "bib": 79,
+          "name": "Pop Maya",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:29.0340000",
+            "2": "00:00:29.6400000"
+          }
+        },
+        {
+          "bib": 80,
+          "name": "Calugar Ana",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:26.7890000",
+            "2": "00:00:27.3610000"
+          }
+        },
+        {
+          "bib": 82,
+          "name": "Terheș-Pavel Daniel Alexandru",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:26.5350000",
+            "2": "00:00:27.2410000"
+          }
+        },
+        {
+          "bib": 83,
+          "name": "Corpodean Larisa",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:31.1130000",
+            "2": "00:00:30.9140000"
+          }
+        },
+        {
+          "bib": 84,
+          "name": "Damache Bianca",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:24.9040000",
+            "2": "00:00:25.3990000"
+          }
+        },
+        {
+          "bib": 85,
+          "name": "Dan Sara Carina",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:32.4290000",
+            "2": "00:00:33.3030000"
+          }
+        },
+        {
+          "bib": 86,
+          "name": "Malageanu Daria Maria",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:26.8250000",
+            "2": "00:00:26.3950000"
+          }
+        },
+        {
+          "bib": 87,
+          "name": "Giurgiu Adelina",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:00:32.0640000"
+          }
+        },
+        {
+          "bib": 89,
+          "name": "Martinescu Richard",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:25.5780000",
+            "2": "00:00:25.9950000"
+          }
+        },
+        {
+          "bib": 90,
+          "name": "Ținteşan Cezar Olimpiu",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:26.6180000",
+            "2": "00:00:27.2280000"
+          }
+        },
+        {
+          "bib": 91,
+          "name": "Bora Tudor-Andrei",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:26.2930000",
+            "2": "00:00:27.2770000"
+          }
+        },
+        {
+          "bib": 92,
+          "name": "Luca Selma",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:36.3220000",
+            "2": "00:00:36.5510000"
+          }
+        },
+        {
+          "bib": 94,
+          "name": "Stoica Eduard Gabriel",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:24.7870000",
+            "2": "00:00:24.9210000"
+          }
+        },
+        {
+          "bib": 95,
+          "name": "Fedoreac Mihai Stefan",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:24.3330000",
+            "2": "00:00:24.9960000"
+          }
+        },
+        {
+          "bib": 97,
+          "name": "Lupsa Leonard",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:24.1730000",
+            "2": "00:00:24.9330000"
+          }
+        },
+        {
+          "bib": 98,
+          "name": "Hajdú Ingrid",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:28.4120000",
+            "2": "00:00:28.3690000"
+          }
+        },
+        {
+          "bib": 100,
+          "name": "Veres Zsófia",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:25.2450000",
+            "2": "00:00:26.4370000"
+          }
+        },
+        {
+          "bib": 102,
+          "name": "Pop Philip Cristian",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:29.7180000",
+            "2": "00:00:28.8850000"
+          }
+        },
+        {
+          "bib": 104,
+          "name": "Vale Matei Alexandru",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:25.1740000",
+            "2": "00:00:25.6670000"
+          }
+        },
+        {
+          "bib": 107,
+          "name": "Fodor Adam",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:23.6620000",
+            "2": "00:00:24.1290000"
+          }
+        },
+        {
+          "bib": 108,
+          "name": "Iepure Adrian Mihai",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:27.7450000",
+            "2": "00:00:29.1270000"
+          }
+        },
+        {
+          "bib": 109,
+          "name": "Mic Alesia Maria",
+          "category": "Girls 15-16",
+          "runs": {
+            "1": "00:00:29.6550000",
+            "2": "00:00:30.3360000"
+          }
+        },
+        {
+          "bib": 110,
+          "name": "Damache Daria",
+          "category": "Girls 15-16",
+          "runs": {
+            "1": "00:00:24.9290000",
+            "2": "00:00:25.7640000"
+          }
+        },
+        {
+          "bib": 112,
+          "name": "Crișan Hanna",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:29.0420000",
+            "2": "00:00:28.8730000"
+          }
+        },
+        {
+          "bib": 113,
+          "name": "Popica Luca",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.7140000",
+            "2": "00:00:27.2550000"
+          }
+        },
+        {
+          "bib": 114,
+          "name": "Motoc Ami",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:27.0900000",
+            "2": "00:00:26.4120000"
+          }
+        },
+        {
+          "bib": 115,
+          "name": "Campean Tony-Vlad",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:24.3530000",
+            "2": "00:00:24.7880000"
+          }
+        },
+        {
+          "bib": 116,
+          "name": "Chis Sergiu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.0210000"
+          }
+        },
+        {
+          "bib": 118,
+          "name": "Crisan Ilinca",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:26.6930000",
+            "2": "00:00:27.3500000"
+          }
+        },
+        {
+          "bib": 119,
+          "name": "Vulpe Antoniu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.8690000",
+            "2": "00:00:26.1720000"
+          }
+        },
+        {
+          "bib": 120,
+          "name": "Bria Dan",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:24.2740000",
+            "2": "00:00:24.2250000"
+          }
+        },
+        {
+          "bib": 121,
+          "name": "Vulpe Valentin",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.7240000",
+            "2": "00:00:43.2890000"
+          }
+        },
+        {
+          "bib": 122,
+          "name": "Oprea-Popa Cristian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.7890000",
+            "2": "00:00:23.7180000"
+          }
+        },
+        {
+          "bib": 123,
+          "name": "Müller Renata",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:26.4990000",
+            "2": "00:00:27.4730000"
+          }
+        },
+        {
+          "bib": 124,
+          "name": "Stoian Marius",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:22.7470000",
+            "2": "00:00:23.2000000"
+          }
+        },
+        {
+          "bib": 125,
+          "name": "Isopescu Cătălin Radu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.4260000",
+            "2": "00:00:23.8410000"
+          }
+        },
+        {
+          "bib": 126,
+          "name": "Lupsa Loredana",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:28.4110000",
+            "2": "00:00:27.8800000"
+          }
+        },
+        {
+          "bib": 127,
+          "name": "Pojar Dan Viorel",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.8600000",
+            "2": "00:00:26.3910000"
+          }
+        },
+        {
+          "bib": 128,
+          "name": "Zirbo Ciprian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.5150000",
+            "2": "00:00:25.5210000"
+          }
+        },
+        {
+          "bib": 129,
+          "name": "Ciulea Vlad",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:24.0010000",
+            "2": "00:00:24.1770000"
+          }
+        },
+        {
+          "bib": 130,
+          "name": "Tomoiaga Ioan",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.9040000",
+            "2": "00:00:28.0340000"
+          }
+        },
+        {
+          "bib": 131,
+          "name": "Vlaicu Alexandru",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.8420000",
+            "2": "00:00:29.8630000"
+          }
+        },
+        {
+          "bib": 132,
+          "name": "Crefelean Ionut",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.2130000",
+            "2": "00:00:23.4550000"
+          }
+        },
+        {
+          "bib": 133,
+          "name": "Radu Alexandru",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.2480000",
+            "2": "00:00:29.6820000"
+          }
+        },
+        {
+          "bib": 134,
+          "name": "Curte Paul",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.5480000",
+            "2": "00:00:26.6000000"
+          }
+        },
+        {
+          "bib": 135,
+          "name": "Macalli Stefano",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:24.6680000",
+            "2": "00:00:24.7300000"
+          }
+        },
+        {
+          "bib": 136,
+          "name": "Hosu Sebastian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.4880000",
+            "2": "00:00:29.1590000"
+          }
+        },
+        {
+          "bib": 138,
+          "name": "Sabadis Mircea",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.2680000",
+            "2": "00:00:28.6490000"
+          }
+        },
+        {
+          "bib": 140,
+          "name": "Pavel Mircea",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.4560000",
+            "2": "00:00:28.6770000"
+          }
+        },
+        {
+          "bib": 141,
+          "name": "Gorcea Adrian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:30.8930000",
+            "2": "00:00:30.4970000"
+          }
+        },
+        {
+          "bib": 142,
+          "name": "Suteu Ciprian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:34.4810000",
+            "2": "00:00:34.1710000"
+          }
+        },
+        {
+          "bib": 143,
+          "name": "Bora Calin",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.9360000",
+            "2": "00:00:29.0790000"
+          }
+        },
+        {
+          "bib": 144,
+          "name": "Crisan Horea",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.8940000",
+            "2": "00:00:26.4020000"
+          }
+        },
+        {
+          "bib": 145,
+          "name": "Popa Valentin",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.5200000",
+            "2": "00:00:24.1610000"
+          }
+        },
+        {
+          "bib": 146,
+          "name": "Parlea Raluca Daniela",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:01:12.2620000",
+            "2": "00:00:33.7000000"
+          }
+        },
+        {
+          "bib": 147,
+          "name": "Chetan Andrei Razvan",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:27.1830000",
+            "2": "00:00:27.6340000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cupa Mazda by ATP Motors",
+      "date": "2024-02-10",
+      "rows": [
+        {
+          "bib": 4,
+          "name": "Crisan Natalia",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:45.1210000",
+            "2": "00:00:46.1800000"
+          }
+        },
+        {
+          "bib": 5,
+          "name": "Hordau Stefan",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:38.8590000",
+            "2": "00:00:40.4670000"
+          }
+        },
+        {
+          "bib": 6,
+          "name": "Croitor Carla Ioana",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:46.2070000",
+            "2": "00:00:45.6660000"
+          }
+        },
+        {
+          "bib": 7,
+          "name": "Bicioi Mara",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:46.0530000",
+            "2": "00:00:42.3710000"
+          }
+        },
+        {
+          "bib": 8,
+          "name": "Bilc Gloria",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:39.0860000",
+            "2": "00:00:39.2200000"
+          }
+        },
+        {
+          "bib": 9,
+          "name": "Nikolaus Waldemar",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:37.5510000",
+            "2": "00:00:37.8070000"
+          }
+        },
+        {
+          "bib": 10,
+          "name": "Colta Andrei",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:36.0160000",
+            "2": "00:00:36.5010000"
+          }
+        },
+        {
+          "bib": 11,
+          "name": "Ban Marc Nicolas",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:39.8200000",
+            "2": "00:00:40.4270000"
+          }
+        },
+        {
+          "bib": 12,
+          "name": "Dumitru Marc",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:52.9040000",
+            "2": "DSQ"
+          }
+        },
+        {
+          "bib": 13,
+          "name": "Chis Patrick",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:38.1700000",
+            "2": "00:00:39.1000000"
+          }
+        },
+        {
+          "bib": 14,
+          "name": "Gagiu Lara",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:48.3410000",
+            "2": "00:00:49.9000000"
+          }
+        },
+        {
+          "bib": 15,
+          "name": "Zirbo Amalia Maria",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:40.9470000",
+            "2": "00:00:41.8620000"
+          }
+        },
+        {
+          "bib": 17,
+          "name": "Padurean Andreea",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:37.7210000",
+            "2": "00:00:37.6870000"
+          }
+        },
+        {
+          "bib": 19,
+          "name": "Marc Ema",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:40.4230000",
+            "2": "00:00:39.5590000"
+          }
+        },
+        {
+          "bib": 20,
+          "name": "Span Mihnea Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:34.8090000",
+            "2": "00:00:35.9950000"
+          }
+        },
+        {
+          "bib": 23,
+          "name": "Pop Lucas",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:36.1170000",
+            "2": "00:00:36.0730000"
+          }
+        },
+        {
+          "bib": 24,
+          "name": "Avram Alexandra",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:46.5210000",
+            "2": "00:00:44.7560000"
+          }
+        },
+        {
+          "bib": 26,
+          "name": "Ciulea Ana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:36.7640000",
+            "2": "00:00:36.9530000"
+          }
+        },
+        {
+          "bib": 27,
+          "name": "Florea Evelyn Roxana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:47.5990000",
+            "2": "00:00:46.2740000"
+          }
+        },
+        {
+          "bib": 28,
+          "name": "Pintea Radu-Mihai",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:00:34.9480000"
+          }
+        },
+        {
+          "bib": 29,
+          "name": "Santamarian Petra",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:37.9940000",
+            "2": "00:00:38.6650000"
+          }
+        },
+        {
+          "bib": 30,
+          "name": "Bob Eva Diana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:39.4930000",
+            "2": "00:00:41.5580000"
+          }
+        },
+        {
+          "bib": 31,
+          "name": "Tataru Tudor",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:54.3780000",
+            "2": "00:00:48.6860000"
+          }
+        },
+        {
+          "bib": 32,
+          "name": "Ban Rafael Alexandru",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:38.1800000",
+            "2": "00:00:40.6460000"
+          }
+        },
+        {
+          "bib": 34,
+          "name": "Gorcea David",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:36.2480000",
+            "2": "00:00:37.5240000"
+          }
+        },
+        {
+          "bib": 35,
+          "name": "Curte Andrei Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:32.5190000",
+            "2": "00:00:33.5280000"
+          }
+        },
+        {
+          "bib": 39,
+          "name": "Bodea Anya Victoria",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:33.8030000",
+            "2": "00:00:35.3610000"
+          }
+        },
+        {
+          "bib": 41,
+          "name": "Colta David",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:35.6170000",
+            "2": "00:00:34.6220000"
+          }
+        },
+        {
+          "bib": 42,
+          "name": "Zirbo Andrei",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:32.6440000",
+            "2": "00:00:33.6780000"
+          }
+        },
+        {
+          "bib": 43,
+          "name": "Tomoiaga Tudor Ioan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:33.2870000",
+            "2": "00:00:33.5120000"
+          }
+        },
+        {
+          "bib": 46,
+          "name": "Marc Elia",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:41.6630000",
+            "2": "00:00:43.3200000"
+          }
+        },
+        {
+          "bib": 47,
+          "name": "Lupsa Rebeca",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:33.6740000",
+            "2": "00:00:33.5610000"
+          }
+        },
+        {
+          "bib": 49,
+          "name": "Hosu-Atanasiu Miruna",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:32.0700000",
+            "2": "00:00:33.9320000"
+          }
+        },
+        {
+          "bib": 51,
+          "name": "Bicioi Luca",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:31.0330000",
+            "2": "00:00:31.4230000"
+          }
+        },
+        {
+          "bib": 54,
+          "name": "Nikolaus Ana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:33.5190000",
+            "2": "00:00:34.0060000"
+          }
+        },
+        {
+          "bib": 56,
+          "name": "Bilc Irina",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:32.1810000",
+            "2": "00:00:32.4340000"
+          }
+        },
+        {
+          "bib": 58,
+          "name": "Fortuna Vlad",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:33.5690000",
+            "2": "00:00:34.2360000"
+          }
+        },
+        {
+          "bib": 60,
+          "name": "Rosu Daria",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:39.1080000",
+            "2": "00:00:37.4850000"
+          }
+        },
+        {
+          "bib": 62,
+          "name": "Berbece Oana Andreea",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:33.4360000",
+            "2": "00:00:33.0730000"
+          }
+        },
+        {
+          "bib": 63,
+          "name": "Iurian Serban",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:34.1060000",
+            "2": "00:00:34.4370000"
+          }
+        },
+        {
+          "bib": 64,
+          "name": "Martinescu Eliza",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:32.1130000",
+            "2": "00:00:32.8390000"
+          }
+        },
+        {
+          "bib": 65,
+          "name": "Pop Maya",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:32.3870000",
+            "2": "00:00:34.0830000"
+          }
+        },
+        {
+          "bib": 66,
+          "name": "Lăpuște Ilinca-Maria",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:41.2730000",
+            "2": "00:00:38.5600000"
+          }
+        },
+        {
+          "bib": 67,
+          "name": "Avram Razvan",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:34.1200000",
+            "2": "00:00:33.4180000"
+          }
+        },
+        {
+          "bib": 68,
+          "name": "Chiorean Alexandru Gruia",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:36.7970000",
+            "2": "00:00:36.2370000"
+          }
+        },
+        {
+          "bib": 70,
+          "name": "Vulpe Robert",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:34.4220000",
+            "2": "00:00:34.8420000"
+          }
+        },
+        {
+          "bib": 71,
+          "name": "Corpodean Larisa",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:37.0790000",
+            "2": "00:00:36.3650000"
+          }
+        },
+        {
+          "bib": 72,
+          "name": "Oana Irina Andreea",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:35.2680000",
+            "2": "00:00:35.5460000"
+          }
+        },
+        {
+          "bib": 75,
+          "name": "Damache Bianca",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:28.8440000",
+            "2": "00:00:29.2140000"
+          }
+        },
+        {
+          "bib": 76,
+          "name": "Giurgiu Adelina",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:35.4340000",
+            "2": "00:00:36.3290000"
+          }
+        },
+        {
+          "bib": 77,
+          "name": "Martinescu Richard",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:29.3680000",
+            "2": "00:00:29.4570000"
+          }
+        },
+        {
+          "bib": 78,
+          "name": "Cimuca Laura Stefana",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:36.5640000",
+            "2": "00:00:37.3400000"
+          }
+        },
+        {
+          "bib": 79,
+          "name": "Olar Vlad Mihai",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:00:34.0400000"
+          }
+        },
+        {
+          "bib": 83,
+          "name": "Lupsa Leonard",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:28.2370000",
+            "2": "00:00:27.9350000"
+          }
+        },
+        {
+          "bib": 85,
+          "name": "Vale Matei Alexandru",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:29.0040000",
+            "2": "00:00:28.6600000"
+          }
+        },
+        {
+          "bib": 86,
+          "name": "Groza Teo",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:26.9880000",
+            "2": "00:00:27.6240000"
+          }
+        },
+        {
+          "bib": 87,
+          "name": "Neda David",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:57.9570000",
+            "2": "00:00:28.6840000"
+          }
+        },
+        {
+          "bib": 88,
+          "name": "Mic Alesia Maria",
+          "category": "Girls 15-16",
+          "runs": {
+            "1": "00:00:33.2320000",
+            "2": "00:00:34.4460000"
+          }
+        },
+        {
+          "bib": 95,
+          "name": "Florea Mihai",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:31.5940000",
+            "2": "00:00:30.8750000"
+          }
+        },
+        {
+          "bib": 96,
+          "name": "Motoc Ami",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:31.8870000",
+            "2": "00:00:32.3390000"
+          }
+        },
+        {
+          "bib": 102,
+          "name": "Tamas Ionita",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.4480000",
+            "2": "00:00:27.9450000"
+          }
+        },
+        {
+          "bib": 104,
+          "name": "Lupsa Loredana",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:32.3700000",
+            "2": "00:00:32.4840000"
+          }
+        },
+        {
+          "bib": 105,
+          "name": "Isopescu Cătălin Radu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.3600000",
+            "2": "00:00:27.8210000"
+          }
+        },
+        {
+          "bib": 106,
+          "name": "Pojar Dan Viorel",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.2380000",
+            "2": "00:00:40.2370000"
+          }
+        },
+        {
+          "bib": 109,
+          "name": "Zirbo Ciprian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:30.4990000",
+            "2": "00:00:29.5480000"
+          }
+        },
+        {
+          "bib": 110,
+          "name": "Ciulea Vlad",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.3530000",
+            "2": "00:00:28.9610000"
+          }
+        },
+        {
+          "bib": 112,
+          "name": "Straut Horea",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:34.6090000",
+            "2": "00:00:34.0050000"
+          }
+        },
+        {
+          "bib": 114,
+          "name": "Vlaicu Alexandru",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:36.8090000",
+            "2": "00:00:35.3120000"
+          }
+        },
+        {
+          "bib": 116,
+          "name": "Avram Tudor",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.6650000",
+            "2": "00:00:29.2710000"
+          }
+        },
+        {
+          "bib": 117,
+          "name": "Curte Paul",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.5920000",
+            "2": "00:00:29.4050000"
+          }
+        },
+        {
+          "bib": 118,
+          "name": "Hosu Sebastian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:32.2600000",
+            "2": "00:00:31.4580000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Festivalul de Iarna by Spando",
+      "date": "2024-02-24",
+      "rows": [
+        {
+          "bib": 1,
+          "name": "Croitor Carla Ioana",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:36.9820000",
+            "2": "00:00:36.8810000"
+          }
+        },
+        {
+          "bib": 2,
+          "name": "Bilc Gloria",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:34.2060000",
+            "2": "00:00:33.6620000"
+          }
+        },
+        {
+          "bib": 3,
+          "name": "Ciubancan Neva",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:42.2590000",
+            "2": "00:00:37.9470000"
+          }
+        },
+        {
+          "bib": 4,
+          "name": "Istrate Miruna",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:01:02.5680000",
+            "2": "00:00:59.3550000"
+          }
+        },
+        {
+          "bib": 5,
+          "name": "Ban Marc Nicolas",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:36.8050000",
+            "2": "00:00:36.2300000"
+          }
+        },
+        {
+          "bib": 6,
+          "name": "Nikolaus Waldemar",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:32.6460000",
+            "2": "00:00:32.1240000"
+          }
+        },
+        {
+          "bib": 7,
+          "name": "Dumitru Marc",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:44.7090000",
+            "2": "00:01:01.6700000"
+          }
+        },
+        {
+          "bib": 8,
+          "name": "Hordau Stefan",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:34.5030000",
+            "2": "00:00:34.4860000"
+          }
+        },
+        {
+          "bib": 10,
+          "name": "Marc Ema",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:35.2420000",
+            "2": "00:00:34.9110000"
+          }
+        },
+        {
+          "bib": 12,
+          "name": "Matei Alexandra",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:45.0820000",
+            "2": "00:00:42.6350000"
+          }
+        },
+        {
+          "bib": 13,
+          "name": "Florea Evelyn Roxana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:41.0600000",
+            "2": "00:00:39.6700000"
+          }
+        },
+        {
+          "bib": 14,
+          "name": "Ciulea Ana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:33.6760000",
+            "2": "00:00:30.4320000"
+          }
+        },
+        {
+          "bib": 16,
+          "name": "Todea Annissa",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:36.3990000",
+            "2": "00:00:37.8300000"
+          }
+        },
+        {
+          "bib": 17,
+          "name": "Curte Andrei Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:28.3620000",
+            "2": "00:00:28.5770000"
+          }
+        },
+        {
+          "bib": 18,
+          "name": "Nedea Serban",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:29.9670000",
+            "2": "00:00:30.6080000"
+          }
+        },
+        {
+          "bib": 19,
+          "name": "Gorcea David",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:30.1690000",
+            "2": "00:00:29.4660000"
+          }
+        },
+        {
+          "bib": 20,
+          "name": "Ban Rafael Alexandru",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:34.2770000",
+            "2": "00:00:35.7720000"
+          }
+        },
+        {
+          "bib": 21,
+          "name": "Ciubăncan Eric",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:33.6500000",
+            "2": "00:00:34.6200000"
+          }
+        },
+        {
+          "bib": 22,
+          "name": "Dumitrescu Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:34.5430000",
+            "2": "00:00:32.8100000"
+          }
+        },
+        {
+          "bib": 24,
+          "name": "Nikolaus Ana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:27.8960000",
+            "2": "00:00:27.7840000"
+          }
+        },
+        {
+          "bib": 25,
+          "name": "Bilc Irina",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:26.4780000",
+            "2": "00:00:27.0720000"
+          }
+        },
+        {
+          "bib": 27,
+          "name": "Lupsa Rebeca",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:27.8960000",
+            "2": "00:00:28.3130000"
+          }
+        },
+        {
+          "bib": 28,
+          "name": "Pop Denisa Florina",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:30.0520000",
+            "2": "00:00:29.6650000"
+          }
+        },
+        {
+          "bib": 29,
+          "name": "Bodea Anya Victoria",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:27.5100000",
+            "2": "00:00:28.1280000"
+          }
+        },
+        {
+          "bib": 30,
+          "name": "Marc Elia",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:36.0950000",
+            "2": "00:00:35.2520000"
+          }
+        },
+        {
+          "bib": 34,
+          "name": "Luta Rares Andrei",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:27.4380000",
+            "2": "00:00:28.4230000"
+          }
+        },
+        {
+          "bib": 35,
+          "name": "Olaru Natalia",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:45.2490000",
+            "2": "00:00:47.1280000"
+          }
+        },
+        {
+          "bib": 37,
+          "name": "Corpodean Larisa",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:28.9510000",
+            "2": "00:00:29.1450000"
+          }
+        },
+        {
+          "bib": 38,
+          "name": "Olaru Caterina",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:44.4550000",
+            "2": "00:00:42.1800000"
+          }
+        },
+        {
+          "bib": 39,
+          "name": "Calugar Ana",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:25.0800000",
+            "2": "00:00:25.7260000"
+          }
+        },
+        {
+          "bib": 40,
+          "name": "Berbece Oana Andreea",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:27.4540000",
+            "2": "00:00:27.0700000"
+          }
+        },
+        {
+          "bib": 41,
+          "name": "Purcel Goia Robert",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:34.3400000",
+            "2": "00:00:33.2220000"
+          }
+        },
+        {
+          "bib": 42,
+          "name": "Vulpe Robert",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:29.1190000",
+            "2": "00:00:28.2930000"
+          }
+        },
+        {
+          "bib": 44,
+          "name": "Chiorean Alexandru Gruia",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:31.0120000",
+            "2": "00:00:30.2430000"
+          }
+        },
+        {
+          "bib": 45,
+          "name": "Roșu Roxana",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:35.7700000",
+            "2": "00:00:36.6220000"
+          }
+        },
+        {
+          "bib": 46,
+          "name": "Veres Zsófia",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:24.4670000",
+            "2": "00:00:24.7090000"
+          }
+        },
+        {
+          "bib": 47,
+          "name": "Hajdú Ingrid",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:26.7310000",
+            "2": "00:00:27.2510000"
+          }
+        },
+        {
+          "bib": 48,
+          "name": "Zbucea Miruna",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:47.6120000",
+            "2": "00:00:48.8200000"
+          }
+        },
+        {
+          "bib": 49,
+          "name": "Stan Daria",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:29.1970000",
+            "2": "00:00:28.7910000"
+          }
+        },
+        {
+          "bib": 50,
+          "name": "Damache Bianca",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:23.6860000",
+            "2": "00:00:24.2940000"
+          }
+        },
+        {
+          "bib": 52,
+          "name": "Giurgiu Adelina",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:29.3240000",
+            "2": "00:00:29.9930000"
+          }
+        },
+        {
+          "bib": 55,
+          "name": "Nedea Rares",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:24.0770000",
+            "2": "00:00:24.2610000"
+          }
+        },
+        {
+          "bib": 56,
+          "name": "Lupsa Leonard",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:22.8830000",
+            "2": "00:00:22.8680000"
+          }
+        },
+        {
+          "bib": 58,
+          "name": "Seicean Mihai",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:31.2390000",
+            "2": "00:00:30.9660000"
+          }
+        },
+        {
+          "bib": 60,
+          "name": "Gheorghiu Damian",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:33.1440000",
+            "2": "00:00:32.4710000"
+          }
+        },
+        {
+          "bib": 61,
+          "name": "Fluieras Matei",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:31.5170000",
+            "2": "00:00:31.3520000"
+          }
+        },
+        {
+          "bib": 62,
+          "name": "Martinescu Richard",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:24.7680000",
+            "2": "00:00:24.0670000"
+          }
+        },
+        {
+          "bib": 64,
+          "name": "Sorcoiu Patrick",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:29.6400000",
+            "2": "00:00:29.8190000"
+          }
+        },
+        {
+          "bib": 67,
+          "name": "Orlea Stefan",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:23.8000000",
+            "2": "00:00:23.5470000"
+          }
+        },
+        {
+          "bib": 69,
+          "name": "Neda David",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:24.1690000",
+            "2": "00:00:23.5330000"
+          }
+        },
+        {
+          "bib": 71,
+          "name": "Chiorean Laura Elena",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:35.4910000",
+            "2": "00:00:36.5490000"
+          }
+        },
+        {
+          "bib": 72,
+          "name": "Bodea Mihaela",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:35.2980000",
+            "2": "00:00:55.4710000"
+          }
+        },
+        {
+          "bib": 73,
+          "name": "Stan Maria",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:32.4160000",
+            "2": "00:00:31.1870000"
+          }
+        },
+        {
+          "bib": 74,
+          "name": "Nikolaus Irina Ioana",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:33.3610000",
+            "2": "00:00:34.3810000"
+          }
+        },
+        {
+          "bib": 75,
+          "name": "Lupsa Loredana",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:25.1020000",
+            "2": "00:00:24.6970000"
+          }
+        },
+        {
+          "bib": 76,
+          "name": "Müller Renata",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:24.2610000",
+            "2": "00:00:24.6590000"
+          }
+        },
+        {
+          "bib": 78,
+          "name": "Motoc Ami",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:25.2700000",
+            "2": "00:00:24.3600000"
+          }
+        },
+        {
+          "bib": 79,
+          "name": "Neda Zsofia",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:24.3940000",
+            "2": "00:00:24.3970000"
+          }
+        },
+        {
+          "bib": 80,
+          "name": "Follert Iuliu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.9790000",
+            "2": "00:00:24.0280000"
+          }
+        },
+        {
+          "bib": 81,
+          "name": "Suteu Ciprian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:33.1750000",
+            "2": "00:00:33.8300000"
+          }
+        },
+        {
+          "bib": 82,
+          "name": "Curte Paul",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:22.9230000",
+            "2": "00:00:23.6610000"
+          }
+        },
+        {
+          "bib": 83,
+          "name": "Selejan Sergiu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.9610000",
+            "2": "00:00:27.8990000"
+          }
+        },
+        {
+          "bib": 84,
+          "name": "Radu Alexandru",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.2380000",
+            "2": "00:00:28.2130000"
+          }
+        },
+        {
+          "bib": 85,
+          "name": "Vlaicu Alexandru",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.7390000",
+            "2": "00:00:26.0190000"
+          }
+        },
+        {
+          "bib": 86,
+          "name": "Rotariu Catalin",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:24.9600000"
+          }
+        },
+        {
+          "bib": 87,
+          "name": "Ciulea Vlad",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:22.8130000",
+            "2": "00:00:22.6840000"
+          }
+        },
+        {
+          "bib": 88,
+          "name": "Dumitrescu Andrei",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:31.1090000",
+            "2": "00:00:31.0750000"
+          }
+        },
+        {
+          "bib": 89,
+          "name": "Tamas Ionita",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:22.3330000",
+            "2": "00:00:22.7060000"
+          }
+        },
+        {
+          "bib": 92,
+          "name": "Vulpe Antoniu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.6390000",
+            "2": "00:00:23.7060000"
+          }
+        },
+        {
+          "bib": 93,
+          "name": "Florea Mihai",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.9480000",
+            "2": "00:00:24.3630000"
+          }
+        },
+        {
+          "bib": 94,
+          "name": "Popica Luca",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.6170000",
+            "2": "00:00:25.0080000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Family Race by Banca Transilvania",
+      "date": "2024-03-02",
+      "rows": []
+    },
+    {
+      "name": "Cupa TH Trucks",
+      "date": "2025-02-08",
+      "rows": [
+        {
+          "bib": 1,
+          "name": "Zirbo Sara Maria",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:42.5150000",
+            "2": "00:00:40.5250000"
+          }
+        },
+        {
+          "bib": 2,
+          "name": "Parlea Mara",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:01:11.5460000",
+            "2": "00:01:06.2220000"
+          }
+        },
+        {
+          "bib": 3,
+          "name": "Solovastru Olivia",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:56.7720000",
+            "2": "00:00:45.1300000"
+          }
+        },
+        {
+          "bib": 4,
+          "name": "Bob Dan Vlad",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:38.5410000",
+            "2": "00:00:36.6560000"
+          }
+        },
+        {
+          "bib": 5,
+          "name": "Gagiu Lara",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:30.7570000",
+            "2": "00:00:30.1350000"
+          }
+        },
+        {
+          "bib": 6,
+          "name": "Buhos Augusta Maria",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:33.3560000",
+            "2": "00:00:32.5580000"
+          }
+        },
+        {
+          "bib": 7,
+          "name": "Croitor Carla Ioana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:28.0480000",
+            "2": "00:00:26.9320000"
+          }
+        },
+        {
+          "bib": 8,
+          "name": "Bilc Gloria",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:29.7140000",
+            "2": "00:00:28.8780000"
+          }
+        },
+        {
+          "bib": 10,
+          "name": "Apostol Anais",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "DSQ",
+            "2": "DSQ"
+          }
+        },
+        {
+          "bib": 11,
+          "name": "Ciubăncan Neva",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:28.2860000",
+            "2": "00:00:28.3960000"
+          }
+        },
+        {
+          "bib": 12,
+          "name": "Balas-Radac Ana-Stefania",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:57.8850000",
+            "2": "00:00:50.3080000"
+          }
+        },
+        {
+          "bib": 13,
+          "name": "Nistor Laura Ioana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:37.4050000",
+            "2": "00:00:34.4710000"
+          }
+        },
+        {
+          "bib": 14,
+          "name": "Lazar Marc",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:37.4790000",
+            "2": "00:00:33.4110000"
+          }
+        },
+        {
+          "bib": 16,
+          "name": "Apostol Andreas",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:43.5290000",
+            "2": "00:00:43.6910000"
+          }
+        },
+        {
+          "bib": 17,
+          "name": "Dumitru Marc",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:35.4440000",
+            "2": "DSQ"
+          }
+        },
+        {
+          "bib": 18,
+          "name": "Colta Andrei",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:24.2980000",
+            "2": "00:00:24.5800000"
+          }
+        },
+        {
+          "bib": 19,
+          "name": "Buhos Cezar-Andrei",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:38.4230000",
+            "2": "00:00:35.8130000"
+          }
+        },
+        {
+          "bib": 21,
+          "name": "Iancu Adonis",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:39.4810000",
+            "2": "00:00:38.8350000"
+          }
+        },
+        {
+          "bib": 22,
+          "name": "Tataru Victor",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:41.2530000",
+            "2": "00:00:38.7650000"
+          }
+        },
+        {
+          "bib": 23,
+          "name": "Costisor Paul",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:37.0250000",
+            "2": "00:00:35.9330000"
+          }
+        },
+        {
+          "bib": 24,
+          "name": "Faur Albert",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:29.9620000",
+            "2": "00:00:29.8760000"
+          }
+        },
+        {
+          "bib": 25,
+          "name": "Potra Victor-Alexandru",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:50.2630000",
+            "2": "00:00:42.3310000"
+          }
+        },
+        {
+          "bib": 26,
+          "name": "Chis Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:44.1750000",
+            "2": "00:00:41.4860000"
+          }
+        },
+        {
+          "bib": 27,
+          "name": "Muresan Achim",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:29.6700000",
+            "2": "00:00:30.8370000"
+          }
+        },
+        {
+          "bib": 28,
+          "name": "Handra Vladimir",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:38.0430000",
+            "2": "00:00:41.7440000"
+          }
+        },
+        {
+          "bib": 30,
+          "name": "Vincze Teodora Ana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:00:33.6480000"
+          }
+        },
+        {
+          "bib": 31,
+          "name": "Stegerean Oana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:29.6410000",
+            "2": "00:00:28.9330000"
+          }
+        },
+        {
+          "bib": 32,
+          "name": "Ursu Carina Emma",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:36.2040000"
+          }
+        },
+        {
+          "bib": 33,
+          "name": "Todea Annissa Georgiana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:32.9990000",
+            "2": "00:00:31.8400000"
+          }
+        },
+        {
+          "bib": 34,
+          "name": "Zirbo Amalia Maria",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:26.4250000",
+            "2": "00:00:26.8510000"
+          }
+        },
+        {
+          "bib": 35,
+          "name": "Mandrut Cezara",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:25.2720000",
+            "2": "00:00:25.7210000"
+          }
+        },
+        {
+          "bib": 36,
+          "name": "Dos Santos Monteiro Grace",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:42.2770000",
+            "2": "00:00:38.4490000"
+          }
+        },
+        {
+          "bib": 37,
+          "name": "Ciulea Ana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:24.6810000",
+            "2": "00:00:24.8620000"
+          }
+        },
+        {
+          "bib": 38,
+          "name": "Santamarian Petra",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:26.0510000",
+            "2": "00:00:26.0190000"
+          }
+        },
+        {
+          "bib": 39,
+          "name": "Bob Eva Diana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:28.1610000",
+            "2": "00:00:28.5180000"
+          }
+        },
+        {
+          "bib": 40,
+          "name": "Florea Evelyn Roxana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:31.2230000",
+            "2": "00:00:31.1550000"
+          }
+        },
+        {
+          "bib": 42,
+          "name": "Marc Jeleriu Ema",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:31.3520000",
+            "2": "00:00:30.8730000"
+          }
+        },
+        {
+          "bib": 43,
+          "name": "Gorcea David",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:27.9440000",
+            "2": "00:00:27.9840000"
+          }
+        },
+        {
+          "bib": 44,
+          "name": "Corchis Mihnea Stefan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:33.7340000",
+            "2": "00:00:32.6090000"
+          }
+        },
+        {
+          "bib": 45,
+          "name": "Nedea Șerban",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:25.3700000",
+            "2": "00:00:25.2230000"
+          }
+        },
+        {
+          "bib": 46,
+          "name": "Nyisztor Sebastian Tudor",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:29.2080000",
+            "2": "00:00:28.9610000"
+          }
+        },
+        {
+          "bib": 47,
+          "name": "Ani George",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:30.8160000",
+            "2": "00:00:29.2340000"
+          }
+        },
+        {
+          "bib": 48,
+          "name": "Chis George Andrei",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:37.5330000",
+            "2": "00:00:35.3880000"
+          }
+        },
+        {
+          "bib": 49,
+          "name": "Curte Andrei Stefan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:23.8540000",
+            "2": "00:00:23.6050000"
+          }
+        },
+        {
+          "bib": 50,
+          "name": "Bajdechi Mihai",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:37.3330000",
+            "2": "00:00:36.2120000"
+          }
+        },
+        {
+          "bib": 51,
+          "name": "Ioncef Gabriel",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:33.9290000",
+            "2": "00:00:32.8000000"
+          }
+        },
+        {
+          "bib": 52,
+          "name": "Tataru Tudor",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:28.6260000",
+            "2": "00:00:27.6730000"
+          }
+        },
+        {
+          "bib": 53,
+          "name": "Ciubăncan Eric",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:28.6630000",
+            "2": "00:00:28.6570000"
+          }
+        },
+        {
+          "bib": 54,
+          "name": "Costisor Andi",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:36.5700000",
+            "2": "00:00:38.6200000"
+          }
+        },
+        {
+          "bib": 55,
+          "name": "Ioncef Antonio",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:47.8300000",
+            "2": "00:00:39.7470000"
+          }
+        },
+        {
+          "bib": 56,
+          "name": "Pop Lucas Andrei",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:27.7740000",
+            "2": "00:00:27.6230000"
+          }
+        },
+        {
+          "bib": 57,
+          "name": "Egri Elsa Rebecca",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:27.3840000",
+            "2": "00:00:27.0840000"
+          }
+        },
+        {
+          "bib": 58,
+          "name": "Bilc Irina",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:22.6850000",
+            "2": "00:00:22.8570000"
+          }
+        },
+        {
+          "bib": 59,
+          "name": "Nikolaus Ana",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:23.7140000",
+            "2": "00:00:23.3730000"
+          }
+        },
+        {
+          "bib": 60,
+          "name": "Marc Mara Caterina",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:00:36.4650000"
+          }
+        },
+        {
+          "bib": 61,
+          "name": "Nistor Carla Maria",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:32.4700000",
+            "2": "00:00:31.9520000"
+          }
+        },
+        {
+          "bib": 62,
+          "name": "Hosu-Atanasiu Miruna",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:26.6760000",
+            "2": "00:00:26.8140000"
+          }
+        },
+        {
+          "bib": 64,
+          "name": "Pop Denisa Florina",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:02:34.3460000"
+          }
+        },
+        {
+          "bib": 65,
+          "name": "Bodea Anya Victoria",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:25.2660000",
+            "2": "00:00:25.6690000"
+          }
+        },
+        {
+          "bib": 66,
+          "name": "Neagomir Amalia",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:27.9840000",
+            "2": "00:00:27.5710000"
+          }
+        },
+        {
+          "bib": 67,
+          "name": "Stegerean Rares",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:21.6580000",
+            "2": "00:00:21.3120000"
+          }
+        },
+        {
+          "bib": 68,
+          "name": "Cozma Dragos",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:32.1030000",
+            "2": "00:00:30.6280000"
+          }
+        },
+        {
+          "bib": 69,
+          "name": "Corchis Serban Andrei",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:28.7900000",
+            "2": "00:00:28.0510000"
+          }
+        },
+        {
+          "bib": 70,
+          "name": "Cirlig Ovidiu Stefan",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:25.1320000",
+            "2": "00:00:25.6470000"
+          }
+        },
+        {
+          "bib": 72,
+          "name": "Zirbo Andrei",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:24.6130000",
+            "2": "00:00:23.8890000"
+          }
+        },
+        {
+          "bib": 73,
+          "name": "Hulea Alexandru",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:23.3290000",
+            "2": "00:00:27.9870000"
+          }
+        },
+        {
+          "bib": 74,
+          "name": "Bajdechi Stefan",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:37.4440000",
+            "2": "00:00:35.8460000"
+          }
+        },
+        {
+          "bib": 75,
+          "name": "Tomoiaga Tudor Ioan",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:25.2580000",
+            "2": "00:00:23.7150000"
+          }
+        },
+        {
+          "bib": 76,
+          "name": "Colta David",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:26.0900000",
+            "2": "DSQ"
+          }
+        },
+        {
+          "bib": 77,
+          "name": "Corpodean Larisa",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:27.7330000",
+            "2": "00:00:26.2580000"
+          }
+        },
+        {
+          "bib": 78,
+          "name": "Calugar Ana",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:22.3710000",
+            "2": "00:00:22.3860000"
+          }
+        },
+        {
+          "bib": 79,
+          "name": "Lucuț Ema",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:25.5740000",
+            "2": "00:00:24.4750000"
+          }
+        },
+        {
+          "bib": 80,
+          "name": "Pop Maya Amelia",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:24.5760000",
+            "2": "00:00:25.2680000"
+          }
+        },
+        {
+          "bib": 81,
+          "name": "Roșu Daria",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:28.9080000",
+            "2": "00:00:29.1990000"
+          }
+        },
+        {
+          "bib": 82,
+          "name": "Martinescu Eliza",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:22.7760000",
+            "2": "00:00:22.9540000"
+          }
+        },
+        {
+          "bib": 83,
+          "name": "Purcel Goia Robert",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:32.2360000"
+          }
+        },
+        {
+          "bib": 84,
+          "name": "Muresan Andrei",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:24.2390000",
+            "2": "00:00:22.7060000"
+          }
+        },
+        {
+          "bib": 86,
+          "name": "Iurian Serban",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:27.4640000",
+            "2": "00:00:26.7650000"
+          }
+        },
+        {
+          "bib": 87,
+          "name": "Avram Razvan",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:30.8880000",
+            "2": "00:00:25.5950000"
+          }
+        },
+        {
+          "bib": 88,
+          "name": "Chetan Andrei",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:22.6550000",
+            "2": "00:00:21.7110000"
+          }
+        },
+        {
+          "bib": 90,
+          "name": "Mihai Vlad Alexandru",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:30.6450000",
+            "2": "00:00:29.9530000"
+          }
+        },
+        {
+          "bib": 91,
+          "name": "Chiorean Alexandru Gruia",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:27.7230000",
+            "2": "DSQ"
+          }
+        },
+        {
+          "bib": 92,
+          "name": "Vulpe Robert",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:24.4050000",
+            "2": "00:00:28.4220000"
+          }
+        },
+        {
+          "bib": 93,
+          "name": "Grobei Ana",
+          "category": "Girls 15-16",
+          "runs": {
+            "1": "00:00:22.6010000",
+            "2": "00:00:22.8140000"
+          }
+        },
+        {
+          "bib": 94,
+          "name": "Popa Antonia Ștefania",
+          "category": "Girls 15-16",
+          "runs": {
+            "1": "00:00:24.1650000",
+            "2": "00:00:24.1020000"
+          }
+        },
+        {
+          "bib": 96,
+          "name": "Veres Zsófia",
+          "category": "Girls 15-16",
+          "runs": {
+            "1": "00:00:22.6980000",
+            "2": "00:00:22.4490000"
+          }
+        },
+        {
+          "bib": 97,
+          "name": "Giurgiu Adelina",
+          "category": "Girls 15-16",
+          "runs": {
+            "1": "00:00:28.9730000",
+            "2": "00:00:29.0250000"
+          }
+        },
+        {
+          "bib": 99,
+          "name": "Neagu Eliza Maria",
+          "category": "Girls 15-16",
+          "runs": {
+            "1": "00:00:35.0190000",
+            "2": "00:00:31.8970000"
+          }
+        },
+        {
+          "bib": 100,
+          "name": "Hodor Mark",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:31.8820000",
+            "2": "00:00:30.6600000"
+          }
+        },
+        {
+          "bib": 101,
+          "name": "Veres Kende",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "DSQ"
+          }
+        },
+        {
+          "bib": 103,
+          "name": "Nedea Rares",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:21.4790000",
+            "2": "00:00:21.9140000"
+          }
+        },
+        {
+          "bib": 104,
+          "name": "Martinescu Richard",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:20.9800000",
+            "2": "00:00:21.9750000"
+          }
+        },
+        {
+          "bib": 105,
+          "name": "Bota Vlad Matei",
+          "category": "Boys 15-16",
+          "runs": {
+            "1": "00:00:23.6660000",
+            "2": "00:00:23.4840000"
+          }
+        },
+        {
+          "bib": 108,
+          "name": "Ilie Ioana-Alexandra",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:29.6060000",
+            "2": "00:00:30.4210000"
+          }
+        },
+        {
+          "bib": 109,
+          "name": "Nikolaus Irina",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:30.3960000",
+            "2": "00:00:30.7750000"
+          }
+        },
+        {
+          "bib": 110,
+          "name": "Müller Renata",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:22.2300000",
+            "2": "00:00:21.7360000"
+          }
+        },
+        {
+          "bib": 112,
+          "name": "Popa Ilinca-Cezara",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:20.6550000",
+            "2": "00:00:21.1640000"
+          }
+        },
+        {
+          "bib": 113,
+          "name": "Neda Zsofia",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:21.5920000",
+            "2": "00:00:21.9100000"
+          }
+        },
+        {
+          "bib": 117,
+          "name": "Filip Iulia-Petra",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:34.0650000",
+            "2": "00:00:32.0720000"
+          }
+        },
+        {
+          "bib": 118,
+          "name": "Bondici Nona-Ana",
+          "category": "Open Women",
+          "runs": {
+            "1": "DSQ"
+          }
+        },
+        {
+          "bib": 119,
+          "name": "Sabo Romeo Florin",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.2430000",
+            "2": "00:00:25.7000000"
+          }
+        },
+        {
+          "bib": 120,
+          "name": "Suteu Ciprian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:31.0520000",
+            "2": "00:00:30.1910000"
+          }
+        },
+        {
+          "bib": 121,
+          "name": "Pavel Mircea",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.8860000",
+            "2": "00:00:26.4970000"
+          }
+        },
+        {
+          "bib": 122,
+          "name": "Hosu Sebastian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.9250000",
+            "2": "00:00:26.0240000"
+          }
+        },
+        {
+          "bib": 123,
+          "name": "Macalli Stefano",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:20.6940000",
+            "2": "00:00:20.3840000"
+          }
+        },
+        {
+          "bib": 124,
+          "name": "Selejan Sergiu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.2990000",
+            "2": "00:00:26.5100000"
+          }
+        },
+        {
+          "bib": 125,
+          "name": "Curte Paul",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:21.2360000",
+            "2": "00:00:21.2580000"
+          }
+        },
+        {
+          "bib": 126,
+          "name": "Radu Alexandru",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.7700000",
+            "2": "00:00:27.4800000"
+          }
+        },
+        {
+          "bib": 127,
+          "name": "Solovastru Radu Mircea",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.1270000",
+            "2": "00:00:25.8410000"
+          }
+        },
+        {
+          "bib": 128,
+          "name": "Ciulea Vlad",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:39.8030000",
+            "2": "00:00:38.9310000"
+          }
+        },
+        {
+          "bib": 129,
+          "name": "Zirbo Ciprian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:21.8690000",
+            "2": "00:00:21.9100000"
+          }
+        },
+        {
+          "bib": 130,
+          "name": "Pojar Dan Viorel",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:21.8620000",
+            "2": "00:00:21.9640000"
+          }
+        },
+        {
+          "bib": 132,
+          "name": "Avram Tudor",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:21.8830000",
+            "2": "00:00:22.3400000"
+          }
+        },
+        {
+          "bib": 133,
+          "name": "Buzila Raul Eugen",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:24.0310000",
+            "2": "00:00:23.1360000"
+          }
+        },
+        {
+          "bib": 134,
+          "name": "Vulpe Antoniu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:21.4690000",
+            "2": "00:00:21.2210000"
+          }
+        },
+        {
+          "bib": 135,
+          "name": "Cioază Claudiu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:21.7860000",
+            "2": "00:00:22.0460000"
+          }
+        },
+        {
+          "bib": 136,
+          "name": "Borșan Sebastian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:22.8630000",
+            "2": "00:00:21.9960000"
+          }
+        },
+        {
+          "bib": 137,
+          "name": "Florea Mihai",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:21.4200000",
+            "2": "00:00:23.2650000"
+          }
+        },
+        {
+          "bib": 138,
+          "name": "Iepure Adrian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:24.2650000",
+            "2": "00:00:24.3460000"
+          }
+        },
+        {
+          "bib": 140,
+          "name": "Neda David",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:20.2800000",
+            "2": "00:00:20.3290000"
+          }
+        },
+        {
+          "bib": 141,
+          "name": "Vale Matei Alexandru",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:20.2200000",
+            "2": "00:00:20.6030000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cupa Himalaya",
+      "date": "2026-01-31",
+      "rows": [
+        {
+          "bib": 1,
+          "name": "Istrate Miruna",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:01:45.1880000",
+            "2": "00:00:52.9900000"
+          }
+        },
+        {
+          "bib": 2,
+          "name": "P�rlea Mara",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:45.4180000",
+            "2": "00:00:43.6600000"
+          }
+        },
+        {
+          "bib": 3,
+          "name": "Zirbo Sara Maria",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:47.5060000",
+            "2": "00:00:46.8390000"
+          }
+        },
+        {
+          "bib": 4,
+          "name": "Pintea Olivia-Mihaela",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:44.4190000",
+            "2": "00:00:45.3010000"
+          }
+        },
+        {
+          "bib": 5,
+          "name": "Brad Cara",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:41.0080000",
+            "2": "00:00:39.1290000"
+          }
+        },
+        {
+          "bib": 6,
+          "name": "Solovastru Olivia",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:52.3810000",
+            "2": "00:00:48.6120000"
+          }
+        },
+        {
+          "bib": 7,
+          "name": "Pop-Vele Adam",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:42.1950000",
+            "2": "00:00:41.3950000"
+          }
+        },
+        {
+          "bib": 8,
+          "name": "Ionita Avi Cristian",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:01:55.9400000",
+            "2": "00:00:41.6010000"
+          }
+        },
+        {
+          "bib": 9,
+          "name": "Gherman Flaviu",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:00:52.7570000"
+          }
+        },
+        {
+          "bib": 10,
+          "name": "Cosma Tudor",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:01:09.9430000",
+            "2": "00:01:08.5080000"
+          }
+        },
+        {
+          "bib": 11,
+          "name": "Timpau Marc",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:44.6130000",
+            "2": "00:00:41.1080000"
+          }
+        },
+        {
+          "bib": 12,
+          "name": "Florea Andrei Oliver",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:01:02.8710000"
+          }
+        },
+        {
+          "bib": 13,
+          "name": "Timpau Sara",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:32.2280000",
+            "2": "00:00:34.7470000"
+          }
+        },
+        {
+          "bib": 14,
+          "name": "Bicioi Mara-Sofia",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:41.2990000",
+            "2": "00:00:41.2560000"
+          }
+        },
+        {
+          "bib": 15,
+          "name": "Lupu Ema-Cristina",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:37.4100000",
+            "2": "00:00:36.5070000"
+          }
+        },
+        {
+          "bib": 16,
+          "name": "Bilc Gloria",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:37.2530000",
+            "2": "00:00:37.8350000"
+          }
+        },
+        {
+          "bib": 17,
+          "name": "Danciu Eliza-Nicole",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:52.2020000",
+            "2": "00:02:22.6220000"
+          }
+        },
+        {
+          "bib": 19,
+          "name": "Toth Milla Ana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:00:40.7510000"
+          }
+        },
+        {
+          "bib": 20,
+          "name": "Ciubancan Neva",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:34.1090000",
+            "2": "00:00:34.2060000"
+          }
+        },
+        {
+          "bib": 21,
+          "name": "Crisan Natalia Adina",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:36.3300000",
+            "2": "00:00:35.4450000"
+          }
+        },
+        {
+          "bib": 22,
+          "name": "Colta Andrei",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:31.3200000",
+            "2": "00:00:31.1450000"
+          }
+        },
+        {
+          "bib": 23,
+          "name": "Cre?u Dominic",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:31.2070000",
+            "2": "00:00:30.9080000"
+          }
+        },
+        {
+          "bib": 26,
+          "name": "Surpat Luca Aurel",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:40.6970000",
+            "2": "00:00:39.6430000"
+          }
+        },
+        {
+          "bib": 27,
+          "name": "Silinc Matei",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:34.0520000",
+            "2": "00:00:33.8210000"
+          }
+        },
+        {
+          "bib": 29,
+          "name": "Gherman Victor",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:01:06.0050000"
+          }
+        },
+        {
+          "bib": 30,
+          "name": "Potra Victor-Alexandru",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:54.2740000",
+            "2": "00:00:53.0560000"
+          }
+        },
+        {
+          "bib": 31,
+          "name": "Tataru Victor",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:52.2270000",
+            "2": "00:00:53.3370000"
+          }
+        },
+        {
+          "bib": 32,
+          "name": "Hordau Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "DSQ"
+          }
+        },
+        {
+          "bib": 33,
+          "name": "Faur Albert",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:37.7030000",
+            "2": "00:00:39.0320000"
+          }
+        },
+        {
+          "bib": 34,
+          "name": "Chis Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:48.9800000",
+            "2": "00:00:45.7040000"
+          }
+        },
+        {
+          "bib": 35,
+          "name": "Stegerean Oana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:36.8020000",
+            "2": "00:00:37.4800000"
+          }
+        },
+        {
+          "bib": 36,
+          "name": "Pop-Vele Ania",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:41.4950000",
+            "2": "00:00:48.5530000"
+          }
+        },
+        {
+          "bib": 37,
+          "name": "Todea Annissa Georgiana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:38.7190000",
+            "2": "00:00:40.3140000"
+          }
+        },
+        {
+          "bib": 38,
+          "name": "Vincze Teodora Ana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:42.4370000",
+            "2": "00:01:27.3150000"
+          }
+        },
+        {
+          "bib": 39,
+          "name": "Marc Jeleriu Ema",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:39.7920000",
+            "2": "00:00:41.1910000"
+          }
+        },
+        {
+          "bib": 40,
+          "name": "Zirbo Amalia Maria",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:33.2510000",
+            "2": "DSQ"
+          }
+        },
+        {
+          "bib": 41,
+          "name": "Cosma Anastasia",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:30.6210000",
+            "2": "00:00:31.5270000"
+          }
+        },
+        {
+          "bib": 42,
+          "name": "M�ndru? Cezara",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:35.1330000",
+            "2": "00:00:35.1040000"
+          }
+        },
+        {
+          "bib": 43,
+          "name": "Ciulea Ana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:32.7460000",
+            "2": "00:01:03.1830000"
+          }
+        },
+        {
+          "bib": 44,
+          "name": "Santamarian Petra",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:32.4660000",
+            "2": "00:01:42.2580000"
+          }
+        },
+        {
+          "bib": 45,
+          "name": "Hacicu Teodora",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:33.4040000",
+            "2": "00:00:33.4420000"
+          }
+        },
+        {
+          "bib": 46,
+          "name": "Florea Evelyn Roxana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:47.9380000",
+            "2": "00:00:46.4750000"
+          }
+        },
+        {
+          "bib": 48,
+          "name": "Gorcea David",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:40.8420000",
+            "2": "00:00:40.1780000"
+          }
+        },
+        {
+          "bib": 49,
+          "name": "Chis George",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:52.5160000",
+            "2": "00:00:44.9180000"
+          }
+        },
+        {
+          "bib": 51,
+          "name": "Curte Andrei Stefan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:32.3490000",
+            "2": "00:00:33.0500000"
+          }
+        },
+        {
+          "bib": 52,
+          "name": "Tataru Tudor",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:36.6320000",
+            "2": "00:00:36.8400000"
+          }
+        },
+        {
+          "bib": 53,
+          "name": "Pop Paul George",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:37.7870000",
+            "2": "00:00:40.5470000"
+          }
+        },
+        {
+          "bib": 54,
+          "name": "Pintea Radu-Mihai",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:31.1050000",
+            "2": "00:00:30.8430000"
+          }
+        },
+        {
+          "bib": 55,
+          "name": "Fenesan Petru Aron",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:36.3850000",
+            "2": "00:00:35.8510000"
+          }
+        },
+        {
+          "bib": 56,
+          "name": "Ciubancan Eric",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:37.9420000",
+            "2": "00:00:38.2690000"
+          }
+        },
+        {
+          "bib": 57,
+          "name": "Pop Lucas-Andrei",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:38.7780000",
+            "2": "00:00:36.8810000"
+          }
+        },
+        {
+          "bib": 58,
+          "name": "Bilc Irina",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:30.5690000",
+            "2": "00:00:31.4510000"
+          }
+        },
+        {
+          "bib": 59,
+          "name": "Codori Elena Maria",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:33.8430000",
+            "2": "00:00:33.5640000"
+          }
+        },
+        {
+          "bib": 60,
+          "name": "Pop Eliza",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:34.4090000",
+            "2": "00:00:33.8020000"
+          }
+        },
+        {
+          "bib": 61,
+          "name": "Bodea Anya",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:29.8680000",
+            "2": "00:00:29.8920000"
+          }
+        },
+        {
+          "bib": 63,
+          "name": "Toth Lara Maria",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:37.2610000",
+            "2": "00:00:37.7700000"
+          }
+        },
+        {
+          "bib": 64,
+          "name": "Pop Denisa Florina",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:34.5500000",
+            "2": "00:00:35.5430000"
+          }
+        },
+        {
+          "bib": 65,
+          "name": "Danciu Iulia Rebeca",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:39.3130000",
+            "2": "00:00:38.0700000"
+          }
+        },
+        {
+          "bib": 66,
+          "name": "Hosu-Atanasiu Miruna",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:31.2010000",
+            "2": "00:00:31.7030000"
+          }
+        },
+        {
+          "bib": 67,
+          "name": "Bicioi Luca",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:30.3500000",
+            "2": "00:00:29.7630000"
+          }
+        },
+        {
+          "bib": 69,
+          "name": "Iabloncic Peter David",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:28.9180000",
+            "2": "00:00:28.5570000"
+          }
+        },
+        {
+          "bib": 70,
+          "name": "Bogatean Matei",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:38.1330000",
+            "2": "00:00:37.4430000"
+          }
+        },
+        {
+          "bib": 71,
+          "name": "Cosma Sebastian",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:28.6850000",
+            "2": "00:00:28.4250000"
+          }
+        },
+        {
+          "bib": 72,
+          "name": "Luta Rares",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:31.3420000",
+            "2": "00:00:32.0940000"
+          }
+        },
+        {
+          "bib": 73,
+          "name": "Colta David",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "DSQ"
+          }
+        },
+        {
+          "bib": 74,
+          "name": "Cirlig Ovidiu Stefan",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:30.6470000",
+            "2": "00:00:30.4650000"
+          }
+        },
+        {
+          "bib": 75,
+          "name": "Dan Ioan",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:42.3690000",
+            "2": "00:00:35.2270000"
+          }
+        },
+        {
+          "bib": 76,
+          "name": "Zirbo Andrei",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:31.4500000",
+            "2": "00:00:42.1230000"
+          }
+        },
+        {
+          "bib": 78,
+          "name": "Calugar Ana",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:30.1790000",
+            "2": "00:00:32.0040000"
+          }
+        },
+        {
+          "bib": 79,
+          "name": "Rosu Daria",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:39.6470000",
+            "2": "00:00:38.8460000"
+          }
+        },
+        {
+          "bib": 80,
+          "name": "Lucut Ema",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:31.2010000",
+            "2": "00:00:31.8190000"
+          }
+        },
+        {
+          "bib": 81,
+          "name": "Pop Maya Amelia",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:36.3380000",
+            "2": "00:00:34.8340000"
+          }
+        },
+        {
+          "bib": 82,
+          "name": "Coroian Ana Maria",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:46.5270000",
+            "2": "00:00:44.8100000"
+          }
+        },
+        {
+          "bib": 83,
+          "name": "Martinescu Eliza",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:32.5730000",
+            "2": "00:00:33.1740000"
+          }
+        },
+        {
+          "bib": 85,
+          "name": "Iurian Serban",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:33.9180000",
+            "2": "00:00:33.4020000"
+          }
+        },
+        {
+          "bib": 86,
+          "name": "Mihai Vlad Alexandru",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:34.6810000",
+            "2": "00:00:35.1000000"
+          }
+        },
+        {
+          "bib": 87,
+          "name": "Vulpe Robert",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:31.9800000",
+            "2": "00:00:32.8020000"
+          }
+        },
+        {
+          "bib": 88,
+          "name": "Suciu Marc Gabriel",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:32.4370000",
+            "2": "00:00:34.9470000"
+          }
+        },
+        {
+          "bib": 89,
+          "name": "Coroian Ana Maria",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:45.3430000",
+            "2": "00:00:50.2530000"
+          }
+        },
+        {
+          "bib": 90,
+          "name": "Ilie Ioana",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:38.5090000",
+            "2": "00:00:38.9560000"
+          }
+        },
+        {
+          "bib": 91,
+          "name": "Pintea Ioana Virginia",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:36.4190000",
+            "2": "00:00:36.5130000"
+          }
+        },
+        {
+          "bib": 92,
+          "name": "M�ller Renata",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:30.3650000",
+            "2": "00:00:31.1810000"
+          }
+        },
+        {
+          "bib": 93,
+          "name": "Neda Zsofia",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:30.0010000",
+            "2": "00:00:30.1400000"
+          }
+        },
+        {
+          "bib": 94,
+          "name": "Veres Zs�fia",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:30.2000000",
+            "2": "00:00:29.8170000"
+          }
+        },
+        {
+          "bib": 96,
+          "name": "Giurgiu Adelina",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:35.0460000",
+            "2": "00:00:37.7330000"
+          }
+        },
+        {
+          "bib": 98,
+          "name": "Curte Paul",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.0170000",
+            "2": "00:00:28.8600000"
+          }
+        },
+        {
+          "bib": 99,
+          "name": "Selejan Sergiu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:35.3460000",
+            "2": "00:00:44.4050000"
+          }
+        },
+        {
+          "bib": 100,
+          "name": "Hosu Sebastian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:33.7190000",
+            "2": "00:00:36.3760000"
+          }
+        },
+        {
+          "bib": 101,
+          "name": "Radu Alexandru",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:33.1610000",
+            "2": "00:00:33.6550000"
+          }
+        },
+        {
+          "bib": 102,
+          "name": "Vlaicu Alexandru",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:32.0030000",
+            "2": "00:00:34.3010000"
+          }
+        },
+        {
+          "bib": 103,
+          "name": "Serbanescu Iancu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.7100000",
+            "2": "00:00:27.6010000"
+          }
+        },
+        {
+          "bib": 104,
+          "name": "Bogatean Ovidiu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:39.2920000",
+            "2": "00:00:40.2200000"
+          }
+        },
+        {
+          "bib": 105,
+          "name": "Solovastru Radu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:31.3490000",
+            "2": "00:00:32.3290000"
+          }
+        },
+        {
+          "bib": 107,
+          "name": "Silinc Ionut",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.9010000",
+            "2": "00:00:26.9060000"
+          }
+        },
+        {
+          "bib": 108,
+          "name": "Todea Octavian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:33.6610000"
+          }
+        },
+        {
+          "bib": 109,
+          "name": "Zirbo Ciprian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.5100000",
+            "2": "00:00:29.2860000"
+          }
+        },
+        {
+          "bib": 110,
+          "name": "Pojar Dan Viorel",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:30.0460000",
+            "2": "00:00:29.8160000"
+          }
+        },
+        {
+          "bib": 111,
+          "name": "Tama? Ioni?a",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.2250000",
+            "2": "00:00:27.8290000"
+          }
+        },
+        {
+          "bib": 112,
+          "name": "Bria Dan Andrei",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.4970000",
+            "2": "00:00:29.0330000"
+          }
+        },
+        {
+          "bib": 113,
+          "name": "Roman Dragos",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:34.3170000",
+            "2": "00:00:34.8960000"
+          }
+        },
+        {
+          "bib": 114,
+          "name": "Muresan Tudor",
+          "category": "Open Men",
+          "runs": {
+            "1": "DSQ",
+            "2": "DSQ"
+          }
+        },
+        {
+          "bib": 115,
+          "name": "Cioaza Claudiu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.9900000",
+            "2": "00:00:30.4100000"
+          }
+        },
+        {
+          "bib": 116,
+          "name": "Florea Mihai",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.6230000"
+          }
+        },
+        {
+          "bib": 117,
+          "name": "Neda David",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.8030000",
+            "2": "00:00:27.6800000"
+          }
+        },
+        {
+          "bib": 118,
+          "name": "U?iu Dede",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.2170000",
+            "2": "00:00:29.5060000"
+          }
+        },
+        {
+          "bib": 119,
+          "name": "Ardelean Tudor",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:01:03.3020000",
+            "2": "00:00:36.1400000"
+          }
+        },
+        {
+          "bib": 121,
+          "name": "Vlaicu Anton Victor",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:33.8960000",
+            "2": "00:00:31.6020000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cupa Spando",
+      "date": "2026-02-21",
+      "rows": [
+        {
+          "bib": 1,
+          "name": "P�rlea Mara",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:46.3810000",
+            "2": "00:00:47.5770000"
+          }
+        },
+        {
+          "bib": 2,
+          "name": "Istrate Miruna",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:42.5510000",
+            "2": "00:00:40.7110000",
+            "3": "00:00:39.6490000"
+          }
+        },
+        {
+          "bib": 3,
+          "name": "Zirbo Sara Maria",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:45.0370000",
+            "2": "00:00:45.8460000"
+          }
+        },
+        {
+          "bib": 4,
+          "name": "Pintea Olivia-Mihaela",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:39.3560000",
+            "2": "00:00:38.7530000"
+          }
+        },
+        {
+          "bib": 5,
+          "name": "Brad Cara",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:35.7230000",
+            "2": "00:00:35.1860000"
+          }
+        },
+        {
+          "bib": 6,
+          "name": "Cosma Tudor",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:01:58.9100000",
+            "2": "00:01:29.7960000"
+          }
+        },
+        {
+          "bib": 7,
+          "name": "Suteu Sergiu",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:41.4570000",
+            "2": "00:00:37.5480000"
+          }
+        },
+        {
+          "bib": 8,
+          "name": "Florea Andrei Oliver",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:01:04.9970000"
+          }
+        },
+        {
+          "bib": 10,
+          "name": "Gagiu Lara",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:32.6200000",
+            "2": "00:00:31.4200000"
+          }
+        },
+        {
+          "bib": 11,
+          "name": "Irimias Sara",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:36.7490000",
+            "2": "00:00:36.4530000"
+          }
+        },
+        {
+          "bib": 12,
+          "name": "Toth Milla Ana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:42.0930000",
+            "2": "00:00:38.3110000"
+          }
+        },
+        {
+          "bib": 13,
+          "name": "Bilc Gloria",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:31.9210000",
+            "2": "00:00:32.2840000"
+          }
+        },
+        {
+          "bib": 14,
+          "name": "Crisan Natalia Adina",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:29.7130000",
+            "2": "00:00:29.6810000"
+          }
+        },
+        {
+          "bib": 15,
+          "name": "Ciubancan Neva",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:32.5560000",
+            "2": "00:00:32.2120000"
+          }
+        },
+        {
+          "bib": 16,
+          "name": "Boros Alec Marcus",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:38.1860000",
+            "2": "00:00:39.3070000"
+          }
+        },
+        {
+          "bib": 17,
+          "name": "Cre?u Dominic",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:28.6740000",
+            "2": "00:00:26.6180000"
+          }
+        },
+        {
+          "bib": 18,
+          "name": "Colta Andrei",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:28.6830000",
+            "2": "00:00:28.0490000"
+          }
+        },
+        {
+          "bib": 19,
+          "name": "Foito? Mateo",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:52.4250000",
+            "2": "00:00:51.5550000"
+          }
+        },
+        {
+          "bib": 20,
+          "name": "Chis Patrick",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:28.6750000",
+            "2": "00:00:29.0200000"
+          }
+        },
+        {
+          "bib": 21,
+          "name": "Surpat Luca Aurel",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:31.6650000",
+            "2": "00:00:30.6560000"
+          }
+        },
+        {
+          "bib": 22,
+          "name": "Lazar Marc",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:38.0780000",
+            "2": "00:00:35.6060000"
+          }
+        },
+        {
+          "bib": 23,
+          "name": "Muresan Achim",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:35.1030000",
+            "2": "00:00:34.6860000"
+          }
+        },
+        {
+          "bib": 24,
+          "name": "Handra Vladimir",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:33.2440000",
+            "2": "00:00:49.8530000"
+          }
+        },
+        {
+          "bib": 25,
+          "name": "Mihaila Darius",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:31.8940000",
+            "2": "00:00:32.5710000"
+          }
+        },
+        {
+          "bib": 26,
+          "name": "Tataru Victor",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:36.1300000",
+            "2": "00:00:36.6070000"
+          }
+        },
+        {
+          "bib": 27,
+          "name": "Hordau Stefan",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:31.2790000",
+            "2": "00:00:31.9190000"
+          }
+        },
+        {
+          "bib": 28,
+          "name": "Stegerean Oana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:33.5420000",
+            "2": "00:00:30.9700000"
+          }
+        },
+        {
+          "bib": 30,
+          "name": "Chiorean Alia",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:27.2700000",
+            "2": "00:00:27.3900000"
+          }
+        },
+        {
+          "bib": 31,
+          "name": "Irimie Raisa Stefania",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:34.7420000",
+            "2": "00:00:35.0590000"
+          }
+        },
+        {
+          "bib": 32,
+          "name": "Padurean Andreea Alexandra",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:29.7410000",
+            "2": "00:00:29.9730000"
+          }
+        },
+        {
+          "bib": 33,
+          "name": "Ursu Carina",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:33.8650000",
+            "2": "00:00:33.1600000"
+          }
+        },
+        {
+          "bib": 34,
+          "name": "Mocan Ioana-Maria",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:32.0940000",
+            "2": "00:00:33.5710000"
+          }
+        },
+        {
+          "bib": 35,
+          "name": "Cosma Anastasia",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:26.6150000",
+            "2": "00:00:26.7140000"
+          }
+        },
+        {
+          "bib": 36,
+          "name": "M�ndru? Cezara",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:31.4420000",
+            "2": "00:00:30.9990000"
+          }
+        },
+        {
+          "bib": 37,
+          "name": "Marc Ema",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:45.8040000",
+            "2": "00:00:38.5370000"
+          }
+        },
+        {
+          "bib": 38,
+          "name": "Florea Evelyn Roxana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:40.3960000",
+            "2": "00:00:41.5670000"
+          }
+        },
+        {
+          "bib": 39,
+          "name": "Hacicu Teodora",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:32.1530000",
+            "2": "00:00:31.8490000"
+          }
+        },
+        {
+          "bib": 40,
+          "name": "Ciulea Ana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:28.3550000",
+            "2": "00:00:28.4260000"
+          }
+        },
+        {
+          "bib": 41,
+          "name": "Zirbo Amalia Maria",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:28.9960000",
+            "2": "00:00:29.7920000"
+          }
+        },
+        {
+          "bib": 42,
+          "name": "Dos Santos-Monteiro Grace",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:36.2400000",
+            "2": "00:00:36.7150000"
+          }
+        },
+        {
+          "bib": 43,
+          "name": "Popa Anastasia Teodora",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:40.2110000"
+          }
+        },
+        {
+          "bib": 44,
+          "name": "Constantinescu-Dobra Andrei",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:02:23.4510000",
+            "2": "00:00:37.4660000"
+          }
+        },
+        {
+          "bib": 45,
+          "name": "Marshall-Onu Edgar",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:34.6550000"
+          }
+        },
+        {
+          "bib": 46,
+          "name": "Corchis Mihnea Stefan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:35.7890000",
+            "2": "00:00:36.3960000"
+          }
+        },
+        {
+          "bib": 47,
+          "name": "Cozea Darius-Bogdan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:38.3720000",
+            "2": "00:00:39.2160000"
+          }
+        },
+        {
+          "bib": 49,
+          "name": "Curte Andrei Stefan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:29.6030000",
+            "2": "00:00:29.1200000"
+          }
+        },
+        {
+          "bib": 50,
+          "name": "Pintea Radu-Mihai",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:27.3250000",
+            "2": "00:00:26.9060000"
+          }
+        },
+        {
+          "bib": 51,
+          "name": "Span Mihnea-Stefan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:29.3590000",
+            "2": "00:00:28.1590000"
+          }
+        },
+        {
+          "bib": 52,
+          "name": "Ciubancan Eric",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:34.1570000",
+            "2": "00:00:34.2210000"
+          }
+        },
+        {
+          "bib": 53,
+          "name": "Pop Lucas-Andrei",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:33.1220000",
+            "2": "00:00:32.0690000"
+          }
+        },
+        {
+          "bib": 54,
+          "name": "Tataru Tudor",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:31.7040000",
+            "2": "00:00:33.3130000"
+          }
+        },
+        {
+          "bib": 55,
+          "name": "Pop Paul George",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:32.0740000",
+            "2": "00:00:31.9520000"
+          }
+        },
+        {
+          "bib": 56,
+          "name": "Nikolaus Ana",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:29.9240000",
+            "2": "00:00:29.4780000"
+          }
+        },
+        {
+          "bib": 57,
+          "name": "Codori Elena Maria",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:30.8110000",
+            "2": "00:00:42.6500000",
+            "3": "00:00:41.5960000"
+          }
+        },
+        {
+          "bib": 58,
+          "name": "Chetan Carla",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:29.1830000",
+            "2": "00:00:28.4740000"
+          }
+        },
+        {
+          "bib": 59,
+          "name": "Pop Eliza",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:31.3120000",
+            "2": "00:00:31.6180000"
+          }
+        },
+        {
+          "bib": 60,
+          "name": "Bodea Anya",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:26.1470000",
+            "2": "00:00:26.1980000"
+          }
+        },
+        {
+          "bib": 61,
+          "name": "Irimie Carina Antonia",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:29.8700000",
+            "2": "00:00:30.1880000"
+          }
+        },
+        {
+          "bib": 62,
+          "name": "Hosu-Atanasiu Miruna",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:28.8750000",
+            "2": "00:00:28.8620000"
+          }
+        },
+        {
+          "bib": 63,
+          "name": "Toth Lara Maria",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:35.4770000",
+            "2": "00:00:35.8980000"
+          }
+        },
+        {
+          "bib": 64,
+          "name": "Jucan Raul Claudiu",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:32.5280000",
+            "2": "00:00:31.1260000"
+          }
+        },
+        {
+          "bib": 65,
+          "name": "Corchis Serban",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:35.0550000",
+            "2": "00:00:35.0160000"
+          }
+        },
+        {
+          "bib": 66,
+          "name": "Florea Marius Matei",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:31.2620000",
+            "2": "DSQ"
+          }
+        },
+        {
+          "bib": 67,
+          "name": "Fortuna Vlad",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:28.7040000",
+            "2": "00:00:28.4170000"
+          }
+        },
+        {
+          "bib": 68,
+          "name": "Cozma Dragos",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:34.2420000",
+            "2": "00:00:35.9020000"
+          }
+        },
+        {
+          "bib": 69,
+          "name": "Stegerean Rares",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:29.2380000",
+            "2": "00:01:00.1660000"
+          }
+        },
+        {
+          "bib": 70,
+          "name": "Cirlig Ovidiu Stefan",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:29.1050000",
+            "2": "00:00:29.2610000"
+          }
+        },
+        {
+          "bib": 71,
+          "name": "Balu?a Ianis Constantin",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:36.3380000",
+            "2": "00:00:34.8190000"
+          }
+        },
+        {
+          "bib": 72,
+          "name": "Cosma Sebastian",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:24.6990000",
+            "2": "00:00:24.5200000"
+          }
+        },
+        {
+          "bib": 75,
+          "name": "Irimias Marc",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:31.1320000",
+            "2": "00:00:32.1410000"
+          }
+        },
+        {
+          "bib": 76,
+          "name": "Zirbo Andrei",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:28.5820000",
+            "2": "00:00:29.3680000"
+          }
+        },
+        {
+          "bib": 78,
+          "name": "Fabbri Zaharia Sophia",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:33.2940000",
+            "2": "00:00:31.5190000"
+          }
+        },
+        {
+          "bib": 79,
+          "name": "Mares Ana Iris",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:26.3270000",
+            "2": "00:00:25.8690000"
+          }
+        },
+        {
+          "bib": 80,
+          "name": "Martinescu Eliza",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:28.1860000",
+            "2": "00:00:28.1030000"
+          }
+        },
+        {
+          "bib": 81,
+          "name": "Rosu Daria",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:32.1740000",
+            "2": "00:00:33.8320000"
+          }
+        },
+        {
+          "bib": 82,
+          "name": "Purcel Alexandra",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:38.8730000",
+            "2": "00:00:38.4430000"
+          }
+        },
+        {
+          "bib": 83,
+          "name": "Cosma ?tefan",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:25.0860000",
+            "2": "00:00:24.2840000"
+          }
+        },
+        {
+          "bib": 84,
+          "name": "Purcel Goia Robert",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:33.7840000",
+            "2": "00:00:33.4880000"
+          }
+        },
+        {
+          "bib": 86,
+          "name": "Avram Razvan",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:28.4750000",
+            "2": "00:00:28.3010000"
+          }
+        },
+        {
+          "bib": 87,
+          "name": "Chetan Andrei",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:27.1400000",
+            "2": "00:00:26.2130000"
+          }
+        },
+        {
+          "bib": 88,
+          "name": "Daianu Zeno",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:29.6320000",
+            "2": "00:00:29.0110000"
+          }
+        },
+        {
+          "bib": 89,
+          "name": "Chiorean Alexandru Gruia",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:30.2060000",
+            "2": "00:00:30.4340000"
+          }
+        },
+        {
+          "bib": 90,
+          "name": "Iurian Serban",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:28.7200000",
+            "2": "00:00:28.8080000"
+          }
+        },
+        {
+          "bib": 91,
+          "name": "Lupsa Tudor",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:34.7270000",
+            "2": "00:00:40.1240000"
+          }
+        },
+        {
+          "bib": 92,
+          "name": "Mihai Vlad Alexandru",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:31.0580000",
+            "2": "00:00:31.3820000"
+          }
+        },
+        {
+          "bib": 94,
+          "name": "Nikolaus Irina",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:35.9630000",
+            "2": "00:00:36.0810000"
+          }
+        },
+        {
+          "bib": 95,
+          "name": "M�ller Renata",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:27.0540000",
+            "2": "00:00:27.4120000"
+          }
+        },
+        {
+          "bib": 96,
+          "name": "Neda Zsofia",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:26.9690000",
+            "2": "00:00:27.8150000"
+          }
+        },
+        {
+          "bib": 97,
+          "name": "Veres Zs�fia",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:25.8070000",
+            "2": "00:01:00.8790000"
+          }
+        },
+        {
+          "bib": 98,
+          "name": "Giurgiu Adelina",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:32.7360000",
+            "2": "00:00:34.1670000"
+          }
+        },
+        {
+          "bib": 99,
+          "name": "Follert Iuliu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.7100000",
+            "2": "00:00:36.6050000"
+          }
+        },
+        {
+          "bib": 100,
+          "name": "Hosu Sebastian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:30.6700000",
+            "2": "00:00:30.7990000"
+          }
+        },
+        {
+          "bib": 101,
+          "name": "Curte Paul",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.1230000",
+            "2": "00:00:25.1790000"
+          }
+        },
+        {
+          "bib": 102,
+          "name": "Avram Tudor",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.6420000",
+            "2": "00:00:26.6090000"
+          }
+        },
+        {
+          "bib": 103,
+          "name": "Bilc Mihai",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:30.6300000",
+            "2": "00:00:29.9700000"
+          }
+        },
+        {
+          "bib": 104,
+          "name": "Rotariu Catalin",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.8220000",
+            "2": "00:00:26.5900000"
+          }
+        },
+        {
+          "bib": 106,
+          "name": "Gagiu Catalin",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.7570000",
+            "2": "00:00:37.1250000"
+          }
+        },
+        {
+          "bib": 108,
+          "name": "Zirbo Ciprian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.4920000",
+            "2": "00:00:25.6370000"
+          }
+        },
+        {
+          "bib": 110,
+          "name": "Vulpe Antoniu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.5640000",
+            "2": "00:00:26.4350000"
+          }
+        },
+        {
+          "bib": 111,
+          "name": "Muresan Tudor",
+          "category": "Open Men",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:00:25.7990000"
+          }
+        },
+        {
+          "bib": 112,
+          "name": "Diac Paul",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:32.8040000",
+            "2": "00:00:32.5360000"
+          }
+        },
+        {
+          "bib": 113,
+          "name": "Cioaza Claudiu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:26.2910000",
+            "2": "00:00:26.5400000"
+          }
+        },
+        {
+          "bib": 115,
+          "name": "Florea Mihai",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.8930000",
+            "2": "00:00:25.8930000"
+          }
+        },
+        {
+          "bib": 116,
+          "name": "Popica Luca",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.4550000",
+            "2": "00:00:28.4450000"
+          }
+        },
+        {
+          "bib": 117,
+          "name": "Kardos Csongor",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:30.7510000",
+            "2": "00:00:29.3560000"
+          }
+        },
+        {
+          "bib": 118,
+          "name": "Vale Matei Alexandru",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:24.8640000",
+            "2": "00:00:24.7720000"
+          }
+        },
+        {
+          "bib": 119,
+          "name": "Neda David",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.0460000",
+            "2": "00:00:24.9760000"
+          }
+        },
+        {
+          "bib": 120,
+          "name": "Veres Kende",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:29.2380000",
+            "2": "00:00:29.6470000"
+          }
+        },
+        {
+          "bib": 122,
+          "name": "Lapadat Luca",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:28.7850000",
+            "2": "00:00:29.6110000"
+          }
+        },
+        {
+          "bib": 123,
+          "name": "Big Mihai Cristian",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:38.5430000",
+            "2": "00:00:39.1720000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cupa OMV Petrom",
+      "date": "2026-03-14",
+      "rows": [
+        {
+          "bib": 1,
+          "name": "P�rlea Mara",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:30.1190000",
+            "2": "00:00:31.0910000"
+          }
+        },
+        {
+          "bib": 2,
+          "name": "Zirbo Sara Maria",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:37.6400000",
+            "2": "00:00:37.7880000"
+          }
+        },
+        {
+          "bib": 3,
+          "name": "Pintea Olivia-Mihaela",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:31.5050000",
+            "2": "00:00:32.0730000"
+          }
+        },
+        {
+          "bib": 4,
+          "name": "Brad Cara",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "00:00:29.2540000",
+            "2": "00:00:28.8800000"
+          }
+        },
+        {
+          "bib": 7,
+          "name": "Solovastru Olivia",
+          "category": "Girls 6 and Under",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:00:28.9350000"
+          }
+        },
+        {
+          "bib": 10,
+          "name": "Span Dragos Mihai",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "00:00:44.8300000",
+            "2": "00:00:42.4510000"
+          }
+        },
+        {
+          "bib": 11,
+          "name": "Florea Andrei Oliver",
+          "category": "Boys 6 and Under",
+          "runs": {
+            "1": "DSQ",
+            "2": "00:01:08.9730000"
+          }
+        },
+        {
+          "bib": 12,
+          "name": "Croitor Carla Ioana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:28.1120000",
+            "2": "00:00:26.2930000"
+          }
+        },
+        {
+          "bib": 15,
+          "name": "Danciu Eliza-Nicole",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:41.3830000",
+            "2": "00:00:38.3430000"
+          }
+        },
+        {
+          "bib": 16,
+          "name": "Rus Alessia Ioana",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:40.5790000",
+            "2": "00:00:38.1540000"
+          }
+        },
+        {
+          "bib": 17,
+          "name": "Rus Sofia Maria",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:35.1970000",
+            "2": "00:00:33.4010000"
+          }
+        },
+        {
+          "bib": 21,
+          "name": "Surpat Luca Aurel",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:24.7610000",
+            "2": "00:00:25.1630000"
+          }
+        },
+        {
+          "bib": 24,
+          "name": "Tataru Victor",
+          "category": "Boys 7-8",
+          "runs": {
+            "1": "00:00:30.4940000",
+            "2": "00:00:31.5150000"
+          }
+        },
+        {
+          "bib": 26,
+          "name": "Lapadat Mara Leah",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:30.1530000",
+            "2": "00:00:28.0950000"
+          }
+        },
+        {
+          "bib": 27,
+          "name": "Stegerean Oana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:25.1050000",
+            "2": "00:00:25.0690000"
+          }
+        },
+        {
+          "bib": 30,
+          "name": "Ciulea Ana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:23.4100000",
+            "2": "00:00:23.7240000"
+          }
+        },
+        {
+          "bib": 31,
+          "name": "Zirbo Amalia Maria",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:25.0100000",
+            "2": "00:00:24.0600000"
+          }
+        },
+        {
+          "bib": 32,
+          "name": "Avram Alexandra",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:31.2670000",
+            "2": "00:00:31.3890000"
+          }
+        },
+        {
+          "bib": 33,
+          "name": "Marc Jeleriu Ema",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:29.0450000",
+            "2": "00:00:29.2190000"
+          }
+        },
+        {
+          "bib": 34,
+          "name": "M�ndru? Cezara",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:24.3590000",
+            "2": "00:00:25.1420000"
+          }
+        },
+        {
+          "bib": 35,
+          "name": "Florea Evelyn Roxana",
+          "category": "Girls 9-10",
+          "runs": {
+            "1": "00:00:35.6840000",
+            "2": "00:00:34.4260000"
+          }
+        },
+        {
+          "bib": 37,
+          "name": "Horga Drago? Andrei",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:24.9340000",
+            "2": "00:00:24.2370000"
+          }
+        },
+        {
+          "bib": 38,
+          "name": "Gorcea David",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:26.1110000",
+            "2": "00:00:25.4990000"
+          }
+        },
+        {
+          "bib": 39,
+          "name": "Curte Andrei Stefan",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:22.3670000",
+            "2": "00:00:22.8950000"
+          }
+        },
+        {
+          "bib": 41,
+          "name": "Pintea Radu-Mihai",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:22.1720000",
+            "2": "00:00:22.1520000"
+          }
+        },
+        {
+          "bib": 42,
+          "name": "Pop Paul George",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:25.6570000",
+            "2": "00:00:25.6190000"
+          }
+        },
+        {
+          "bib": 44,
+          "name": "Tataru Tudor",
+          "category": "Boys 9-10",
+          "runs": {
+            "1": "00:00:25.7760000",
+            "2": "00:00:25.5130000"
+          }
+        },
+        {
+          "bib": 46,
+          "name": "Bilc Irina",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:21.6760000",
+            "2": "00:00:22.6030000"
+          }
+        },
+        {
+          "bib": 47,
+          "name": "Pop Eliza",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:26.1790000",
+            "2": "00:00:26.6720000"
+          }
+        },
+        {
+          "bib": 49,
+          "name": "Toth Lara Maria",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:27.2720000",
+            "2": "00:00:27.7930000"
+          }
+        },
+        {
+          "bib": 50,
+          "name": "Danciu Iulia Rebeca",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:26.1720000",
+            "2": "00:00:25.6310000"
+          }
+        },
+        {
+          "bib": 51,
+          "name": "Hosu-Atanasiu Miruna",
+          "category": "Girls 11-12",
+          "runs": {
+            "1": "00:00:22.6880000",
+            "2": "00:00:22.8390000"
+          }
+        },
+        {
+          "bib": 53,
+          "name": "Stegerean Rares",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:22.3570000",
+            "2": "00:00:22.2060000"
+          }
+        },
+        {
+          "bib": 54,
+          "name": "Florea Marius Matei",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:24.0210000",
+            "2": "00:00:23.6670000"
+          }
+        },
+        {
+          "bib": 56,
+          "name": "Tomoiaga Tudor Ioan",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:22.6780000",
+            "2": "00:00:22.6330000"
+          }
+        },
+        {
+          "bib": 57,
+          "name": "Cirlig Ovidiu Stefan",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:21.9180000",
+            "2": "00:00:22.2100000"
+          }
+        },
+        {
+          "bib": 58,
+          "name": "Zirbo Andrei",
+          "category": "Boys 11-12",
+          "runs": {
+            "1": "00:00:23.4680000",
+            "2": "00:00:24.2670000"
+          }
+        },
+        {
+          "bib": 59,
+          "name": "Fabbri Zaharia Sophia",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:26.0860000",
+            "2": "00:00:25.6020000"
+          }
+        },
+        {
+          "bib": 60,
+          "name": "Martinescu Eliza",
+          "category": "Girls 13-14",
+          "runs": {
+            "1": "00:00:22.5710000",
+            "2": "00:00:22.7170000"
+          }
+        },
+        {
+          "bib": 61,
+          "name": "M�ndru? Drago?",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:25.9120000",
+            "2": "00:00:26.5010000"
+          }
+        },
+        {
+          "bib": 63,
+          "name": "Mihai Vlad Alexandru",
+          "category": "Boys 13-14",
+          "runs": {
+            "1": "00:00:25.6750000",
+            "2": "00:00:25.6640000"
+          }
+        },
+        {
+          "bib": 67,
+          "name": "Rus Mara",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:27.9540000",
+            "2": "00:00:28.0170000"
+          }
+        },
+        {
+          "bib": 68,
+          "name": "Giurgiu Adelina",
+          "category": "Open Women",
+          "runs": {
+            "1": "00:00:27.2940000",
+            "2": "00:00:26.9930000"
+          }
+        },
+        {
+          "bib": 69,
+          "name": "Suteu Ciprian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:30.1110000",
+            "2": "00:00:28.1990000"
+          }
+        },
+        {
+          "bib": 70,
+          "name": "Pavel Mircea",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.6390000",
+            "2": "00:00:24.3780000"
+          }
+        },
+        {
+          "bib": 71,
+          "name": "Selejan Sergiu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:27.3760000",
+            "2": "00:00:26.4110000"
+          }
+        },
+        {
+          "bib": 72,
+          "name": "Hosu Sebastian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.7810000",
+            "2": "00:00:23.5870000"
+          }
+        },
+        {
+          "bib": 75,
+          "name": "Horga Ovidiu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:22.3520000",
+            "2": "00:00:22.2480000"
+          }
+        },
+        {
+          "bib": 77,
+          "name": "Radu Alexandru",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:25.4980000",
+            "2": "00:00:24.9490000"
+          }
+        },
+        {
+          "bib": 78,
+          "name": "Avram Tudor",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:21.3170000",
+            "2": "00:00:21.2580000"
+          }
+        },
+        {
+          "bib": 80,
+          "name": "Bilc Mihai",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.8320000",
+            "2": "00:00:23.3270000"
+          }
+        },
+        {
+          "bib": 81,
+          "name": "Solovastru Radu",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.1510000",
+            "2": "00:00:22.9780000"
+          }
+        },
+        {
+          "bib": 82,
+          "name": "Zirbo Ciprian",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:20.0800000",
+            "2": "00:00:19.8050000"
+          }
+        },
+        {
+          "bib": 83,
+          "name": "Pojar Dan Viorel",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:20.4560000",
+            "2": "00:00:20.8610000"
+          }
+        },
+        {
+          "bib": 90,
+          "name": "Muresan Tudor",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:20.0170000",
+            "2": "00:00:20.1850000"
+          }
+        },
+        {
+          "bib": 92,
+          "name": "Florea Mihai",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:20.7760000",
+            "2": "00:00:21.0690000"
+          }
+        },
+        {
+          "bib": 97,
+          "name": "Horga Luca ?tefan",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:20.5250000",
+            "2": "00:00:20.5500000"
+          }
+        },
+        {
+          "bib": 98,
+          "name": "Vesa Denis",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.7040000",
+            "2": "00:00:22.8670000"
+          }
+        },
+        {
+          "bib": 100,
+          "name": "Lapadat Luca",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:23.0780000",
+            "2": "00:00:22.3310000"
+          }
+        },
+        {
+          "bib": 101,
+          "name": "Moldovanu Matei",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:21.1820000",
+            "2": "00:00:20.8800000",
+            "3": "00:00:33.0990000"
+          }
+        },
+        {
+          "bib": 116,
+          "name": "Bilc Gloria",
+          "category": "Girls 7-8",
+          "runs": {
+            "1": "00:00:25.5620000",
+            "2": "00:00:25.9440000"
+          }
+        },
+        {
+          "bib": 999,
+          "name": "Curte Paul",
+          "category": "Open Men",
+          "runs": {
+            "1": "00:00:21.1500000",
+            "2": "00:00:21.4210000"
+          }
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "name": "Leonard Lupsa",
+      "category": "Boys 13-14",
+      "points": 310,
+      "rank": 1
+    },
+    {
+      "name": "Richard Martinescu",
+      "category": "Boys 13-14",
+      "points": 280,
+      "rank": 2
+    },
+    {
+      "name": "Stefan Hordau",
+      "category": "Boys 6 and Under",
+      "points": 240,
+      "rank": 1
+    },
+    {
+      "name": "Marc Nicolas Ban",
+      "category": "Boys 6 and Under",
+      "points": 200,
+      "rank": 2
+    },
+    {
+      "name": "Andrei Stefan Curte",
+      "category": "Boys 7-8",
+      "points": 400,
+      "rank": 1
+    },
+    {
+      "name": "David Gorcea",
+      "category": "Boys 7-8",
+      "points": 190,
+      "rank": 2
+    },
+    {
+      "name": "Rafael Alexandru Ban",
+      "category": "Boys 7-8",
+      "points": 50,
+      "rank": 3
+    },
+    {
+      "name": "Larisa Corpodean",
+      "category": "Girls 11-12",
+      "points": 160,
+      "rank": 1
+    },
+    {
+      "name": "Bianca Damache",
+      "category": "Girls 13-14",
+      "points": 400,
+      "rank": 1
+    },
+    {
+      "name": "Ana Ciulea",
+      "category": "Girls 7-8",
+      "points": 300,
+      "rank": 1
+    },
+    {
+      "name": "Ema Marc",
+      "category": "Girls 7-8",
+      "points": 140,
+      "rank": 2
+    },
+    {
+      "name": "Evelyn Roxana  Florea",
+      "category": "Girls 7-8",
+      "points": 70,
+      "rank": 3
+    },
+    {
+      "name": "Rebeca Lupsa",
+      "category": "Girls 9-10",
+      "points": 180,
+      "rank": 1
+    },
+    {
+      "name": "Vlad Ciulea",
+      "category": "Open Men",
+      "points": 250,
+      "rank": 1
+    },
+    {
+      "name": "Paul Curte",
+      "category": "Open Men",
+      "points": 170,
+      "rank": 2
+    },
+    {
+      "name": "Loredana Lupsa",
+      "category": "Open Women",
+      "points": 200,
+      "rank": 1
+    }
+  ]
+}
