@@ -17,6 +17,7 @@ import WarningIcon from "@mui/icons-material/Warning";
 import Head from "next/head";
 import Link from "next/link";
 import RefreshIcon from "@mui/icons-material/Refresh";
+import ArchiveOutlined from "@mui/icons-material/ArchiveOutlined";
 import axios from "axios";
 import ChampionshipResults from "./ChampionshipResults";
 import { ageGroups, baseUrl } from "@/app/utils/constants";
@@ -324,6 +325,7 @@ const ResultsPage: React.FC = () => {
         </Box>
         <Box sx={{ textAlign: "center", mb: 2 }}>
           <Button component={Link} href="/inscriere/">Înscriere la cursă</Button>
+          <Button component={Link} href="/arhiva/" startIcon={<ArchiveOutlined />}>Arhivă rezultate</Button>
         </Box>
         {!displayChampionshipResults && (
           <ImageMenu
