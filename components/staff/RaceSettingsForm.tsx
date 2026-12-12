@@ -116,13 +116,13 @@ export default function RaceSettingsForm({ race, seasons, onSave, onCancel, onDi
     };
     setBusy(true);
     setError("");
-    const notification = enqueueSnackbar("Se actualizează ciorna regulamentului.", {
+    const notification = enqueueSnackbar("Se salvează configurația cursei.", {
       variant: "info", title: "Regulament", persist: true,
     });
     try {
       onSave(await staffRequest<StaffRace>(race ? `races/${race.id}` : "races", payload));
       onDirty(false);
-      enqueueSuccessSnackbar("Regulament", "Ciorna regulamentului a fost actualizată.");
+      enqueueSuccessSnackbar("Configurare cursă", "Configurația cursei a fost salvată.");
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : "Cursa nu a putut fi salvată.");
       requestAnimationFrame(() => errorRef.current?.focus());

@@ -64,6 +64,7 @@ export type Registration = {
   contactEmail: string;
   contactPhone: string;
   informationRead: boolean;
+  partnerProcessingAccepted: boolean;
   acceptedRegulationVersion?: number;
 };
 
