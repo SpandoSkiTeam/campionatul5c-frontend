@@ -56,6 +56,7 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
         contactEmail: value("contactEmail"),
         contactPhone: value("contactPhone"),
         informationRead: fields.has("informationRead"),
+        partnerProcessingAccepted: fields.has("partnerProcessingAccepted"),
         acceptedRegulationVersion: fields.has("regulationAccepted") ? regulation?.regulationVersion ?? undefined : undefined,
       });
       if (onConfirmed) onConfirmed(result);
@@ -131,6 +132,12 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
             onInvalid={() => setConsentError(current => current || "Confirmă că ai citit informațiile de înscriere.")}
             onChange={clearConsentError} />
           Am citit informațiile de înscriere.
+        </label>
+        <label className={styles.check}>
+          <input type="checkbox" name="partnerProcessingAccepted" required
+            onInvalid={() => setConsentError(current => current || "Confirmă acordul pentru prelucrarea datelor.")}
+            onChange={clearConsentError} />
+          Sunt de acord ca ACS Spando să transmită partenerilor și sponsorilor implicați în organizarea cupei datele participantului necesare activității fiecăruia și ca aceștia să le folosească exclusiv pentru desfășurarea cupei, inclusiv pentru cronometrare, clasamente și premii.
         </label>
         {consentError && <p className={styles.consentError} role="alert">{consentError}</p>}
       </fieldset>
