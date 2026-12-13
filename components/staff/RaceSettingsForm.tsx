@@ -33,7 +33,12 @@ export function SeasonSettingsForm({ seasons, onSave, onDirty }: {
       variant: "info", title: "Setări sezon", persist: true,
     });
     try {
-      const season = await staffRequest<Season & { updatedRegulations: number }>(`races/seasons/${year}`, { ageGroups: groups });
+      const path = `races/seasons/${year}`;
+      const { affectedParticipants: countAffected } = await staffRequest<{ affectedParticipants: number }>(path, { ageGroups: groups, previewOnly: true });
+      if (countAffected > 0 && !window.confirm(countAffected === 1
+        ? "Un participant va fi realocat în altă categorie. Continui?"
+        : `${countAffected} participanți vor fi realocați în alte categorii. Continui?`)) return;
+      const season = await staffRequest<Season & { updatedRegulations: number }>(path, { ageGroups: groups, confirmedParticipants: countAffected });
       onSave(season);
       onDirty(false);
       setGroups(season.ageGroups);
@@ -66,9 +71,25 @@ export function SeasonSettingsForm({ seasons, onSave, onDirty }: {
           setMessage("");
         }} />
       <Typography variant="body2" color="text.secondary">
-        Anii de naștere sunt inclusivi. Lasă „De la anul” gol pentru o categorie care include și anii anteriori.
+        Anii sunt inclusivi. Pentru „2005 și mai în vârstă”, completează doar „Până la anul”. Pentru „2018 și mai tineri”, completează doar „De la anul”.
       </Typography>
       <BirthYearGroupFields groups={groups} onChange={next => { setGroups(next); onDirty(true); }} year={year} disabled={busy} />
+      {groups.length > 0 && ["F", "M"].map(sex => {
+        const label = sex === "F" ? "Feminin" : "Masculin";
+        const ranges = groups.filter(g => g.sex === sex || g.sex === "ANY")
+          .map(g => [g.earliestBirthYear ?? 1700, g.latestBirthYear ?? year]).sort((a, b) => a[0] - b[0]);
+        let next = 1700;
+        let issue = "";
+        for (const [start, end] of ranges) {
+          if (start > end || start < 1700 || end > year) issue = "Interval invalid.";
+          else if (start < next) issue = `Suprapunere la anul ${start}.`;
+          else if (start > next) issue = `Ani neacoperiți: ${next} - ${start - 1}.`;
+          if (issue) break;
+          next = end + 1;
+        }
+        if (!issue && next <= year) issue = `Ani neacoperiți: ${next} - ${year}.`;
+        return <Alert key={sex} severity={issue ? "warning" : "success"}>{label}: {issue || "Toți anii sunt acoperiți, fără suprapuneri."}</Alert>;
+      })}
       {error && <Alert severity="error">{error}</Alert>}
       <Button type="submit" variant="contained" disabled={busy}>{busy ? "Se salvează…" : "Salvează categoriile sezonului"}</Button>
     </Stack>

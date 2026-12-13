@@ -32,7 +32,7 @@ export default function BirthYearGroupFields({ groups, onChange, year, disabled 
           <TextField size="small" type="number" label="De la anul" value={group.earliestBirthYear ?? ""} disabled={disabled}
             slotProps={{ htmlInput: { min: 1700, max: group.latestBirthYear ?? (year || 2199), step: 1 } }}
             onChange={event => update(index, { earliestBirthYear: event.target.value ? Number(event.target.value) : null })} />
-          <TextField required size="small" type="number" label="Până la anul" value={group.latestBirthYear ?? ""} disabled={disabled}
+          <TextField size="small" type="number" label="Până la anul" value={group.latestBirthYear ?? ""} disabled={disabled}
             slotProps={{ htmlInput: { min: group.earliestBirthYear ?? 1700, max: year || 2199, step: 1 } }}
             onChange={event => update(index, { latestBirthYear: event.target.value ? Number(event.target.value) : null })} />
           <IconButton aria-label={`Șterge categoria ${group.name || index + 1}`} disabled={disabled}
