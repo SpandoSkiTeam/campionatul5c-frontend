@@ -63,7 +63,10 @@
 .raceCard { display: flex; flex-direction: column; padding: 20px; gap: 14px; }
 .raceCard .logo { width: 88px; height: 58px; padding: 0; }
 .raceCard h3 { margin: 0; line-height: 1.2; font-size: 1.2rem; }
-.raceCard a { margin-top: auto; align-self: flex-start; }
+.raceCard p { margin: 0; }
+.extraAction { margin-top: auto; display: grid; gap: 12px; color: var(--muted); }
+.extraAction a { color: var(--accent); font-weight: 700; }
+.raceCard .confirmed { margin-top: auto; min-height: 48px; font-weight: 700; }
 @media (max-width: 760px) {
   .grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .shell { width: calc(100% - 28px); padding-top: 16px; }

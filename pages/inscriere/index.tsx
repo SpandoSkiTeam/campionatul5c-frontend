@@ -3,7 +3,8 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import RegistrationForm from "@/components/registration/RegistrationForm";
 import RegistrationLayout, { RegistrationBackLink, RaceDetails, RaceLogo, windowDate } from "@/components/registration/RegistrationLayout";
-import RegistrationConfirmation, { confirmationKey, type Confirmation } from "@/components/registration/RegistrationConfirmation";
+import RegistrationConfirmation from "@/components/registration/RegistrationConfirmation";
+import { useRegistrationSession } from "@/components/registration/RegistrationSession";
 import { getPublicRace, getPublicRegulationUrl, listPublicRaces, register, RegistrationResponseError, type PublicRace } from "@/components/registration/registrationApi";
 import styles from "@/components/registration/registration.module.css";
 
@@ -20,7 +21,8 @@ function RegistrationPageContent({ raceId, ready }: { raceId?: string; ready: bo
   const [error, setError] = useState<"missing" | "unavailable">();
   const [loadedAt, setLoadedAt] = useState(0);
   const [attempt, setAttempt] = useState(0);
-  const [confirmation, setConfirmation] = useState<Confirmation>();
+  const { session, setSession } = useRegistrationSession();
+  const [confirmed, setConfirmed] = useState<"redirecting" | "inline">();
 
   useEffect(() => {
     if (!ready) return;
@@ -36,7 +38,8 @@ function RegistrationPageContent({ raceId, ready }: { raceId?: string; ready: bo
     return () => { active = false; };
   }, [ready, raceId, attempt]);
 
-  if (confirmation) return <RegistrationConfirmation confirmation={confirmation} />;
+  if (confirmed === "redirecting") return <LinearProgress aria-label="Se încarcă confirmarea" />;
+  if (confirmed && session) return <RegistrationConfirmation confirmation={session.confirmation} />;
   const selected = races.find(race => race.acceptingRegistrations && race.regulationVersion)
     ?? races[0];
   const canRegister = selected?.acceptingRegistrations && Boolean(selected.regulationVersion);
@@ -91,13 +94,12 @@ function RegistrationPageContent({ raceId, ready }: { raceId?: string; ready: bo
                     setRaces(current => current.map(race => race.id === selected.id ? refreshed : race));
                     return true;
                   }}
-                  onConfirmed={receipt => {
-                    const result = { race: selected, ageGroup: receipt.ageGroup, confirmedAt: receipt.confirmedAt };
-                    setConfirmation(result);
-                    try {
-                      sessionStorage.setItem(confirmationKey, JSON.stringify(result));
-                      void router.replace("/inscriere/confirmare/").catch(() => undefined);
-                    } catch { /* The confirmation can also render when storage is disabled. */ }
+                  onConfirmed={async (receipt, entry) => {
+                    const confirmation = { race: selected, ageGroup: receipt.ageGroup, confirmedAt: receipt.confirmedAt };
+                    setSession({ confirmation, entry });
+                    setConfirmed("redirecting");
+                    const navigated = await router.replace("/inscriere/confirmare/").catch(() => false);
+                    if (!navigated) setConfirmed("inline");
                   }} />
               </> : <>
                 <Alert severity="info">{closedMessage}</Alert>
