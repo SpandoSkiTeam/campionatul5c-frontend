@@ -10,7 +10,7 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
   raceDate: string;
   regulation?: PublicRace;
   submit: (entry: Registration) => Promise<Receipt>;
-  onConfirmed?: (receipt: Receipt) => void;
+  onConfirmed?: (receipt: Receipt, entry: Registration) => void;
   onRegulationChanged?: () => Promise<boolean>;
 }) {
   const pending = useRef(false);
@@ -46,7 +46,7 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
     setError("");
     setReceipt(undefined);
     try {
-      const result = await submit({
+      const entry: Registration = {
         firstName: value("firstName"),
         lastName: value("lastName"),
         cnp: value("cnp"),
@@ -58,8 +58,9 @@ export default function RegistrationForm({ raceDate, regulation, submit, onConfi
         informationRead: fields.has("informationRead"),
         partnerProcessingAccepted: fields.has("partnerProcessingAccepted"),
         acceptedRegulationVersion: fields.has("regulationAccepted") ? regulation?.regulationVersion ?? undefined : undefined,
-      });
-      if (onConfirmed) onConfirmed(result);
+      };
+      const result = await submit(entry);
+      if (onConfirmed) onConfirmed(result, entry);
       else {
         form.reset();
         setBirthDate("");
