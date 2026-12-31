@@ -156,7 +156,7 @@ export default function RegistrationConfirmation({ confirmation }: { confirmatio
   }, [race]);
 
   return (
-    <RegistrationLayout title="Înscriere confirmată" back={{ href: "/", label: "Rezultate curse" }}>
+    <RegistrationLayout title="Înscriere confirmată" back={{ href: `/?cursa=${race.id}`, label: "Rezultate curse" }}>
       <section className={styles.success} aria-labelledby="confirmation-heading">
         <div>
           <div className={`${styles.eyebrow} ${styles.confirmed}`}><CheckCircleOutlined /> Campionatul 5C</div>

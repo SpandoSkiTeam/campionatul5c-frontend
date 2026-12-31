@@ -16,6 +16,7 @@ import {
 import WarningIcon from "@mui/icons-material/Warning";
 import Head from "next/head";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import ArchiveOutlined from "@mui/icons-material/ArchiveOutlined";
 import axios from "axios";
@@ -56,23 +57,26 @@ const TabPanel = (props) => {
 
 const ImageMenu = ({ races, onRaceSelect, selectedRace }) => {
   return (
-    <Box sx={{ display: "flex", justifyContent: "center" }}>
+    <Box sx={{ display: "flex", justifyContent: "center", flexWrap: "wrap" }}>
       {races.map((race, index) => (
         <Button
-          key={index}
-          onClick={(e) => onRaceSelect(e, index)}
+          key={race.id}
+          aria-pressed={selectedRace === index}
+          onClick={() => onRaceSelect(index)}
           className="button-hover-effect"
           style={{ margin: "0px" }}
         >
-          <img
+          {race.raceLogo ? <img
             src={race.raceLogo}
             alt={race.raceName}
             style={{
               height: "72px",
+              maxWidth: "100%",
+              objectFit: "contain",
               borderRadius: "8px",
               filter: selectedRace === index ? "none" : "grayscale(90%)",
             }}
-          />
+          /> : race.raceName}
         </Button>
       ))}
     </Box>
@@ -84,20 +88,27 @@ const ResultsPage: React.FC = () => {
   const [searchFilter, setSearchFilter] = useState("");
   const [races, setRaces] = useState<any>([]);
   const [selectedAgeGroup, setSelectedAgeGroup] = useState("");
-  const currentRace = 2;
-  const [selectedRace, setSetSelectedRace] = useState(currentRace);
+  const router = useRouter();
+  const { tab, cursa } = router.query;
+  const requested = typeof cursa === "string" ? races.findIndex(race => race.id === cursa)
+    : typeof tab === "string" && /^\d+$/.test(tab) ? Number(tab) : -1;
+  const selectedRace = races[requested] ? requested : Math.max(0, races.findIndex(race => race.isCurrent));
+  const activeRace = races[selectedRace];
   const [displayChampionshipResults, setDisplayChampionshipResults] =
     useState(false);
   const [isReceivingLiveMessages, setIsReceivingLiveMessages] =
     useState<boolean>(false);
   const racesRef = useRef(races);
+  const latestRequest = useRef(0);
 
   const fetchData = useCallback(async () => {
+    const request = ++latestRequest.current;
     setIsFetchingData(true);
     try {
       const response = await axios.get(baseUrl + "/Race");
-      setRaces(response.data);
+      if (request === latestRequest.current) setRaces(response.data);
     } catch (error) {
+      if (request !== latestRequest.current) return;
       console.error("Error fetching data:", error);
       enqueueErrorSnackbar(
         "Eroare de sistem",
@@ -105,7 +116,7 @@ const ResultsPage: React.FC = () => {
       );
       // Handle the error as needed
     } finally {
-      setIsFetchingData(false);
+      if (request === latestRequest.current) setIsFetchingData(false);
     }
   }, []);
 
@@ -114,6 +125,7 @@ const ResultsPage: React.FC = () => {
   }, [races]);
 
   useEffect(() => {
+    let disposed = false;
     const connection = new HubConnectionBuilder()
       .withUrl(`${baseUrl}/notificationhub`, {
         skipNegotiation: true,
@@ -127,6 +139,7 @@ const ResultsPage: React.FC = () => {
     connection
       .start()
       .then(function () {
+        if (disposed) return;
         console.log("SignalR connected!");
         setIsReceivingLiveMessages(true);
         enqueueSuccessSnackbar(
@@ -135,6 +148,7 @@ const ResultsPage: React.FC = () => {
         );
       })
       .catch(function (err) {
+        if (disposed) return;
         setIsReceivingLiveMessages(false);
         enqueueErrorSnackbar(
           "Eroare de conectare",
@@ -215,10 +229,14 @@ const ResultsPage: React.FC = () => {
 
     connection.on("updated_race_runs", handleRaceRunUpdate);
     connection.on("race_roster_changed", fetchData);
+    connection.onreconnected(fetchData);
+    connection.onclose(() => { if (!disposed) setIsReceivingLiveMessages(false); });
 
     return () => {
+      disposed = true;
       connection.off("updated_race_runs", handleRaceRunUpdate);
       connection.off("race_roster_changed", fetchData);
+      void connection.stop();
     };
   }, [fetchData]);
 
@@ -226,10 +244,8 @@ const ResultsPage: React.FC = () => {
     setSelectedAgeGroup(event.target.value);
   };
 
-  const handleRaceSelect = (event, newValue) => {
-    const newUrl = `${window.location.pathname}?tab=${newValue}`;
-    window.history.pushState({ path: newUrl }, "", newUrl);
-    setSetSelectedRace(newValue);
+  const handleRaceSelect = (index: number) => {
+    void router.push({ pathname: "/", query: { tab: index } }, undefined, { shallow: true, scroll: false });
   };
 
   const handleSearchFilterChange = (event) => {
@@ -238,30 +254,15 @@ const ResultsPage: React.FC = () => {
 
 
   useEffect(() => {
-    // Load the API snapshot and synchronize the selected tab with the browser URL on mount.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    fetchData(); // Initial fetch
-
-    const query = new URLSearchParams(window.location.search);
-    const initialTab = parseInt(query.get("tab") || "", 10);
-    setSetSelectedRace(isNaN(initialTab) ? currentRace : initialTab);
-    const handlePopState = (event) => {
-      const query = new URLSearchParams(window.location.search);
-      const tab = parseInt(query.get("tab") || "", 10);
-      if (!isNaN(tab)) {
-        setSetSelectedRace(tab);
-      }
-    };
-
-    window.addEventListener("popstate", handlePopState);
-
-    return () => {
-      window.removeEventListener("popstate", handlePopState);
-    };
+    void fetchData();
   }, [fetchData]);
 
   const raceCategories = new Set<string>();
-  for (const run of races[selectedRace]?.runs ?? []) {
+  for (const registration of activeRace?.registrations ?? []) {
+    if (registration.category) raceCategories.add(registration.category);
+  }
+  for (const run of activeRace?.runs ?? []) {
     if (run.racer?.category) raceCategories.add(run.racer.category);
   }
   const categories = displayChampionshipResults ? ageGroups : [
@@ -324,7 +325,8 @@ const ResultsPage: React.FC = () => {
           Campionatul 5C
         </Box>
         <Box sx={{ textAlign: "center", mb: 2 }}>
-          <Button component={Link} href="/inscriere/">Înscriere la cursă</Button>
+          <Button component={Link} href={activeRace && (tab !== undefined || cursa !== undefined)
+            ? `/inscriere/?cursa=${activeRace.id}` : "/inscriere/"}>Înscriere la cursă</Button>
           <Button component={Link} href="/arhiva/" startIcon={<ArchiveOutlined />}>Arhivă rezultate</Button>
         </Box>
         {!displayChampionshipResults && (
@@ -333,6 +335,13 @@ const ResultsPage: React.FC = () => {
             onRaceSelect={handleRaceSelect}
             selectedRace={selectedRace}
           />
+        )}
+        {activeRace && !displayChampionshipResults && (
+          <Box component="h1" sx={{ textAlign: "center", fontSize: "1.2rem", mx: 2, mb: 3, color: "#14204f" }}>
+            {activeRace.raceName} · {new Date(activeRace.raceDate.slice(0, 10)).toLocaleDateString("ro-RO", {
+              dateStyle: "long", timeZone: "Europe/Bucharest",
+            })}
+          </Box>
         )}
         <Box
           sx={{
@@ -395,8 +404,15 @@ const ResultsPage: React.FC = () => {
           ) : (
             <Box>
               {races.map((race: any, index) => (
-                <TabPanel value={selectedRace} index={index} key={index}>
-                  <Box
+                <TabPanel value={selectedRace} index={index} key={race.id}>
+                  <Head>
+                    <title>5C - Rezultate curse</title>
+                  </Head>
+                  {race.runs.length === 0 ? (
+                    <Box component="h2" sx={{ color: "#14204f", fontSize: "1rem", mt: 0 }}>
+                      Concurenți înscriși ({race.registrations?.length ?? 0})
+                    </Box>
+                  ) : <Box
                     sx={{
                       fontSize: { xs: "0.9rem", sm: "1rem", md: "1rem" },
                       display: "flex",
@@ -404,9 +420,6 @@ const ResultsPage: React.FC = () => {
                       color: "#7eb7e3",
                     }}
                   >
-                    <Head>
-                      <title>5C- Rezultate Curse</title>
-                    </Head>
                     <WarningIcon
                       sx={{
                         fontSize: { xs: "1.2rem", sm: "1.3rem", md: "1.3rem" },
@@ -420,9 +433,10 @@ const ResultsPage: React.FC = () => {
                     >
                       Rezultatele afișate în timpul cursei sunt neoficiale.
                     </Box>
-                  </Box>
+                  </Box>}
                   <ResultsTable
                     runs={race.runs}
+                    registrations={race.registrations ?? []}
                     selectedAgeGroup={categoryFilter}
                     searchFilter={searchFilter}
                   />

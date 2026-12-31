@@ -46,13 +46,20 @@ const displayTime = (time?: string) => {
   return Number.isFinite(milliseconds) && milliseconds >= 0 ? getTotalTime(time) : null;
 };
 
-const processRows = (runs, selectedAgeGroup, searchFilter) => {
+const processRows = (runs, registrations, selectedAgeGroup, searchFilter) => {
   type ResultRow = {
-    id: string; racerNumber: number; birthYear: number; racerName: string; category: string;
+    id: string; racerNumber: number | null; birthYear?: number; racerName: string; category: string;
     statusRun1?: ReturnType<typeof mapRunStatus>; statusRun2?: ReturnType<typeof mapRunStatus>;
     runTimeRun1: string | null; runTimeRun2: string | null; totalTime: string | null; place: number | null;
   };
   const rows = new Map<string, ResultRow>();
+  for (const entry of registrations) {
+    rows.set(entry.racerId, {
+      id: entry.racerId, racerNumber: entry.racerNumber, category: entry.category,
+      racerName: `${entry.lastName ?? ""} ${entry.firstName ?? ""}`.trim(),
+      runTimeRun1: null, runTimeRun2: null, totalTime: null, place: null,
+    });
+  }
   for (const run of runs) {
     if (!run.racer || (run.runNumber !== 1 && run.runNumber !== 2)) continue;
     const row: ResultRow = rows.get(run.racerId) ?? {
@@ -61,6 +68,8 @@ const processRows = (runs, selectedAgeGroup, searchFilter) => {
       category: run.racer.category, runTimeRun1: null, runTimeRun2: null, totalTime: null, place: null,
     };
     const status = mapRunStatus(run.status);
+    row.racerNumber = run.racerNumber;
+    row.birthYear = run.racer.birthYear;
     const time = run.status === 2 || run.status === 3 ? displayTime(run.runTime) : null;
     if (run.runNumber === 1) {
       row.statusRun1 = status;
@@ -92,12 +101,14 @@ const processRows = (runs, selectedAgeGroup, searchFilter) => {
   }
 
   return [...rows.values()]
-    .filter(row => !selectedAgeGroup || selectedAgeGroup === "Toate" || selectedAgeGroup.includes(row.category))
+    .filter(row => !selectedAgeGroup || selectedAgeGroup === "Toate" || selectedAgeGroup === row.category)
     .filter(row => row.racerName.toLowerCase().includes(searchFilter.toLowerCase()))
-    .sort((a, b) => runTimeComparator(a.totalTime, b.totalTime) || a.racerNumber - b.racerNumber);
+    .sort((a, b) => runTimeComparator(a.totalTime, b.totalTime)
+      || (a.racerNumber ?? Infinity) - (b.racerNumber ?? Infinity)
+      || a.racerName.localeCompare(b.racerName, "ro"));
 };
 
-const ResultsTable = ({ runs, selectedAgeGroup, searchFilter }) => {
+const ResultsTable = ({ runs, registrations, selectedAgeGroup, searchFilter }) => {
   const [sortModel, setSortModel] = useState<any>([
     { field: "totalTime", sort: "asc" },
   ]);
@@ -158,7 +169,10 @@ const ResultsTable = ({ runs, selectedAgeGroup, searchFilter }) => {
     },
   ];
 
-  const rows: any = processRows(runs, selectedAgeGroup, searchFilter);
+  const rows = processRows(runs, registrations, selectedAgeGroup, searchFilter);
+  const hasBibs = registrations.some(entry => entry.racerNumber != null);
+  const visibleColumns = runs.length ? columns : columns.filter(column =>
+    column.field === "racerName" || column.field === "category" || (hasBibs && column.field === "racerNumber"));
 
   return (
     <div
@@ -172,7 +186,9 @@ const ResultsTable = ({ runs, selectedAgeGroup, searchFilter }) => {
     >
       <DataGrid
         rows={rows}
-        columns={columns}
+        columns={visibleColumns}
+        localeText={{ noRowsLabel: searchFilter || selectedAgeGroup !== "Toate"
+          ? "Niciun concurent nu corespunde filtrelor." : "Nu sunt încă înscrieri la această cursă." }}
         sx={{ "& .MuiDataGrid-cell": { minWidth: 80 } }}
         disableRowSelectionOnClick
         sortModel={sortModel}
